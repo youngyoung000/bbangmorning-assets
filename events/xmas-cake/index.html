@@ -1,378 +1,385 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>크리스마스 케이크 예약 총정리</title>
-<meta name="description" content="지금 예약할 수 있는 크리스마스 케이크 44곳. 메뉴와 예약 기간, 예약 링크를 한 번에.">
-<meta property="og:title" content="크리스마스 케이크 예약 총정리">
-<meta property="og:description" content="지금 예약할 수 있는 크리스마스 케이크 44곳. 메뉴·예약 기간·예약 링크를 한 번에.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0E1410">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>
-:root{--ink:#292A2B;--sub:#6B6E72;--line:#ECEDEF;--bg:#F6F6F4;--card:#fff;--orange:#EB5D34;--night:#0E1410;--cream:#F4FBD8;--pine:#1B3A2A;--red:#C8362F}
-*{box-sizing:border-box}[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.45;word-break:keep-all}
-.page{max-width:560px;margin:0 auto;background:var(--bg);min-height:100vh}
-.hero{position:relative;overflow:hidden;background:var(--night) url(assets/hero-bg.webp) center top/100% auto no-repeat;color:var(--cream);padding:calc(45% + env(safe-area-inset-top)) 24px 22px}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,16,0) 30%,rgba(14,20,16,.78) 56%,var(--night) 74%)}
-.hero>*{position:relative;z-index:1}
-.eyebrow{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:15px;font-weight:600;color:#fff}
-.eyebrow svg{width:18px;height:18px;flex:none}
-.hero h1{margin:0;font-size:clamp(28px,8.2vw,38px);line-height:1.22;font-weight:800;letter-spacing:-.02em}
-.brand{margin:14px 0 0;font-size:15px;font-weight:900;letter-spacing:.01em;color:#FF4E1F}
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:rgba(246,246,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:1px solid #DADCDF;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px}
-.tab{border-color:#F6D3C7;color:#C94A24}
-.tab.on{background:var(--orange);border-color:var(--orange);color:#fff}
-.list{display:flex;flex-direction:column;gap:10px;padding:14px 16px 8px}
-.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.top{display:flex;gap:12px;align-items:center}
-.top img{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#EEE;flex:none}
-.info{min-width:0}
-.chip{display:inline-block;font-size:11px;font-weight:700;color:var(--pine);background:#E4F1E7;border-radius:6px;padding:2px 7px}
-.chip.soon{color:var(--red);background:#FBE9E6}
-h3{margin:5px 0 2px;font-size:17px;font-weight:700;line-height:1.3}
-.loc{margin:0;font-size:13px;color:var(--sub)}
-.menu{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.menu li{font-size:13px;background:#F4F4F2;border-radius:8px;padding:4px 9px}
-.when{display:flex;gap:6px;align-items:flex-start;margin:12px 0 0;font-size:13.5px;font-weight:600}
-.when svg{width:15px;height:15px;flex:none;margin-top:2px;fill:none;stroke:var(--orange);stroke-width:1.5;stroke-linecap:round}
-.how{margin:6px 0 0;font-size:13px;color:var(--sub)}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid #DADCDF;background:#fff;color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
-.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
-.btn:active{opacity:.75}
-.empty{padding:40px 16px;text-align:center;color:var(--sub);font-size:14px}
-footer{padding:20px 20px calc(36px + env(safe-area-inset-bottom));color:#8B8E92;font-size:11.5px;line-height:1.6}
-footer ul{margin:0;padding-left:16px}
-footer p{margin:0 0 6px;font-weight:700;color:#75787C}
-</style>
-</head>
-<body>
-<div class="page">
-<header class="hero">
-<p class="eyebrow"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.5 2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.5l-5.2 2.9L6 11.6l-4.4-4 5.9-.7z" fill="#FFD23F"/></svg>예약 가능 케이크 총 정리</p>
-<h1>크리스마스 케이크,<br>여기서 정하면 돼.</h1>
-<p class="brand">BB.MORNING</p>
-</header>
-<nav class="tabs" aria-label="지역"><button class="tab on" data-g="all">전체 44</button><button class="tab" data-g="서울">서울 28</button><button class="tab" data-g="경기·인천">경기·인천 9</button><button class="tab" data-g="그 외 지역">그 외 지역 7</button></nav>
-<main class="list" id="list">
-<article class="card" data-g="서울" data-id="6ab2a6a353a66c786f43187f" data-name="기욤 청담점">
-<div class="top"><img src="assets/6ab2a6a353a66c786f43187f.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>기욤 청담점</h3><p class="loc">서울 강남구</p></div></div>
-<ul class="menu"><li>루시(LUCIE)</li><li>에클라 드 노엘</li><li>옹딘(ONDINE)</li><li>돌멘(DOLMEN)</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 12/14~1/13</span></p>
-<p class="how">네이버 예약</p>
-<div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/13093133/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6ab2a6a353a66c786f43187f" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6afd219b0f46f6232c50ac39" data-name="듀자미 가로수길점">
-<div class="top"><img src="assets/6afd219b0f46f6232c50ac39.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>듀자미 가로수길점</h3><p class="loc">서울 강남구</p></div></div>
-<ul class="menu"><li>화이트 부슈 드 노엘</li><li>초코 CHOCO!!</li><li>카라멜 소금케이크</li><li>밀푀유 스트로베리</li><li>보늬밤밤밤</li><li>보드라운 딸기 생크림케이크</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>예약 접수 ~12/23</span></p>
-<p class="how">매장 전화 02-3443-0030</p>
-<div class="btns"><a class="btn primary" href="https://www.instagram.com/p/Dfx_xlWk4Vx/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/6afd219b0f46f6232c50ac39" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a97b3a766fa4927f27cb878" data-name="로흐">
-<div class="top"><img src="assets/6a97b3a766fa4927f27cb878.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>로흐</h3><p class="loc">서울 강남구</p></div></div>
-<ul class="menu"><li>딸기 프레지에(미니·1호·2호)</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>얼리버드 ~11/30 · 픽업 3영업일 전까지 예약</span></p>
-<p class="how">스마트스토어 · 카카오톡 채널 ‘로흐’</p>
-<div class="btns"><a class="btn primary" href="https://smartstore.naver.com/lorseoul" target="_blank" rel="noopener" data-act="reserve" data-host="smartstore.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a97b3a766fa4927f27cb878" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a8d3beab53c778810dcafed" data-name="파티세리 후르츠">
-<div class="top"><img src="assets/6a8d3beab53c778810dcafed.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>파티세리 후르츠</h3><p class="loc">서울 강남구</p></div></div>
-<ul class="menu"><li>산타 마을 돔 타르트</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>얼리버드 ~11/30 · 픽업 12/10~26</span></p>
-<p class="how">네이버 예약 · 구글폼</p>
-<div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/1182897501/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8d3beab53c778810dcafed" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="698c20283ecabe88d032fd8f" data-name="프랑스 과자점 브리앙">
-<div class="top"><img src="assets/698c20283ecabe88d032fd8f.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>프랑스 과자점 브리앙</h3><p class="loc">서울 강남구</p></div></div>
-
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>12/18~25 주간 예약</span></p>
-<p class="how">매장 전화</p>
-<div class="btns"><a class="btn primary" href="https://www.instagram.com/biscuiterie_brillant/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/698c20283ecabe88d032fd8f" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6aec86de0e2e4607ccea11a2" data-name="누니케이크">
-<div class="top"><img src="assets/6aec86de0e2e4607ccea11a2.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>누니케이크</h3><p class="loc">서울 강북구</p></div></div>
-<ul class="menu"><li>케익짠</li><li>눈사람 브라우니</li><li>머핀 5구</li><li>초코초코딸기</li><li>이글루</li><li>눈사람 떠먹케</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>얼리버드 ~11/30 · 픽업 12/18~26</span></p>
-<p class="how">카카오톡 채널 전용</p>
-<div class="btns"><a class="btn primary" href="http://pf.kakao.com/_htNVn" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6aec86de0e2e4607ccea11a2" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="69541d98e85414691540cece" data-name="고드니 마곡점">
-<div class="top"><img src="assets/69541d98e85414691540cece.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>고드니 마곡점</h3><p class="loc">서울 강서구</p></div></div>
-<ul class="menu"><li>산타 스노우</li><li>딸기 루이보스 머랭롤</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 12/3~</span></p>
-<p class="how">네이버 예약 · 마곡 본점 픽업</p>
-<div class="btns"><a class="btn primary" href="https://linktr.ee/cafegodny" target="_blank" rel="noopener" data-act="reserve" data-host="linktr.ee">예약하기</a><a class="btn" href="bbangmorning://bakery/69541d98e85414691540cece" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a97b3a766fa4927f27cb879" data-name="떼헤브">
-<div class="top"><img src="assets/6a97b3a766fa4927f27cb879.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>떼헤브</h3><p class="loc">서울 강서구</p></div></div>
-<ul class="menu"><li>생토노레 프레즈</li><li>오렌지 헤이즐넛 바스켓</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>얼리버드 ~11/30</span></p>
-<p class="how">네이버 예약</p>
-<div class="btns"><a class="btn primary" href="https://linktr.ee/tes.reves.seoul" target="_blank" rel="noopener" data-act="reserve" data-host="linktr.ee">예약하기</a><a class="btn" href="bbangmorning://bakery/6a97b3a766fa4927f27cb879" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6984245380f5996a199d2fcc" data-name="청아함">
-<div class="top"><img src="assets/6984245380f5996a199d2fcc.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>청아함</h3><p class="loc">서울 강서구</p></div></div>
-<ul class="menu"><li>꽈당 산타 불꽃케이크</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>소진 시 마감</span></p>
-<p class="how">온라인 주문 · 방문 픽업</p>
-<div class="btns"><a class="btn primary" href="https://litt.ly/chungaham" target="_blank" rel="noopener" data-act="reserve" data-host="litt.ly">예약하기</a><a class="btn" href="bbangmorning://bakery/6984245380f5996a199d2fcc" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="699a73cfd3701b4ea8697c3c" data-name="타르데마 베이커리 방화">
-<div class="top"><img src="assets/699a73cfd3701b4ea8697c3c.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>타르데마 베이커리 방화</h3><p class="loc">서울 강서구</p></div></div>
-<ul class="menu"><li>초코 키리쉬 녹턴 프리미엄</li><li>딸기폭탄시루</li></ul>
-
-<p class="how">프로필 링크에서 케이크 예약</p>
-<div class="btns"><a class="btn primary" href="https://litt.ly/tardemah" target="_blank" rel="noopener" data-act="reserve" data-host="litt.ly">예약하기</a><a class="btn" href="bbangmorning://bakery/699a73cfd3701b4ea8697c3c" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6abcc4eff85c4b49b225dde6" data-name="조잇">
-<div class="top"><img src="assets/6abcc4eff85c4b49b225dde6.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>조잇</h3><p class="loc">서울 광진구</p></div></div>
-<ul class="menu"><li>산타 휘낭시에 케이크</li><li>산타 슈톨렌 세트</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>얼리버드 ~12/14 · 픽업 12/19~25</span></p>
-<p class="how">네이버 예약</p>
-<div class="btns"><a class="btn primary" href="https://naver.me/xvCMHj47" target="_blank" rel="noopener" data-act="reserve" data-host="naver.me">예약하기</a><a class="btn" href="bbangmorning://bakery/6abcc4eff85c4b49b225dde6" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6abcc4eff85c4b49b225ddde" data-name="뚜와무와 과자점">
-<div class="top"><img src="assets/6abcc4eff85c4b49b225ddde.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>뚜와무와 과자점</h3><p class="loc">서울 도봉구</p></div></div>
-<ul class="menu"><li>글루텐프리 통딸기케이크</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 1일 전까지 예약</span></p>
-<p class="how">카카오톡 채널 · 네이버 예약</p>
-<div class="btns"><a class="btn primary" href="https://link.inpock.co.kr/toimoi_dessert" target="_blank" rel="noopener" data-act="reserve" data-host="link.inpock.co.kr">예약하기</a><a class="btn" href="bbangmorning://bakery/6abcc4eff85c4b49b225ddde" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a9521d37abe4553f501e00e" data-name="Are&amp;am">
-<div class="top"><img src="assets/6a9521d37abe4553f501e00e.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>Are&amp;am</h3><p class="loc">서울 마포구</p></div></div>
-<ul class="menu"><li>조각케이크+초코레터링(주문제작)</li><li>초콜릿 크림케이크</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>시즌 한정 주문 제작</span></p>
-<p class="how">카카오톡 채널(주문 제작)</p>
-<div class="btns"><a class="btn primary" href="http://pf.kakao.com/_XDSdK/106970119" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a9521d37abe4553f501e00e" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="69d73a3d80f5990ded12d453" data-name="과자방">
-<div class="top"><img src="assets/69d73a3d80f5990ded12d453.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>과자방</h3><p class="loc">서울 마포구</p></div></div>
-<ul class="menu"><li>사팡 드 노엘: 고요한 밤</li><li>사팡 드 노엘: 화려한 밤</li><li>프레지에 부케</li><li>산타의 선물(구움과자 세트)</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>11/30(월) 19시 예약 오픈</span></p>
-<p class="how">네이버 스마트스토어 전용</p>
-<div class="btns"><a class="btn primary" href="https://smartstore.naver.com/cookieroom1204" target="_blank" rel="noopener" data-act="reserve" data-host="smartstore.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/69d73a3d80f5990ded12d453" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a8c579bb53c778810dcaf51" data-name="구떼앤구">
-<div class="top"><img src="assets/6a8c579bb53c778810dcaf51.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>구떼앤구</h3><p class="loc">서울 마포구</p></div></div>
-<ul class="menu"><li>딸기 생크림 케이크</li><li>딸기 프레지에 케이크</li></ul>
-
-<p class="how">네이버 예약 · DM</p>
-<div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/2028530133/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8c579bb53c778810dcaf51" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6abcc4eef85c4b49b225dddc" data-name="오피스오브">
-<div class="top"><img src="assets/6abcc4eef85c4b49b225dddc.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>오피스오브</h3><p class="loc">서울 마포구</p></div></div>
-<ul class="menu"><li>모찌치즈케이크 버라이어티 홀케이크(피스타치오 두바이·딸기피스타치오·고구마크럼블)</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 3일 전까지 예약</span></p>
-<p class="how">카카오톡 채널</p>
-<div class="btns"><a class="btn primary" href="http://pf.kakao.com/_lxnMxan" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6abcc4eef85c4b49b225dddc" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6afc03e8fa35521eef1619e7" data-name="크림라벨 마포도화점">
-<div class="top"><img src="assets/6afc03e8fa35521eef1619e7.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>크림라벨 마포도화점</h3><p class="loc">서울 마포구</p></div></div>
-<ul class="menu"><li>크리스마스 딸기 케이크(미니·1호)</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>1차 12/1(화) 14시 · 2차 12/7(월) 14시 오픈</span></p>
-<p class="how">네이버 예약</p>
-<div class="btns"><a class="btn primary" href="http://link.inpock.co.kr/creamlabel" target="_blank" rel="noopener" data-act="reserve" data-host="link.inpock.co.kr">예약하기</a><a class="btn" href="bbangmorning://bakery/6afc03e8fa35521eef1619e7" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="69d73a3d80f5990ded12d454" data-name="라뚜셩트">
-<div class="top"><img src="assets/69d73a3d80f5990ded12d454.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>라뚜셩트</h3><p class="loc">서울 서초구</p></div></div>
-<ul class="menu"><li>드타미 콜라보 미니 3단 케이크</li><li>딸기생크림 홀케이크</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>콜라보 케이크 픽업 12/23~27(이구키즈 성수)</span></p>
-<p class="how">29CM(콜라보 케이크) · 홈페이지 주문서</p>
-<div class="btns"><a class="btn primary" href="https://ticket.29cm.co.kr/catalog/4377550" target="_blank" rel="noopener" data-act="reserve" data-host="ticket.29cm.co.kr">예약하기</a><a class="btn" href="bbangmorning://bakery/69d73a3d80f5990ded12d454" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a8e8db909d4f1f6ea6212da" data-name="보나블랑제리">
-<div class="top"><img src="assets/6a8e8db909d4f1f6ea6212da.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>보나블랑제리</h3><p class="loc">서울 서초구</p></div></div>
-<ul class="menu"><li>딸기쇼트케이크 1호</li><li>초코롤케이크</li><li>바스크치즈케이크</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>선주문 할인 ~11/30 · 픽업 12/24~25</span></p>
-<p class="how">네이버 예약</p>
-<div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/1704466217/home" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8e8db909d4f1f6ea6212da" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="69d73a3d80f5990ded12d44b" data-name="앨리스프로젝트">
-<div class="top"><img src="assets/69d73a3d80f5990ded12d44b.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>앨리스프로젝트</h3><p class="loc">서울 서초구</p></div></div>
-<ul class="menu"><li>머랭 롤라드</li><li>핑크 페퍼 딸기 케이크</li><li>피스타치오 레몬 케이크</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 12/3~12/30(목~일)</span></p>
-<p class="how">네이버 예약(사전 예약제)</p>
-<div class="btns"><a class="btn primary" href="https://naver.me/FS5FEbNC" target="_blank" rel="noopener" data-act="reserve" data-host="naver.me">예약하기</a><a class="btn" href="bbangmorning://bakery/69d73a3d80f5990ded12d44b" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a8e8db909d4f1f6ea6212be" data-name="카스타니아">
-<div class="top"><img src="assets/6a8e8db909d4f1f6ea6212be.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>카스타니아</h3><p class="loc">서울 성동구</p></div></div>
-<ul class="menu"><li>파구스</li><li>피오니</li><li>크리스마스 룩소르</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 12/18~31</span></p>
-<p class="how">구글폼</p>
-<div class="btns"><a class="btn primary" href="https://forms.gle/u9BYJ757esm6npE58" target="_blank" rel="noopener" data-act="reserve" data-host="forms.gle">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8e8db909d4f1f6ea6212be" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a8e8db909d4f1f6ea6212b8" data-name="크림라벨 서울숲 본점">
-<div class="top"><img src="assets/6a8e8db909d4f1f6ea6212b8.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>크림라벨 서울숲 본점</h3><p class="loc">서울 성동구</p></div></div>
-<ul class="menu"><li>크리스마스 딸기 케이크(미니·1호)</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>1차 12/1(화) 14시 · 2차 12/7(월) 14시 오픈</span></p>
-<p class="how">네이버 예약</p>
-<div class="btns"><a class="btn primary" href="http://link.inpock.co.kr/creamlabel" target="_blank" rel="noopener" data-act="reserve" data-host="link.inpock.co.kr">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8e8db909d4f1f6ea6212b8" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a8092416b2cb3c6061e8833" data-name="나폴레옹과자점 본점">
-<div class="top"><img src="assets/6a8092416b2cb3c6061e8833.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>나폴레옹과자점 본점</h3><p class="loc">서울 성북구</p></div></div>
-<ul class="menu"><li>Love actually</li><li>Christmas box</li><li>Choco tree Brownie</li><li>Snow Wings</li><li>London Chocolate cake</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>예약 12/1~12/15 · 픽업 12/23~27</span></p>
-<p class="how">공식 홈페이지 전용</p>
-<div class="btns"><a class="btn primary" href="http://www.napoleonbakery.co.kr" target="_blank" rel="noopener" data-act="reserve" data-host="napoleonbakery.co.kr">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8092416b2cb3c6061e8833" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="69541d98e85414691540cf35" data-name="빵미숙">
-<div class="top"><img src="assets/69541d98e85414691540cf35.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>빵미숙</h3><p class="loc">서울 성북구</p></div></div>
-<ul class="menu"><li>딸기생크림케이크 1호</li><li>딸기바구니케이크 1호</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>11/24부터 예약</span></p>
-<p class="how">카카오톡 채널 · 전화 02-921-3296</p>
-<div class="btns"><a class="btn primary" href="http://pf.kakao.com/_xoHpxjG" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/69541d98e85414691540cf35" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a8e8db809d4f1f6ea6212a3" data-name="크레뮤 클럽">
-<div class="top"><img src="assets/6a8e8db809d4f1f6ea6212a3.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>크레뮤 클럽</h3><p class="loc">서울 송파구</p></div></div>
-<ul class="menu"><li>딸기 크레뮤 케이크</li><li>딸기 바닐라 바스크치즈</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>12/21~25 픽업분 11/30(월) 오픈</span></p>
-<p class="how">카카오톡 채널</p>
-<div class="btns"><a class="btn primary" href="http://pf.kakao.com/_ZZxhuG" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8e8db809d4f1f6ea6212a3" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a9521d27abe4553f501dffb" data-name="팻어케이크 잠실본점">
-<div class="top"><img src="assets/6a9521d27abe4553f501dffb.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>팻어케이크 잠실본점</h3><p class="loc">서울 송파구</p></div></div>
-<ul class="menu"><li>딸기생크림(미니·1호)</li><li>초코딸기(미니·1호)</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>1차 12/7(월) 14시 · 2차 12/14(월) 14시 오픈 · 픽업 12/23~25</span></p>
-<p class="how">네이버 예약 전용</p>
-<div class="btns"><a class="btn primary" href="https://litt.ly/patacake" target="_blank" rel="noopener" data-act="reserve" data-host="litt.ly">예약하기</a><a class="btn" href="bbangmorning://bakery/6a9521d27abe4553f501dffb" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6a6b03cea0cc3a9e15067d98" data-name="파티스리 데시데">
-<div class="top"><img src="assets/6a6b03cea0cc3a9e15067d98.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>파티스리 데시데</h3><p class="loc">서울 종로구</p></div></div>
-<ul class="menu"><li>크리스마스 백설</li></ul>
-
-<p class="how">구글폼</p>
-<div class="btns"><a class="btn primary" href="https://forms.gle/5sGPkcmtehPF5K3o9" target="_blank" rel="noopener" data-act="reserve" data-host="forms.gle">예약하기</a><a class="btn" href="bbangmorning://bakery/6a6b03cea0cc3a9e15067d98" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="서울" data-id="6ad79e044d2aaa44c2e00dc3" data-name="필로프">
-<div class="top"><img src="assets/6ad79e044d2aaa44c2e00dc3.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>필로프</h3><p class="loc">서울 중구</p></div></div>
-<ul class="menu"><li>빅토리아케이크</li><li>레드리본케이크</li><li>핑크마틸다케이크</li><li>피스타치오치즈케이크</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>1차 예약 ~12/7 · 픽업 12/18~26</span></p>
-<p class="how">카카오톡 채널 ‘pilope’</p>
-<div class="btns"><a class="btn primary" href="http://pf.kakao.com/_xjxbcxbxj/chat" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6ad79e044d2aaa44c2e00dc3" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="경기·인천" data-id="6ac47f36d3233b3b48eeb672" data-name="푸른달열엿새 베이커리">
-<div class="top"><img src="assets/6ac47f36d3233b3b48eeb672.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>푸른달열엿새 베이커리</h3><p class="loc">경기 고양시 덕양구</p></div></div>
-<ul class="menu"><li>순우유 생크림 케이크</li><li>고구마 케이크</li><li>딸기듬뿍 케이크</li><li>키리쉬 생크림 케이크</li><li>딸기 타르트</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>사전예약 12/1~12/20 · 수령 12/23~25</span></p>
-<p class="how">매장 문의</p>
-<div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgMYQlsy40P/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/6ac47f36d3233b3b48eeb672" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="경기·인천" data-id="69d73a3d80f5990ded12d42c" data-name="젠틀러">
-<div class="top"><img src="assets/69d73a3d80f5990ded12d42c.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>젠틀러</h3><p class="loc">경기 성남시 분당구</p></div></div>
-<ul class="menu"><li>노엘 베어</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>예약 ~12/13 · 픽업 12/22~25</span></p>
-<p class="how">네이버 예약 전용</p>
-<div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/1475866986/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/69d73a3d80f5990ded12d42c" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="경기·인천" data-id="69847771a45cbae1f1a1eaaa" data-name="민유">
-<div class="top"><img src="assets/69847771a45cbae1f1a1eaaa.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>민유</h3><p class="loc">경기 수원시 권선구</p></div></div>
-<ul class="menu"><li>레드 리본 스트로베리 초코 케이크</li><li>산타의 딸기 정원 케이크</li><li>스노우 빌리지 야호!</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>11/22부터 예약</span></p>
-<p class="how">카카오톡 채널 ‘meanu’</p>
-<div class="btns"><a class="btn primary" href="https://litt.ly/aruem8911" target="_blank" rel="noopener" data-act="reserve" data-host="litt.ly">예약하기</a><a class="btn" href="bbangmorning://bakery/69847771a45cbae1f1a1eaaa" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="경기·인천" data-id="6abfabffdb9a7d53a960b7a4" data-name="하츠코이">
-<div class="top"><img src="assets/6abfabffdb9a7d53a960b7a4.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>하츠코이</h3><p class="loc">경기 의정부시</p></div></div>
-<ul class="menu"><li>눈쌓인 롤케이크</li><li>부쉬드노엘</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>12/8까지 예약 시 10% 할인</span></p>
-<p class="how">카카오톡 채널(채널 소식 공지 확인)</p>
-<div class="btns"><a class="btn primary" href="https://linktr.ee/cafe_hatsukoi" target="_blank" rel="noopener" data-act="reserve" data-host="linktr.ee">예약하기</a><a class="btn" href="bbangmorning://bakery/6abfabffdb9a7d53a960b7a4" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="경기·인천" data-id="6ab3b78d61d6726365f1bf19" data-name="카케야">
-<div class="top"><img src="assets/6ab3b78d61d6726365f1bf19.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>카케야</h3><p class="loc">경기 화성시 동탄구</p></div></div>
-<ul class="menu"><li>이글루</li><li>눈꽃</li><li>모자(Santa Hat)</li><li>산타</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 11/30~12/31</span></p>
-<p class="how">네이버 예약</p>
-<div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/2082742170/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6ab3b78d61d6726365f1bf19" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="경기·인천" data-id="6adcb115136d4cf4ae47b495" data-name="로니케이크">
-<div class="top"><img src="assets/6adcb115136d4cf4ae47b495.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>로니케이크</h3><p class="loc">경기 화성시 효행구</p></div></div>
-<ul class="menu"><li>빅토리아</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 12/22~26</span></p>
-<p class="how">네이버 예약 · DM · 매장 방문</p>
-<div class="btns"><a class="btn primary" href="https://naver.me/xOdrdLrD" target="_blank" rel="noopener" data-act="reserve" data-host="naver.me">예약하기</a><a class="btn" href="bbangmorning://bakery/6adcb115136d4cf4ae47b495" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="경기·인천" data-id="699d64b03cbdbc1e807565e9" data-name="쉼,베이커리">
-<div class="top"><img src="assets/699d64b03cbdbc1e807565e9.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>쉼,베이커리</h3><p class="loc">인천 남동구</p></div></div>
-<ul class="menu"><li>딸기 생크림 케이크</li></ul>
-
-<p class="how">인스타그램 DM · 매장 문의</p>
-<div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgJat4ZHzZC/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/699d64b03cbdbc1e807565e9" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="경기·인천" data-id="6b030d6f0f46f6232c50d4af" data-name="BP:D CAFE 비피디 카페">
-<div class="top"><img src="assets/6b030d6f0f46f6232c50d4af.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>BP:D CAFE 비피디 카페</h3><p class="loc">인천 부평구</p></div></div>
-<ul class="menu"><li>크리스마스 딸기 우유</li><li>크리스마스 딸기 초코</li><li>크리스마스 누텔라 딸기</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>12/23~25 픽업 예약 가능</span></p>
-<p class="how">카카오톡 채널 ‘BPD CAFE’ 전용</p>
-<div class="btns"><a class="btn primary" href="http://pf.kakao.com/_xjtwxeK" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6b030d6f0f46f6232c50d4af" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="경기·인천" data-id="699d68c290a5087a6f1074cf" data-name="실리제롬">
-<div class="top"><img src="assets/699d68c290a5087a6f1074cf.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>실리제롬</h3><p class="loc">인천 부평구</p></div></div>
-<ul class="menu"><li>딸기 피스타치오 프레지에</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>예약 ~12/20 · 수령 12/23~25</span></p>
-<p class="how">전화 032-363-2505 · DM</p>
-<div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgJjKQFBopi/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/699d68c290a5087a6f1074cf" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="그 외 지역" data-id="6ad631da45a2050fbfce9e3f" data-name="어바웃유">
-<div class="top"><img src="assets/6ad631da45a2050fbfce9e3f.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>어바웃유</h3><p class="loc">강원 강릉시</p></div></div>
-
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>11/27부터 주문</span></p>
-<p class="how">카카오톡 채널 ‘어바웃유’</p>
-<div class="btns"><a class="btn primary" href="https://pf.kakao.com/_XADxdC" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6ad631da45a2050fbfce9e3f" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="그 외 지역" data-id="69a3721f5a4e15bfd1bfd205" data-name="브라이드그룸">
-<div class="top"><img src="assets/69a3721f5a4e15bfd1bfd205.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>브라이드그룸</h3><p class="loc">강원 춘천시</p></div></div>
-<ul class="menu"><li>생크림 머랭롤케이크</li></ul>
-
-<p class="how">전화 033-261-1225</p>
-<div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgJr9lpBXFb/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/69a3721f5a4e15bfd1bfd205" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="그 외 지역" data-id="6acdfa7d4253d3a12edd0e9e" data-name="놀러갈게 창원점">
-<div class="top"><img src="assets/6acdfa7d4253d3a12edd0e9e.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>놀러갈게 창원점</h3><p class="loc">경남 창원시 성산구</p></div></div>
-<ul class="menu"><li>스노우맨 통나무 케이크</li><li>화이트 스트로베리 통나무 케이크</li><li>산타멍 케이크</li><li>크리스마스 컵케이크</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>사전예약 할인 ~12/15 · 픽업 12/20~27</span></p>
-<p class="how">카카오톡 채널 ‘놀러갈게’</p>
-<div class="btns"><a class="btn primary" href="https://linktr.ee/nolleogalge" target="_blank" rel="noopener" data-act="reserve" data-host="linktr.ee">예약하기</a><a class="btn" href="bbangmorning://bakery/6acdfa7d4253d3a12edd0e9e" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="그 외 지역" data-id="698b0b7b11e29468810a4acf" data-name="라파의하루">
-<div class="top"><img src="assets/698b0b7b11e29468810a4acf.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>라파의하루</h3><p class="loc">울산 중구</p></div></div>
-<ul class="menu"><li>눈사람 딸기</li><li>데굴데굴 북극곰</li><li>산타의 딸기 가나슈 케이크</li></ul>
-
-<p class="how">인스타그램 DM</p>
-<div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgFQwYWARqW/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/698b0b7b11e29468810a4acf" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="그 외 지역" data-id="6984245380f5996a199d2fc5" data-name="온심당베이커리">
-<div class="top"><img src="assets/6984245380f5996a199d2fc5.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>온심당베이커리</h3><p class="loc">전북 전주시 완산구</p></div></div>
-<ul class="menu"><li>딸기 케이크</li><li>딸기망고 케이크</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>사전예약 12/7~12/19 · 픽업 12/23~26</span></p>
-<p class="how">매장 전화 063-221-9096 · 방문</p>
-<div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgEqSF3TMxd/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/6984245380f5996a199d2fc5" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="그 외 지역" data-id="6a6b03cfa0cc3a9e15067da0" data-name="파울로빵집">
-<div class="top"><img src="assets/6a6b03cfa0cc3a9e15067da0.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>파울로빵집</h3><p class="loc">충남 천안시 서북구</p></div></div>
-<ul class="menu"><li>슈톨렌</li><li>파운드케이크</li></ul>
-
-<p class="how">매장 전화</p>
-<div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DfbpTcxzPj1/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/6a6b03cfa0cc3a9e15067da0" data-act="bakery">빵집 보기</a></div>
-</article><article class="card" data-g="그 외 지역" data-id="699e462bd1315ec7fe03316d" data-name="듀레베이커리 호암점">
-<div class="top"><img src="assets/699e462bd1315ec7fe03316d.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>듀레베이커리 호암점</h3><p class="loc">충북 충주시</p></div></div>
-<ul class="menu"><li>사랑나눔 크리스마스 기부케이크</li></ul>
-<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>사전예약 ~12/22 · 픽업 12/21~25</span></p>
-<p class="how">매장 사전예약 · 네이버 예약</p>
-<div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgELUbEkxqk/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/699e462bd1315ec7fe03316d" data-act="bakery">빵집 보기</a></div>
-</article>
-</main>
-<footer>
-<p>꼭 확인해 주세요</p>
-<ul>
-<li>이 페이지는 각 빵집이 공개한 공지를 빵모닝이 모아 정리한 안내예요(11월 28일 기준). 빵모닝은 예약·판매 당사자가 아니에요.</li>
-<li>메뉴·가격·예약 기간·수량은 빵집 사정에 따라 바뀌거나 일찍 마감될 수 있어요. 예약 전 각 빵집의 공지를 꼭 확인해 주세요.</li>
-<li>예약·결제·취소·환불 등 정확한 내용은 해당 빵집에 직접 문의해 주세요.</li>
-<li>잘못된 정보나 수정·삭제 요청은 인스타그램 @bbang.morning 으로 알려 주세요.</li>
-</ul>
-</footer>
-</div>
-<script>
-(function(){
-  var GA_ID="G-JK5EXMS3BD";
-  var inApp=/bbangmorning/i.test(navigator.userAgent)||!!window.flutter_inappwebview||!!window.BbangMorning;
-  window.dataLayer=window.dataLayer||[];
-  function gtag(){dataLayer.push(arguments)}
-  window.gtag=gtag;
-  if(GA_ID){
-    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
-    gtag('js',new Date());
-    gtag('config',GA_ID,{transport_type:'beacon',page_title:'xmas-cake',in_app:inApp?'1':'0'});
-  }
-  function track(name,p){p=p||{};p.page='xmas-cake';p.in_app=inApp?'1':'0';p.transport_type='beacon';gtag('event',name,p)}
-  document.addEventListener('click',function(ev){
-    var a=ev.target.closest('a[data-act]');
-    if(a){
-      var c=a.closest('.card');var act=a.getAttribute('data-act');
-      track(act==='bakery'?'xmas_bakery_click':'xmas_reserve_click',{bakery_id:c.dataset.id,bakery_name:c.dataset.name,link_type:act,link_host:a.getAttribute('data-host')||'app'});
-      return;
-    }
-    var t=ev.target.closest('.tab');
-    if(t){
-      var g=t.dataset.g;
-      document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t)});
-      document.querySelectorAll('.card').forEach(function(x){x.hidden=!(g==='all'||x.dataset.g===g)});
-      track('xmas_filter_click',{region:g});
-      window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'});
-    }
-  });
-  var fired={};
-  window.addEventListener('scroll',function(){
-    var d=document.documentElement,p=(window.scrollY+window.innerHeight)/d.scrollHeight;
-    [50,90].forEach(function(n){if(p*100>=n&&!fired[n]){fired[n]=1;track('xmas_scroll',{percent:n})}});
-  },{passive:true});
-})();
-</script>
-</body>
-</html>
+    <html lang="ko">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>크리스마스 케이크 예약 총정리</title>
+    <meta name="description" content="지금 예약할 수 있는 크리스마스 케이크 45곳. 메뉴와 예약 기간, 예약 링크를 한 번에.">
+    <meta property="og:title" content="크리스마스 케이크 예약 총정리">
+    <meta property="og:description" content="지금 예약할 수 있는 크리스마스 케이크 45곳. 메뉴·예약 기간·예약 링크를 한 번에.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0E1410">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <style>
+    :root{--ink:#292A2B;--sub:#6B6E72;--line:#ECEDEF;--bg:#F6F6F4;--card:#fff;--orange:#EB5D34;--night:#0E1410;--cream:#F4FBD8;--pine:#1B3A2A;--red:#C8362F}
+    *{box-sizing:border-box}[hidden]{display:none!important}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.45;word-break:keep-all}
+    .page{max-width:560px;margin:0 auto;background:var(--bg);min-height:100vh}
+    .hero{position:relative;overflow:hidden;background:var(--night) url(assets/hero-bg.webp) center top/100% auto no-repeat;color:var(--cream);padding:calc(45% + env(safe-area-inset-top)) 24px 22px}
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,16,0) 30%,rgba(14,20,16,.78) 56%,var(--night) 74%)}
+    .hero>*{position:relative;z-index:1}
+    .eyebrow{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:15px;font-weight:600;color:#fff}
+    .eyebrow svg{width:18px;height:18px;flex:none}
+    .hero h1{margin:0;font-size:clamp(28px,8.2vw,38px);line-height:1.22;font-weight:800;letter-spacing:-.02em}
+    .brand{margin:14px 0 0;font-size:15px;font-weight:900;letter-spacing:.01em;color:#FF4E1F}
+    .tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:rgba(246,246,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{flex:none;border:1px solid #DADCDF;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px}
+    .tab{border-color:#F6D3C7;color:#C94A24}
+    .tab.on{background:var(--orange);border-color:var(--orange);color:#fff}
+    .list{display:flex;flex-direction:column;gap:10px;padding:14px 16px 8px}
+    .card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    .top{display:flex;gap:12px;align-items:center}
+    .top img{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#EEE;flex:none}
+    .info{min-width:0}
+    .chip{display:inline-block;font-size:11px;font-weight:700;color:var(--pine);background:#E4F1E7;border-radius:6px;padding:2px 7px}
+    .chip.soon{color:var(--red);background:#FBE9E6}
+    h3{margin:5px 0 2px;font-size:17px;font-weight:700;line-height:1.3}
+    .loc{margin:0;font-size:13px;color:var(--sub)}
+    .menu{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+    .menu li{font-size:13px;background:#F4F4F2;border-radius:8px;padding:4px 9px}
+    .when{display:flex;gap:6px;align-items:flex-start;margin:12px 0 0;font-size:13.5px;font-weight:600}
+    .when svg{width:15px;height:15px;flex:none;margin-top:2px;fill:none;stroke:var(--orange);stroke-width:1.5;stroke-linecap:round}
+    .how{margin:6px 0 0;font-size:13px;color:var(--sub)}
+    .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+    .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid #DADCDF;background:#fff;color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
+    .btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+    .btn:active{opacity:.75}
+    .empty{padding:40px 16px;text-align:center;color:var(--sub);font-size:14px}
+    footer{padding:20px 20px calc(36px + env(safe-area-inset-bottom));color:#8B8E92;font-size:11.5px;line-height:1.6}
+    footer ul{margin:0;padding-left:16px}
+    footer p{margin:0 0 6px;font-weight:700;color:#75787C}
+    </style>
+    </head>
+    <body>
+    <div class="page">
+    <header class="hero">
+    <p class="eyebrow"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.5 2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.5l-5.2 2.9L6 11.6l-4.4-4 5.9-.7z" fill="#FFD23F"/></svg>예약 가능 케이크 총 정리</p>
+    <h1>크리스마스 케이크,<br>여기서 정하면 돼.</h1>
+    <p class="brand">BB.MORNING</p>
+    </header>
+    <nav class="tabs" aria-label="지역"><button class="tab on" data-g="all">전체 45</button><button class="tab" data-g="서울">서울 29</button><button class="tab" data-g="경기·인천">경기·인천 9</button><button class="tab" data-g="그 외 지역">그 외 지역 7</button></nav>
+    <main class="list" id="list">
+    <article class="card" data-g="서울" data-id="6ab2a6a353a66c786f43187f" data-name="기욤 청담점">
+    <div class="top"><img src="assets/6ab2a6a353a66c786f43187f.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>기욤 청담점</h3><p class="loc">서울 강남구</p></div></div>
+    <ul class="menu"><li>루시(LUCIE)</li><li>에클라 드 노엘</li><li>옹딘(ONDINE)</li><li>돌멘(DOLMEN)</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 12/14~1/13</span></p>
+    <p class="how">네이버 예약</p>
+    <div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/13093133/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6ab2a6a353a66c786f43187f" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6afd219b0f46f6232c50ac39" data-name="듀자미 가로수길점">
+    <div class="top"><img src="assets/6afd219b0f46f6232c50ac39.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>듀자미 가로수길점</h3><p class="loc">서울 강남구</p></div></div>
+    <ul class="menu"><li>화이트 부슈 드 노엘</li><li>초코 CHOCO!!</li><li>카라멜 소금케이크</li><li>밀푀유 스트로베리</li><li>보늬밤밤밤</li><li>보드라운 딸기 생크림케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>예약 접수 ~12/23</span></p>
+    <p class="how">매장 전화 02-3443-0030</p>
+    <div class="btns"><a class="btn primary" href="https://www.instagram.com/p/Dfx_xlWk4Vx/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/6afd219b0f46f6232c50ac39" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a97b3a766fa4927f27cb878" data-name="로흐">
+    <div class="top"><img src="assets/6a97b3a766fa4927f27cb878.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>로흐</h3><p class="loc">서울 강남구</p></div></div>
+    <ul class="menu"><li>딸기 프레지에(미니·1호·2호)</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>얼리버드 ~11/30 · 픽업 3영업일 전까지 예약</span></p>
+    <p class="how">스마트스토어 · 카카오톡 채널 ‘로흐’</p>
+    <div class="btns"><a class="btn primary" href="https://smartstore.naver.com/lorseoul" target="_blank" rel="noopener" data-act="reserve" data-host="smartstore.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a97b3a766fa4927f27cb878" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a8d3beab53c778810dcafed" data-name="파티세리 후르츠">
+    <div class="top"><img src="assets/6a8d3beab53c778810dcafed.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>파티세리 후르츠</h3><p class="loc">서울 강남구</p></div></div>
+    <ul class="menu"><li>산타 마을 돔 타르트</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>얼리버드 ~11/30 · 픽업 12/10~26</span></p>
+    <p class="how">네이버 예약 · 구글폼</p>
+    <div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/1182897501/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8d3beab53c778810dcafed" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="698c20283ecabe88d032fd8f" data-name="프랑스 과자점 브리앙">
+    <div class="top"><img src="assets/698c20283ecabe88d032fd8f.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>프랑스 과자점 브리앙</h3><p class="loc">서울 강남구</p></div></div>
+    
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>12/18~25 주간 예약</span></p>
+    <p class="how">매장 전화</p>
+    <div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgCQeS1mfIq/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/698c20283ecabe88d032fd8f" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6ad2cd1cb2ac97c886e8c33c" data-name="카페 희와">
+    <div class="top"><img src="assets/6ad2cd1cb2ac97c886e8c33c.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>카페 희와</h3><p class="loc">서울 강동구</p></div></div>
+    <ul class="menu"><li>초코 케이크</li></ul>
+    
+    <p class="how">네이버 예약 · 오픈카톡</p>
+    <div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/2030896334/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6ad2cd1cb2ac97c886e8c33c" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6aec86de0e2e4607ccea11a2" data-name="누니케이크">
+    <div class="top"><img src="assets/6aec86de0e2e4607ccea11a2.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>누니케이크</h3><p class="loc">서울 강북구</p></div></div>
+    <ul class="menu"><li>케익짠</li><li>눈사람 브라우니</li><li>머핀 5구</li><li>초코초코딸기</li><li>이글루</li><li>눈사람 떠먹케</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>얼리버드 ~11/30 · 픽업 12/18~26</span></p>
+    <p class="how">카카오톡 채널 전용</p>
+    <div class="btns"><a class="btn primary" href="http://pf.kakao.com/_htNVn" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6aec86de0e2e4607ccea11a2" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="69541d98e85414691540cece" data-name="고드니 마곡점">
+    <div class="top"><img src="assets/69541d98e85414691540cece.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>고드니 마곡점</h3><p class="loc">서울 강서구</p></div></div>
+    <ul class="menu"><li>산타 스노우</li><li>딸기 루이보스 머랭롤</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 12/3~</span></p>
+    <p class="how">네이버 예약 · 마곡 본점 픽업</p>
+    <div class="btns"><a class="btn primary" href="https://linktr.ee/cafegodny" target="_blank" rel="noopener" data-act="reserve" data-host="linktr.ee">예약하기</a><a class="btn" href="bbangmorning://bakery/69541d98e85414691540cece" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a97b3a766fa4927f27cb879" data-name="떼헤브">
+    <div class="top"><img src="assets/6a97b3a766fa4927f27cb879.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>떼헤브</h3><p class="loc">서울 강서구</p></div></div>
+    <ul class="menu"><li>생토노레 프레즈</li><li>오렌지 헤이즐넛 바스켓</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>얼리버드 ~11/30</span></p>
+    <p class="how">네이버 예약</p>
+    <div class="btns"><a class="btn primary" href="https://linktr.ee/tes.reves.seoul" target="_blank" rel="noopener" data-act="reserve" data-host="linktr.ee">예약하기</a><a class="btn" href="bbangmorning://bakery/6a97b3a766fa4927f27cb879" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6984245380f5996a199d2fcc" data-name="청아함">
+    <div class="top"><img src="assets/6984245380f5996a199d2fcc.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>청아함</h3><p class="loc">서울 강서구</p></div></div>
+    <ul class="menu"><li>꽈당 산타 불꽃케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>소진 시 마감</span></p>
+    <p class="how">온라인 주문 · 방문 픽업</p>
+    <div class="btns"><a class="btn primary" href="https://litt.ly/chungaham" target="_blank" rel="noopener" data-act="reserve" data-host="litt.ly">예약하기</a><a class="btn" href="bbangmorning://bakery/6984245380f5996a199d2fcc" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="699a73cfd3701b4ea8697c3c" data-name="타르데마 베이커리 방화">
+    <div class="top"><img src="assets/699a73cfd3701b4ea8697c3c.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>타르데마 베이커리 방화</h3><p class="loc">서울 강서구</p></div></div>
+    <ul class="menu"><li>초코 키리쉬 녹턴 프리미엄</li><li>딸기폭탄시루</li><li>말차딸기시루</li><li>감귤폭탄시루</li></ul>
+    
+    <p class="how">프로필 링크에서 케이크 예약</p>
+    <div class="btns"><a class="btn primary" href="https://litt.ly/tardemah" target="_blank" rel="noopener" data-act="reserve" data-host="litt.ly">예약하기</a><a class="btn" href="bbangmorning://bakery/699a73cfd3701b4ea8697c3c" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6abcc4eff85c4b49b225dde6" data-name="조잇">
+    <div class="top"><img src="assets/6abcc4eff85c4b49b225dde6.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>조잇</h3><p class="loc">서울 광진구</p></div></div>
+    <ul class="menu"><li>산타 휘낭시에 케이크</li><li>산타 슈톨렌 세트</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>얼리버드 ~12/14 · 픽업 12/19~25</span></p>
+    <p class="how">네이버 예약</p>
+    <div class="btns"><a class="btn primary" href="https://naver.me/xvCMHj47" target="_blank" rel="noopener" data-act="reserve" data-host="naver.me">예약하기</a><a class="btn" href="bbangmorning://bakery/6abcc4eff85c4b49b225dde6" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6abcc4eff85c4b49b225ddde" data-name="뚜와무와 과자점">
+    <div class="top"><img src="assets/6abcc4eff85c4b49b225ddde.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>뚜와무와 과자점</h3><p class="loc">서울 도봉구</p></div></div>
+    <ul class="menu"><li>글루텐프리 통딸기케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>예약 ~12/20 · 픽업 12/23~25</span></p>
+    <p class="how">네이버 예약 · 카카오톡 채널</p>
+    <div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/2068112278/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6abcc4eff85c4b49b225ddde" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a9521d37abe4553f501e00e" data-name="Are&amp;am">
+    <div class="top"><img src="assets/6a9521d37abe4553f501e00e.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>Are&amp;am</h3><p class="loc">서울 마포구</p></div></div>
+    <ul class="menu"><li>조각케이크+초코레터링(주문제작)</li><li>초콜릿 크림케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>시즌 한정 주문 제작</span></p>
+    <p class="how">카카오톡 채널(주문 제작)</p>
+    <div class="btns"><a class="btn primary" href="http://pf.kakao.com/_XDSdK/106970119" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a9521d37abe4553f501e00e" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="69d73a3d80f5990ded12d453" data-name="과자방">
+    <div class="top"><img src="assets/69d73a3d80f5990ded12d453.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>과자방</h3><p class="loc">서울 마포구</p></div></div>
+    <ul class="menu"><li>사팡 드 노엘: 고요한 밤</li><li>사팡 드 노엘: 화려한 밤</li><li>프레지에 부케</li><li>산타의 선물(구움과자 세트)</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>11/30(월) 19시 예약 오픈</span></p>
+    <p class="how">네이버 스마트스토어 전용</p>
+    <div class="btns"><a class="btn primary" href="https://smartstore.naver.com/cookieroom1204" target="_blank" rel="noopener" data-act="reserve" data-host="smartstore.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/69d73a3d80f5990ded12d453" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a8c579bb53c778810dcaf51" data-name="구떼앤구">
+    <div class="top"><img src="assets/6a8c579bb53c778810dcaf51.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>구떼앤구</h3><p class="loc">서울 마포구</p></div></div>
+    <ul class="menu"><li>딸기 생크림 케이크</li><li>딸기 프레지에 케이크</li></ul>
+    
+    <p class="how">네이버 예약 · DM</p>
+    <div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/2028530133/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8c579bb53c778810dcaf51" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6abcc4eef85c4b49b225dddc" data-name="오피스오브">
+    <div class="top"><img src="assets/6abcc4eef85c4b49b225dddc.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>오피스오브</h3><p class="loc">서울 마포구</p></div></div>
+    <ul class="menu"><li>피스타치오 두바이 모찌케이크</li><li>딸기피스타치오 모찌케이크</li><li>고구마크럼블 모찌케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 3일 전까지 예약</span></p>
+    <p class="how">카카오톡 채널</p>
+    <div class="btns"><a class="btn primary" href="http://pf.kakao.com/_lxnMxan" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6abcc4eef85c4b49b225dddc" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6afc03e8fa35521eef1619e7" data-name="크림라벨 마포도화점">
+    <div class="top"><img src="assets/6afc03e8fa35521eef1619e7.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>크림라벨 마포도화점</h3><p class="loc">서울 마포구</p></div></div>
+    <ul class="menu"><li>크리스마스 딸기 케이크(미니·1호)</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>1차 12/1(화) 14시 · 2차 12/7(월) 14시 오픈</span></p>
+    <p class="how">네이버 예약</p>
+    <div class="btns"><a class="btn primary" href="http://link.inpock.co.kr/creamlabel" target="_blank" rel="noopener" data-act="reserve" data-host="link.inpock.co.kr">예약하기</a><a class="btn" href="bbangmorning://bakery/6afc03e8fa35521eef1619e7" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="69d73a3d80f5990ded12d454" data-name="라뚜셩트">
+    <div class="top"><img src="assets/69d73a3d80f5990ded12d454.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>라뚜셩트</h3><p class="loc">서울 서초구</p></div></div>
+    <ul class="menu"><li>드타미 콜라보 미니 3단 케이크</li><li>딸기생크림 홀케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>콜라보 케이크 픽업 12/23~27(이구키즈 성수)</span></p>
+    <p class="how">29CM(콜라보 케이크) · 홈페이지 주문서</p>
+    <div class="btns"><a class="btn primary" href="https://ticket.29cm.co.kr/catalog/4377550" target="_blank" rel="noopener" data-act="reserve" data-host="ticket.29cm.co.kr">예약하기</a><a class="btn" href="bbangmorning://bakery/69d73a3d80f5990ded12d454" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a8e8db909d4f1f6ea6212da" data-name="보나블랑제리">
+    <div class="top"><img src="assets/6a8e8db909d4f1f6ea6212da.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>보나블랑제리</h3><p class="loc">서울 서초구</p></div></div>
+    <ul class="menu"><li>딸기쇼트케이크 1호</li><li>초코롤케이크</li><li>바스크치즈케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>선주문 할인 ~11/30 · 픽업 12/24~25</span></p>
+    <p class="how">네이버 예약</p>
+    <div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/1704466217/home" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8e8db909d4f1f6ea6212da" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="69d73a3d80f5990ded12d44b" data-name="앨리스프로젝트">
+    <div class="top"><img src="assets/69d73a3d80f5990ded12d44b.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>앨리스프로젝트</h3><p class="loc">서울 서초구</p></div></div>
+    <ul class="menu"><li>머랭 롤라드</li><li>핑크 페퍼 딸기 케이크</li><li>피스타치오 레몬 케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 12/3~12/30(목~일)</span></p>
+    <p class="how">네이버 예약(사전 예약제)</p>
+    <div class="btns"><a class="btn primary" href="https://naver.me/FS5FEbNC" target="_blank" rel="noopener" data-act="reserve" data-host="naver.me">예약하기</a><a class="btn" href="bbangmorning://bakery/69d73a3d80f5990ded12d44b" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a8e8db909d4f1f6ea6212be" data-name="카스타니아">
+    <div class="top"><img src="assets/6a8e8db909d4f1f6ea6212be.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>카스타니아</h3><p class="loc">서울 성동구</p></div></div>
+    <ul class="menu"><li>파구스</li><li>피오니</li><li>크리스마스 룩소르</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 12/18~31</span></p>
+    <p class="how">구글폼</p>
+    <div class="btns"><a class="btn primary" href="https://forms.gle/u9BYJ757esm6npE58" target="_blank" rel="noopener" data-act="reserve" data-host="forms.gle">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8e8db909d4f1f6ea6212be" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a8e8db909d4f1f6ea6212b8" data-name="크림라벨 서울숲 본점">
+    <div class="top"><img src="assets/6a8e8db909d4f1f6ea6212b8.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>크림라벨 서울숲 본점</h3><p class="loc">서울 성동구</p></div></div>
+    <ul class="menu"><li>크리스마스 딸기 케이크(미니·1호)</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>1차 12/1(화) 14시 · 2차 12/7(월) 14시 오픈</span></p>
+    <p class="how">네이버 예약</p>
+    <div class="btns"><a class="btn primary" href="http://link.inpock.co.kr/creamlabel" target="_blank" rel="noopener" data-act="reserve" data-host="link.inpock.co.kr">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8e8db909d4f1f6ea6212b8" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a8092416b2cb3c6061e8833" data-name="나폴레옹과자점 본점">
+    <div class="top"><img src="assets/6a8092416b2cb3c6061e8833.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>나폴레옹과자점 본점</h3><p class="loc">서울 성북구</p></div></div>
+    <ul class="menu"><li>Love actually</li><li>Christmas box</li><li>Choco tree Brownie</li><li>Snow Wings</li><li>London Chocolate cake</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>예약 12/1~12/15 · 픽업 12/23~27</span></p>
+    <p class="how">공식 홈페이지 전용</p>
+    <div class="btns"><a class="btn primary" href="http://www.napoleonbakery.co.kr" target="_blank" rel="noopener" data-act="reserve" data-host="napoleonbakery.co.kr">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8092416b2cb3c6061e8833" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="69541d98e85414691540cf35" data-name="빵미숙">
+    <div class="top"><img src="assets/69541d98e85414691540cf35.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>빵미숙</h3><p class="loc">서울 성북구</p></div></div>
+    <ul class="menu"><li>딸기생크림케이크 1호</li><li>딸기바구니케이크 1호</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>11/24부터 예약</span></p>
+    <p class="how">카카오톡 채널 · 전화 02-921-3296</p>
+    <div class="btns"><a class="btn primary" href="http://pf.kakao.com/_xoHpxjG" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/69541d98e85414691540cf35" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a8e8db809d4f1f6ea6212a3" data-name="크레뮤 클럽">
+    <div class="top"><img src="assets/6a8e8db809d4f1f6ea6212a3.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>크레뮤 클럽</h3><p class="loc">서울 송파구</p></div></div>
+    <ul class="menu"><li>딸기 크레뮤 케이크</li><li>딸기 바닐라 바스크치즈</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>12/21~25 픽업분 11/30(월) 오픈</span></p>
+    <p class="how">카카오톡 채널</p>
+    <div class="btns"><a class="btn primary" href="http://pf.kakao.com/_ZZxhuG" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a8e8db809d4f1f6ea6212a3" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a9521d27abe4553f501dffb" data-name="팻어케이크 잠실본점">
+    <div class="top"><img src="assets/6a9521d27abe4553f501dffb.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>팻어케이크 잠실본점</h3><p class="loc">서울 송파구</p></div></div>
+    <ul class="menu"><li>딸기생크림(미니·1호)</li><li>초코딸기(미니·1호)</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>1차 12/7(월) 14시 · 2차 12/14(월) 14시 오픈 · 픽업 12/23~25</span></p>
+    <p class="how">네이버 예약 전용</p>
+    <div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/1540091901/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6a9521d27abe4553f501dffb" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6a6b03cea0cc3a9e15067d98" data-name="파티스리 데시데">
+    <div class="top"><img src="assets/6a6b03cea0cc3a9e15067d98.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>파티스리 데시데</h3><p class="loc">서울 종로구</p></div></div>
+    <ul class="menu"><li>크리스마스 백설</li></ul>
+    
+    <p class="how">구글폼</p>
+    <div class="btns"><a class="btn primary" href="https://forms.gle/5sGPkcmtehPF5K3o9" target="_blank" rel="noopener" data-act="reserve" data-host="forms.gle">예약하기</a><a class="btn" href="bbangmorning://bakery/6a6b03cea0cc3a9e15067d98" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="서울" data-id="6ad79e044d2aaa44c2e00dc3" data-name="필로프">
+    <div class="top"><img src="assets/6ad79e044d2aaa44c2e00dc3.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>필로프</h3><p class="loc">서울 중구</p></div></div>
+    <ul class="menu"><li>빅토리아케이크</li><li>레드리본케이크</li><li>핑크마틸다케이크</li><li>피스타치오치즈케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>1차 예약 ~12/7 · 픽업 12/18~26</span></p>
+    <p class="how">카카오톡 채널 ‘pilope’</p>
+    <div class="btns"><a class="btn primary" href="http://pf.kakao.com/_xjxbcxbxj/chat" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6ad79e044d2aaa44c2e00dc3" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="경기·인천" data-id="6ac47f36d3233b3b48eeb672" data-name="푸른달열엿새 베이커리">
+    <div class="top"><img src="assets/6ac47f36d3233b3b48eeb672.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>푸른달열엿새 베이커리</h3><p class="loc">경기 고양시 덕양구</p></div></div>
+    <ul class="menu"><li>순우유 생크림 케이크</li><li>고구마 케이크</li><li>딸기듬뿍 케이크</li><li>키리쉬 생크림 케이크</li><li>딸기 타르트</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>사전예약 12/1~12/20 · 수령 12/23~25</span></p>
+    <p class="how">매장 문의</p>
+    <div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgMYQlsy40P/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/6ac47f36d3233b3b48eeb672" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="경기·인천" data-id="69d73a3d80f5990ded12d42c" data-name="젠틀러">
+    <div class="top"><img src="assets/69d73a3d80f5990ded12d42c.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>젠틀러</h3><p class="loc">경기 성남시 분당구</p></div></div>
+    <ul class="menu"><li>노엘 베어</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>예약 ~12/13 · 픽업 12/22~25</span></p>
+    <p class="how">네이버 예약 전용</p>
+    <div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/1475866986/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/69d73a3d80f5990ded12d42c" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="경기·인천" data-id="69847771a45cbae1f1a1eaaa" data-name="민유">
+    <div class="top"><img src="assets/69847771a45cbae1f1a1eaaa.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>민유</h3><p class="loc">경기 수원시 권선구</p></div></div>
+    <ul class="menu"><li>레드 리본 스트로베리 초코 케이크</li><li>산타의 딸기 정원 케이크</li><li>스노우 빌리지 야호!</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>11/22부터 예약</span></p>
+    <p class="how">카카오톡 채널 ‘meanu’</p>
+    <div class="btns"><a class="btn primary" href="https://litt.ly/aruem8911" target="_blank" rel="noopener" data-act="reserve" data-host="litt.ly">예약하기</a><a class="btn" href="bbangmorning://bakery/69847771a45cbae1f1a1eaaa" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="경기·인천" data-id="6abfabffdb9a7d53a960b7a4" data-name="하츠코이">
+    <div class="top"><img src="assets/6abfabffdb9a7d53a960b7a4.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>하츠코이</h3><p class="loc">경기 의정부시</p></div></div>
+    <ul class="menu"><li>눈쌓인 롤케이크</li><li>부쉬드노엘</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>12/8까지 예약 시 10% 할인</span></p>
+    <p class="how">카카오톡 채널(채널 소식 공지 확인)</p>
+    <div class="btns"><a class="btn primary" href="https://linktr.ee/cafe_hatsukoi" target="_blank" rel="noopener" data-act="reserve" data-host="linktr.ee">예약하기</a><a class="btn" href="bbangmorning://bakery/6abfabffdb9a7d53a960b7a4" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="경기·인천" data-id="6ab3b78d61d6726365f1bf19" data-name="카케야">
+    <div class="top"><img src="assets/6ab3b78d61d6726365f1bf19.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>카케야</h3><p class="loc">경기 화성시 동탄구</p></div></div>
+    <ul class="menu"><li>이글루</li><li>눈꽃</li><li>모자(Santa Hat)</li><li>산타</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>픽업 11/30~12/31</span></p>
+    <p class="how">네이버 예약</p>
+    <div class="btns"><a class="btn primary" href="https://m.place.naver.com/restaurant/2082742170/booking" target="_blank" rel="noopener" data-act="reserve" data-host="place.naver.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6ab3b78d61d6726365f1bf19" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="경기·인천" data-id="6adcb115136d4cf4ae47b495" data-name="로니케이크">
+    <div class="top"><img src="assets/6adcb115136d4cf4ae47b495.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>로니케이크</h3><p class="loc">경기 화성시 효행구</p></div></div>
+    <ul class="menu"><li>빅토리아</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>예약 12/1 오픈 · 픽업 12/22~26</span></p>
+    <p class="how">네이버 예약 (12/1~) · 매장 방문</p>
+    <div class="btns"><a class="btn primary" href="https://naver.me/xOdrdLrD" target="_blank" rel="noopener" data-act="reserve" data-host="naver.me">예약하기</a><a class="btn" href="bbangmorning://bakery/6adcb115136d4cf4ae47b495" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="경기·인천" data-id="699d64b03cbdbc1e807565e9" data-name="쉼,베이커리">
+    <div class="top"><img src="assets/699d64b03cbdbc1e807565e9.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>쉼,베이커리</h3><p class="loc">인천 남동구</p></div></div>
+    <ul class="menu"><li>딸기 생크림 케이크</li></ul>
+    
+    <p class="how">인스타그램 DM · 매장 문의</p>
+    <div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgJat4ZHzZC/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/699d64b03cbdbc1e807565e9" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="경기·인천" data-id="6b030d6f0f46f6232c50d4af" data-name="BP:D CAFE 비피디 카페">
+    <div class="top"><img src="assets/6b030d6f0f46f6232c50d4af.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>BP:D CAFE 비피디 카페</h3><p class="loc">인천 부평구</p></div></div>
+    <ul class="menu"><li>크리스마스 딸기 우유</li><li>크리스마스 딸기 초코</li><li>크리스마스 누텔라 딸기</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>12/23~25 픽업 · 24일 마감, 25일 잔여 극소량</span></p>
+    <p class="how">카카오톡 채널 ‘BPD CAFE’ 전용</p>
+    <div class="btns"><a class="btn primary" href="http://pf.kakao.com/_xjtwxeK" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6b030d6f0f46f6232c50d4af" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="경기·인천" data-id="699d68c290a5087a6f1074cf" data-name="실리제롬">
+    <div class="top"><img src="assets/699d68c290a5087a6f1074cf.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>실리제롬</h3><p class="loc">인천 부평구</p></div></div>
+    <ul class="menu"><li>딸기 피스타치오 프레지에</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>예약 ~12/20 · 수령 12/23~25</span></p>
+    <p class="how">전화 032-363-2505 · DM</p>
+    <div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgJjKQFBopi/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/699d68c290a5087a6f1074cf" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="그 외 지역" data-id="6ad631da45a2050fbfce9e3f" data-name="어바웃유">
+    <div class="top"><img src="assets/6ad631da45a2050fbfce9e3f.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>어바웃유</h3><p class="loc">강원 강릉시</p></div></div>
+    
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>11/27부터 주문</span></p>
+    <p class="how">카카오톡 채널 ‘어바웃유’</p>
+    <div class="btns"><a class="btn primary" href="https://pf.kakao.com/_XADxdC" target="_blank" rel="noopener" data-act="reserve" data-host="pf.kakao.com">예약하기</a><a class="btn" href="bbangmorning://bakery/6ad631da45a2050fbfce9e3f" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="그 외 지역" data-id="69a3721f5a4e15bfd1bfd205" data-name="브라이드그룸">
+    <div class="top"><img src="assets/69a3721f5a4e15bfd1bfd205.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>브라이드그룸</h3><p class="loc">강원 춘천시</p></div></div>
+    <ul class="menu"><li>생크림 머랭롤케이크</li></ul>
+    
+    <p class="how">전화 033-261-1225</p>
+    <div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgJr9lpBXFb/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/69a3721f5a4e15bfd1bfd205" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="그 외 지역" data-id="6acdfa7d4253d3a12edd0e9e" data-name="놀러갈게 창원점">
+    <div class="top"><img src="assets/6acdfa7d4253d3a12edd0e9e.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>놀러갈게 창원점</h3><p class="loc">경남 창원시 성산구</p></div></div>
+    <ul class="menu"><li>스노우맨 통나무 케이크</li><li>화이트 스트로베리 통나무 케이크</li><li>산타멍 케이크</li><li>크리스마스 컵케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>사전예약 할인 ~12/15 · 픽업 12/20~27</span></p>
+    <p class="how">카카오톡 채널 ‘놀러갈게’</p>
+    <div class="btns"><a class="btn primary" href="https://linktr.ee/nolleogalge" target="_blank" rel="noopener" data-act="reserve" data-host="linktr.ee">예약하기</a><a class="btn" href="bbangmorning://bakery/6acdfa7d4253d3a12edd0e9e" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="그 외 지역" data-id="698b0b7b11e29468810a4acf" data-name="라파의하루">
+    <div class="top"><img src="assets/698b0b7b11e29468810a4acf.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>라파의하루</h3><p class="loc">울산 중구</p></div></div>
+    <ul class="menu"><li>눈사람 딸기</li><li>데굴데굴 북극곰</li><li>산타의 딸기 가나슈 케이크</li></ul>
+    
+    <p class="how">인스타그램 DM</p>
+    <div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgFQwYWARqW/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/698b0b7b11e29468810a4acf" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="그 외 지역" data-id="6984245380f5996a199d2fc5" data-name="온심당베이커리">
+    <div class="top"><img src="assets/6984245380f5996a199d2fc5.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip soon">오픈 예정</span><h3>온심당베이커리</h3><p class="loc">전북 전주시 완산구</p></div></div>
+    <ul class="menu"><li>딸기 케이크</li><li>딸기망고 케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>사전예약 12/7~12/19 · 픽업 12/23~26</span></p>
+    <p class="how">매장 전화 063-221-9096 · 방문</p>
+    <div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgEqSF3TMxd/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/6984245380f5996a199d2fc5" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="그 외 지역" data-id="6a6b03cfa0cc3a9e15067da0" data-name="파울로빵집">
+    <div class="top"><img src="assets/6a6b03cfa0cc3a9e15067da0.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>파울로빵집</h3><p class="loc">충남 천안시 서북구</p></div></div>
+    <ul class="menu"><li>슈톨렌</li><li>파운드케이크</li></ul>
+    
+    <p class="how">매장 전화</p>
+    <div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DfbpTcxzPj1/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/6a6b03cfa0cc3a9e15067da0" data-act="bakery">빵집 보기</a></div>
+    </article><article class="card" data-g="그 외 지역" data-id="699e462bd1315ec7fe03316d" data-name="듀레베이커리 호암점">
+    <div class="top"><img src="assets/699e462bd1315ec7fe03316d.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>듀레베이커리 호암점</h3><p class="loc">충북 충주시</p></div></div>
+    <ul class="menu"><li>사랑나눔 크리스마스 기부케이크</li></ul>
+    <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>사전예약 ~12/22 · 픽업 12/21~25</span></p>
+    <p class="how">매장 사전예약 · 네이버 예약</p>
+    <div class="btns"><a class="btn primary" href="https://www.instagram.com/p/DgELUbEkxqk/" target="_blank" rel="noopener" data-act="notice" data-host="instagram.com">예약 안내 보기</a><a class="btn" href="bbangmorning://bakery/699e462bd1315ec7fe03316d" data-act="bakery">빵집 보기</a></div>
+    </article>
+    </main>
+    <footer>
+    <p>꼭 확인해 주세요</p>
+    <ul>
+    <li>이 페이지는 각 빵집이 공개한 공지를 빵모닝이 모아 정리한 안내예요(11월 28일 기준). 빵모닝은 예약·판매 당사자가 아니에요.</li>
+    <li>메뉴·가격·예약 기간·수량은 빵집 사정에 따라 바뀌거나 일찍 마감될 수 있어요. 예약 전 각 빵집의 공지를 꼭 확인해 주세요.</li>
+    <li>예약·결제·취소·환불 등 정확한 내용은 해당 빵집에 직접 문의해 주세요.</li>
+    <li>잘못된 정보나 수정·삭제 요청은 인스타그램 @bbang.morning 으로 알려 주세요.</li>
+    </ul>
+    </footer>
+    </div>
+    <script>
+    (function(){
+      var GA_ID="G-JK5EXMS3BD";
+      var inApp=/bbangmorning/i.test(navigator.userAgent)||!!window.flutter_inappwebview||!!window.BbangMorning;
+      window.dataLayer=window.dataLayer||[];
+      function gtag(){dataLayer.push(arguments)}
+      window.gtag=gtag;
+      if(GA_ID){
+        var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+        gtag('js',new Date());
+        gtag('config',GA_ID,{transport_type:'beacon',page_title:'xmas-cake',in_app:inApp?'1':'0'});
+      }
+      function track(name,p){p=p||{};p.page='xmas-cake';p.in_app=inApp?'1':'0';p.transport_type='beacon';gtag('event',name,p)}
+      document.addEventListener('click',function(ev){
+        var a=ev.target.closest('a[data-act]');
+        if(a){
+          var c=a.closest('.card');var act=a.getAttribute('data-act');
+          track(act==='bakery'?'xmas_bakery_click':'xmas_reserve_click',{bakery_id:c.dataset.id,bakery_name:c.dataset.name,link_type:act,link_host:a.getAttribute('data-host')||'app'});
+          return;
+        }
+        var t=ev.target.closest('.tab');
+        if(t){
+          var g=t.dataset.g;
+          document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t)});
+          document.querySelectorAll('.card').forEach(function(x){x.hidden=!(g==='all'||x.dataset.g===g)});
+          track('xmas_filter_click',{region:g});
+          window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'});
+        }
+      });
+      var fired={};
+      window.addEventListener('scroll',function(){
+        var d=document.documentElement,p=(window.scrollY+window.innerHeight)/d.scrollHeight;
+        [50,90].forEach(function(n){if(p*100>=n&&!fired[n]){fired[n]=1;track('xmas_scroll',{percent:n})}});
+      },{passive:true});
+    })();
+    </script>
+    </body>
+    </html>
+    
