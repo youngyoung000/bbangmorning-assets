@@ -24,7 +24,7 @@
     .eyebrow svg{width:18px;height:18px;flex:none}
     .hero h1{margin:0;font-size:clamp(28px,8.2vw,38px);line-height:1.22;font-weight:800;letter-spacing:-.02em}
     .brand{margin:14px 0 0;font-size:15px;font-weight:900;letter-spacing:.01em;color:#FF4E1F}
-    .tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:rgba(246,246,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 12px;scrollbar-width:none}
     .tabs::-webkit-scrollbar{display:none}
     .tab{flex:none;border:1px solid #DADCDF;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px}
     .tab{border-color:#F6D3C7;color:#C94A24}
@@ -47,6 +47,21 @@
     .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid #DADCDF;background:#fff;color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
     .btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
     .btn:active{opacity:.75}
+    .search{position:relative;padding:12px 16px 0}
+    .search input{width:100%;height:46px;border:1px solid #DADCDF;border-radius:12px;background:#fff;padding:0 40px 0 42px;font:inherit;font-size:15px;color:var(--ink);outline:none;-webkit-appearance:none}
+    .search input:focus{border-color:var(--orange)}
+    .search input::placeholder{color:#A0A3A7}
+    .search svg{position:absolute;left:30px;top:26px;width:18px;height:18px;fill:none;stroke:#8B8E92;stroke-width:1.8;stroke-linecap:round}
+    .search button{position:absolute;right:24px;top:20px;width:30px;height:30px;border:0;border-radius:50%;background:#EDEEEF;color:#6B6E72;font-size:16px;line-height:1}
+    .sticky{position:sticky;top:0;z-index:5;background:rgba(246,246,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .share{position:fixed;z-index:20;top:calc(12px + env(safe-area-inset-top));right:max(12px,calc(50vw - 268px));display:flex;align-items:center;gap:8px;flex-direction:row-reverse}
+    .share button{width:44px;height:44px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center}
+    .share button svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .tip{position:relative;background:var(--orange);color:#fff;font-size:13px;font-weight:700;padding:7px 11px;border-radius:10px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:opacity .3s}
+    .tip::after{content:"";position:absolute;right:-5px;top:50%;margin-top:-5px;border:5px solid transparent;border-right:0;border-left-color:var(--orange)}
+    .tip.off{opacity:0;pointer-events:none}
+    .toast{position:fixed;z-index:30;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(41,42,43,.94);color:#fff;font-size:14px;padding:11px 16px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+    .toast.on{opacity:1}
     .empty{padding:40px 16px;text-align:center;color:var(--sub);font-size:14px}
     footer{padding:20px 20px calc(36px + env(safe-area-inset-bottom));color:#8B8E92;font-size:11.5px;line-height:1.6}
     footer ul{margin:0;padding-left:16px}
@@ -60,7 +75,13 @@
     <h1>크리스마스 케이크,<br>여기서 정하면 돼.</h1>
     <p class="brand">BB.MORNING</p>
     </header>
+    <div class="share"><button type="button" id="share" aria-label="친구에게 공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg></button><span class="tip" id="tip">친구랑 같이 고르기</span></div>
+    <div class="sticky">
+    <div class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="빵집 이름·지역·케이크 검색" autocomplete="off" aria-label="빵집 검색"><button type="button" id="qx" aria-label="검색어 지우기" hidden>×</button></div>
     <nav class="tabs" aria-label="지역"><button class="tab on" data-g="all">전체 44</button><button class="tab" data-g="서울">서울 28</button><button class="tab" data-g="경기·인천">경기·인천 9</button><button class="tab" data-g="그 외 지역">그 외 지역 7</button></nav>
+    </div>
+    <p class="empty" id="empty" hidden>찾는 빵집이 없어요. 다른 이름이나 지역으로 검색해 보세요.</p>
+    <div class="toast" id="toast" role="status"></div>
     <main class="list" id="list">
     <article class="card" data-g="서울" data-id="6ab2a6a353a66c786f43187f" data-name="기욤 청담점">
     <div class="top"><img src="assets/6ab2a6a353a66c786f43187f.webp" alt="" width="84" height="84" loading="lazy"><div class="info"><span class="chip">예약 중</span><h3>기욤 청담점</h3><p class="loc">서울 강남구</p></div></div>
@@ -362,11 +383,35 @@
         if(t){
           var g=t.dataset.g;
           document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t)});
-          document.querySelectorAll('.card').forEach(function(x){x.hidden=!(g==='all'||x.dataset.g===g)});
+          curG=g;applyFilter();
           track('xmas_filter_click',{region:g});
-          window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'});
+          window.scrollTo({top:document.querySelector('.sticky').offsetTop,behavior:'smooth'});
         }
       });
+      var curG='all',q=document.getElementById('q'),qx=document.getElementById('qx'),qt=null;
+      function norm(t){return (t||'').toLowerCase().replace(/\s+/g,'')}
+      var cardsEl=[].slice.call(document.querySelectorAll('.card'));
+      cardsEl.forEach(function(c){c._t=norm(c.dataset.name+' '+c.querySelector('.loc').textContent+' '+(c.querySelector('.menu')?c.querySelector('.menu').textContent:''))});
+      function applyFilter(){
+        var k=norm(q.value),n=0;
+        cardsEl.forEach(function(c){var ok=(curG==='all'||c.dataset.g===curG)&&(!k||c._t.indexOf(k)>-1);c.hidden=!ok;if(ok)n++});
+        document.getElementById('empty').hidden=n>0;qx.hidden=!q.value;return n;
+      }
+      q.addEventListener('input',function(){var n=applyFilter();clearTimeout(qt);qt=setTimeout(function(){if(q.value.trim().length>1)track('xmas_search',{search_term:q.value.trim().slice(0,30),results:n})},1200)});
+      q.addEventListener('keydown',function(ev){if(ev.key==='Enter')q.blur()});
+      qx.addEventListener('click',function(){q.value='';applyFilter();q.focus()});
+      var SHARE='https://event.bbangmorning.com/go/xmas-cake/',tip=document.getElementById('tip'),toastEl=document.getElementById('toast'),tt=null;
+      function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on')},2200)}
+      function copy(){
+        function legacy(){var ta=document.createElement('textarea');ta.value=SHARE;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);toast(ok?'링크를 복사했어요. 친구에게 붙여넣어 보내 보세요.':'링크: '+SHARE)}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SHARE).then(function(){toast('링크를 복사했어요. 친구에게 붙여넣어 보내 보세요.')},legacy)}else legacy();
+      }
+      document.getElementById('share').addEventListener('click',function(){
+        tip.classList.add('off');
+        if(navigator.share){track('xmas_share_click',{method:'native'});navigator.share({title:'크리스마스 케이크 예약 총정리',text:'크리스마스 케이크, 여기서 같이 골라요',url:SHARE}).catch(function(err){if(err&&err.name!=='AbortError')copy()})}
+        else{track('xmas_share_click',{method:'copy'});copy()}
+      });
+      setTimeout(function(){tip.classList.add('off')},6000);
       var fired={};
       window.addEventListener('scroll',function(){
         var d=document.documentElement,p=(window.scrollY+window.innerHeight)/d.scrollHeight;
