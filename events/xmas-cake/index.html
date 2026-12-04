@@ -643,6 +643,7 @@
       var curG='all',q=document.getElementById('q'),qx=document.getElementById('qx'),qt=null;
       function norm(t){return (t||'').toLowerCase().replace(/\s+/g,'')}
       var cardsEl=[].slice.call(document.querySelectorAll('.card'));
+      (function(){var L=document.getElementById('list');for(var i=cardsEl.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=cardsEl[i];cardsEl[i]=cardsEl[j];cardsEl[j]=t}cardsEl.forEach(function(c){L.appendChild(c)})})();
       cardsEl.forEach(function(c){c._t=norm(c.dataset.name+' '+c.querySelector('.loc').textContent+' '+(c.querySelector('.menu')?c.querySelector('.menu').textContent:''))});
       function applyFilter(){
         var k=norm(q.value),n=0;
