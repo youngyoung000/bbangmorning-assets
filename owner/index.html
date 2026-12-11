@@ -239,7 +239,20 @@
   <div class="wrap">
     <div class="appicon"><img src="img/appicon.webp" alt="빵모닝 앱 아이콘" width="384" height="384"></div>
     <p class="dl">앱 다운로드 <b>18,000+</b></p>
-    <h1>헛도는 홍보는 이제 그만.<br><em>빵 사러 올 손님</em>만 <span class="nb">데려오세요.</span></h1>
+    <h1 id="headline">헛도는 홍보는 이제 그만.<br><em>빵 사러 올 손님</em>만 <span class="nb">데려오세요.</span></h1>
+    <script>
+      // 타이틀 A/B 테스트(2026-12-11): A = 위 문구, B = 아래 문구. 처음 들어올 때 반반으로 정하고 같은 브라우저에는 계속 같은 쪽을 보여 준다.
+      // 주소 끝에 ?v=a 또는 ?v=b 를 붙이면 그쪽을 강제로 보여 주고(미리보기용) 집계에서는 뺀다.
+      (function () {
+        var forced = (location.search.match(/[?&]v=([ab])\b/) || [])[1], v = forced;
+        if (!v) {
+          try { v = localStorage.getItem('ol_headline'); } catch (e) {}
+          if (v !== 'a' && v !== 'b') { v = Math.random() < 0.5 ? 'a' : 'b'; try { localStorage.setItem('ol_headline', v); } catch (e) {} }
+        }
+        if (v === 'b') document.getElementById('headline').innerHTML = '<em>광고비 없이, 무료로.</em><br><span class="nb">내 가게를</span> <span class="nb">홍보해보세요.</span>';
+        window.OL_VARIANT = v; window.OL_COUNT = !forced && location.hostname === 'event.bbangmorning.com';
+      })();
+    </script>
     <p class="lead"><span class="s">광고비 없이, 빵 좋아하는 사람들에게</span> <span class="s">우리 가게를 알려요.</span></p>
     <a class="btn" href="#join" data-cta>무료로 입점하기</a>
     <span class="free">입점비 0원</span>
@@ -377,6 +390,16 @@
 
   (function () {
     var ctas = document.querySelectorAll('[data-cta]');
+    // 집계(GA4 웹 스트림 G-JK5EXMS3BD): 공개 주소에서만 보낸다. 이벤트 이름에 A/B 를 붙여 따로 센다.
+    var track = function () {};
+    if (window.OL_COUNT) {
+      var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-JK5EXMS3BD'; document.head.appendChild(g);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', 'G-JK5EXMS3BD');
+      track = function (name, extra) { var p = extra || {}; p.variant = window.OL_VARIANT; gtag('event', name + '_' + window.OL_VARIANT, p); };
+      track('owner_landing_view');
+    }
+    ctas.forEach(function (a) { a.addEventListener('click', function () { track('owner_landing_cta', { place: a.closest('.dock') ? 'dock' : a.closest('.bar') ? 'bar' : a.closest('.hero') ? 'hero' : 'join' }); }); });
     var hint = document.getElementById('cta-hint');
     if (CONTACT_URL) {
       ctas.forEach(function (a) { a.href = CONTACT_URL; a.target = '_blank'; a.rel = 'noopener'; });
