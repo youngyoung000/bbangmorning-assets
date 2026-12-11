@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="광고비 없이, 빵 좋아하는 사람들에게 우리 가게를 알려요. 빵모닝 사장님 입점 안내.">
+<meta property="og:title" content="빵모닝 사장님 입점 안내">
+<meta property="og:description" content="광고비 없이, 빵 좋아하는 사람들에게 우리 가게를 알려요. 입점비 0원.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://event.bbangmorning.com/owner/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>빵모닝 사장님 입점 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  /* 레이아웃: 흰 바탕에 넓은 여백, 가운데 정렬 한 열. 면은 흰색과 차가운 회색 두 가지뿐이고
+     오렌지는 버튼·강조 숫자에만 쓴다. 화면 이미지는 테두리 없이 둥근 모서리와 옅은 그림자로 띄운다. */
+  :root {
+    --bg: #FFFFFF;
+    --ink: #191F28;
+    --sub: #6B7684;
+    --faint: #8B95A1;
+    --gray-1: #F9FAFB;
+    --gray-2: #F2F4F6;
+    --line: #E5E8EB;
+    --accent: #FF4701;
+    --accent-deep: #E03E00;
+    --on-accent: #FFFFFF;
+    --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --gutter-l: max(24px, env(safe-area-inset-left, 0px));
+    --gutter-r: max(24px, env(safe-area-inset-right, 0px));
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 16px; font-weight: 500; line-height: 1.6;
+    word-break: keep-all; overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+  li { list-style: none; }
+  h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+  p, summary { text-wrap: pretty; }
+  .nb { white-space: nowrap; }
+  /* 문장·구 단위 묶음: 줄 끝에 다 안 들어가면 묶음째 다음 줄로 넘어간다(낱말 하나만 떨어지는 줄바꿈 방지) */
+  .s { display: inline-block; max-width: 100%; text-wrap: balance; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 3px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 52px; padding: 0 28px; border-radius: 999px; border: 0;
+    background: var(--accent); color: var(--on-accent);
+    font: 700 17px/1 var(--font); text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--accent-deep); }
+  .btn.small { min-height: 38px; padding: 0 16px; font-size: 14px; }
+
+  /* 상단 바 */
+  .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 16; background: var(--bg); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand img { display: block; height: 15px; width: auto; }
+  .brand small { font-size: 13px; font-weight: 700; color: var(--sub); }
+
+  /* 히어로 */
+  .hero { text-align: center; overflow: hidden; }
+  .hero .wrap { padding-block: 56px 0; }
+  .appicon {
+    width: 112px; height: 112px; margin: 0 auto; border-radius: 28px; background: var(--bg); padding: 9px;
+    box-shadow: 0 12px 32px rgba(25, 31, 40, 0.12), 0 0 0 1px rgba(25, 31, 40, 0.04);
+  }
+  .appicon img { display: block; width: 100%; height: 100%; }
+  .dl { margin-top: 18px; font-size: 15px; color: var(--sub); }
+  .dl b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hero h1 { margin-top: 20px; font-size: clamp(28px, 8.2vw, 56px); line-height: 1.3; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lead { margin: 16px auto 0; font-size: 17px; color: var(--sub); max-width: 30em; }
+  .hero .btn { margin-top: 28px; }
+  .hero .free { display: block; margin-top: 12px; font-size: 14px; color: var(--faint); }
+  /* 인스타그램 채널: 회색 면 하나에 프로필(이름·게시물·팔로워·소개글)과 한 문장 */
+  .insta-wrap { padding-block: 48px 56px; }
+  .insta { border-radius: 28px; background: var(--gray-2); padding: 32px 24px; display: grid; gap: 28px; text-align: left; }
+  .profile { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 6px 16px; align-items: center; }
+  .profile .avatar { grid-row: 1 / span 2; width: 72px; height: 72px; border-radius: 50%; background: var(--bg); padding: 3px; box-shadow: 0 0 0 1px var(--line); }
+  .profile .avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; }
+  /* 아이디는 인스타그램 화면처럼 시스템 글꼴 굵게 + 파란 인증 배지 */
+  .profile a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font: 700 20px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0; text-decoration: none; }
+  .profile .badge { width: 18px; height: 18px; flex: 0 0 auto; }
+  .profile a:hover { text-decoration: underline; }
+  .profile dl { display: flex; gap: 20px; margin: 0; }
+  .profile dl div { display: flex; gap: 6px; align-items: baseline; }
+  .profile dt { font-size: 14px; color: var(--sub); }
+  .profile dd { margin: 0; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .profile .bio { grid-column: 1 / -1; margin-top: 8px; font-size: 15px; color: var(--ink); }
+  .profile .bio small { display: block; font-size: 13px; color: var(--faint); }
+  .insta h2 { font-size: clamp(24px, 6.4vw, 32px); line-height: 1.38; }
+  .insta h2 em { font-style: normal; color: var(--accent); }
+  .insta .say p { margin-top: 12px; font-size: 16px; color: var(--sub); max-width: 30em; }
+
+  /* 숫자 */
+  .nums { display: grid; }
+  .num { padding: 28px 0; text-align: center; }
+  .num + .num { border-top: 1px solid var(--line); }
+  .num span { display: block; font-size: 16px; color: var(--sub); }
+  .num b { display: block; margin-top: 6px; font-size: 34px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .num small { display: block; margin-top: 6px; font-size: 14px; color: var(--sub); }
+  .note { margin-top: 20px; font-size: 12px; color: var(--faint); text-align: center; }
+  .proof .wrap { padding-block: 24px 72px; }
+
+  /* 섹션 공통 */
+  .sec .wrap { padding-block: 88px; }
+  .sec.gray { background: var(--gray-1); }
+  .sec h2 { font-size: clamp(26px, 6.8vw, 36px); line-height: 1.38; }
+  .sec .desc { margin-top: 14px; font-size: 17px; color: var(--sub); max-width: 34em; }
+  .center { text-align: center; }
+  .center .desc { margin-left: auto; margin-right: auto; }
+
+  /* 화면 이미지: 테두리 없이 둥근 모서리 + 옅은 그림자 */
+  .screen {
+    width: min(280px, 100%); margin: 0 auto; border-radius: 28px; overflow: hidden; background: var(--bg);
+    box-shadow: 0 16px 48px rgba(25, 31, 40, 0.12), 0 0 0 1px rgba(25, 31, 40, 0.05);
+    aspect-ratio: 390 / 640; position: relative;
+  }
+  .screen img { display: block; width: 100%; height: auto; }
+
+  /* 이유 1: 막대 */
+  .funnel { margin-top: 32px; border-radius: 24px; background: var(--gray-2); padding: 28px 24px; display: grid; gap: 18px; text-align: left; }
+  .funnel .row { display: grid; gap: 8px; }
+  .funnel .cap { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--sub); }
+  .funnel .cap b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .funnel .track { height: 14px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .funnel .track i { display: block; height: 100%; border-radius: 999px; background: var(--ink); }
+  .funnel .hit .track i { background: var(--accent); }
+  .funnel .sum { font-size: 18px; font-weight: 700; padding-top: 4px; }
+  .funnel .sum em { font-style: normal; color: var(--accent); }
+
+  /* 이유 2: 빵집 상세 화면 + 버튼 짚기 */
+  .detail { margin-top: 40px; position: relative; }
+  .detail .screen { aspect-ratio: 390 / 610; }
+  .detail .screen::after {
+    content: ""; position: absolute; left: 37%; right: 8%; top: 69%; height: 16%;
+    border: 3px solid var(--accent); border-radius: 18px; box-shadow: 0 0 0 6px rgba(255, 71, 1, 0.14);
+  }
+  .tip {
+    position: absolute; left: 50%; top: 88.5%; transform: translateX(-18%); z-index: 2; white-space: nowrap;
+    padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--on-accent); font-size: 14px; font-weight: 700;
+  }
+
+  /* 어드민 기능: 이름 네 개 중 하나를 고르면 큰 화면 하나가 바뀐다 */
+  .picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 32px; padding: 4px; border-radius: 999px; background: var(--gray-2); }
+  .picker button {
+    min-height: 42px; padding: 0 4px; border: 0; border-radius: 999px; background: transparent; color: var(--sub);
+    font: 700 14px/1.2 var(--font); cursor: pointer; white-space: nowrap;
+  }
+  .picker button[aria-selected="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 4px rgba(25, 31, 40, 0.10); }
+  .show { margin-top: 12px; border-radius: 28px 28px 0 0; background: var(--gray-2); padding: 32px 24px 0; overflow: hidden; }
+  .show h3 { font-size: 22px; }
+  .show p { margin: 8px auto 0; font-size: 16px; color: var(--sub); max-width: 30em; }
+  .show .screen { margin-top: 28px; border-radius: 28px 28px 0 0; aspect-ratio: 390 / 560; width: min(300px, 100%); }
+  .tools .wrap { padding-bottom: 0; }
+
+  /* 입점 절차 */
+  .steps { margin-top: 32px; display: grid; gap: 12px; text-align: left; counter-reset: s; }
+  .steps li { padding: 24px; border-radius: 24px; background: var(--gray-2); counter-increment: s; }
+  .steps li::before {
+    content: counter(s); display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; line-height: 1; margin-bottom: 12px; font-variant-numeric: tabular-nums;
+  }
+  .steps b { display: block; font-size: 19px; font-weight: 700; }
+  .steps span { display: block; margin-top: 4px; font-size: 15px; color: var(--sub); }
+  .join .btn { margin-top: 32px; }
+  .hint { margin-top: 12px; font-size: 14px; color: var(--sub); }
+
+  /* 자주 묻는 질문 */
+  .faq .list { margin: 24px auto 0; max-width: 680px; text-align: left; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; padding: 22px 32px 22px 0; font-size: 17px; font-weight: 700; position: relative; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; color: var(--faint); }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { padding: 0 0 22px; color: var(--sub); }
+
+  footer .wrap { padding-block: 28px; font-size: 12px; color: var(--faint); text-align: center; }
+
+  /* 하단 고정 버튼(휴대폰) */
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+    padding: 12px var(--gutter-r) calc(12px + env(safe-area-inset-bottom, 0px)) var(--gutter-l);
+  }
+  .dock .btn { width: 100%; }
+  .bar .btn { display: none; }
+
+  @media (min-width: 820px) {
+    body { padding-bottom: 0; font-size: 17px; }
+    .dock { display: none; }
+    .bar .btn { display: inline-flex; }
+    .bar .wrap { padding-block: 16px; }
+    .hero .wrap { padding-block: 96px 0; }
+    .appicon { width: 128px; height: 128px; border-radius: 32px; }
+    .hero .lead { font-size: 19px; }
+    .insta-wrap { padding-block: 72px 88px; }
+    .insta { padding: 48px; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+    .insta .say p { font-size: 17px; }
+    .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .num { text-align: center; padding: 8px 24px; }
+    .num + .num { border-top: 0; border-left: 1px solid var(--line); }
+    .proof .wrap { padding-block: 40px 120px; }
+    .sec .wrap { padding-block: 140px; }
+    .sec .desc { font-size: 19px; }
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; text-align: left; }
+    .duo .desc { margin-left: 0; }
+    .duo .funnel { margin-top: 0; padding: 40px; }
+    .screen { width: 320px; }
+    .picker { max-width: 520px; margin-left: auto; margin-right: auto; }
+    .picker button { font-size: 16px; min-height: 48px; }
+    .show { max-width: 720px; margin-left: auto; margin-right: auto; padding-top: 48px; }
+    .show .screen { width: 360px; }
+    .tools .wrap { padding-bottom: 0; }
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .steps li { padding: 32px; }
+  }
+</style>
+
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><img src="img/logo.png" alt="BB.MORNING 빵모닝" width="720" height="81"><small>사장님</small></div>
+    <a class="btn small" href="#join" data-cta>무료로 입점하기</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="appicon"><img src="img/appicon.webp" alt="빵모닝 앱 아이콘" width="384" height="384"></div>
+    <p class="dl">앱 다운로드 <b>18,000+</b></p>
+    <h1>헛도는 홍보는 이제 그만.<br><em>빵 사러 올 손님</em>만 <span class="nb">데려오세요.</span></h1>
+    <p class="lead"><span class="s">광고비 없이, 빵 좋아하는 사람들에게</span> <span class="s">우리 가게를 알려요.</span></p>
+    <a class="btn" href="#join" data-cta>무료로 입점하기</a>
+    <span class="free">입점비 0원</span>
+  </div>
+  <div class="wrap insta-wrap">
+    <div class="insta">
+      <div class="profile">
+        <span class="avatar"><img src="img/ig-avatar.webp" alt="빵모닝 인스타그램 프로필 사진" width="240" height="240"></span>
+        <a class="igid" href="https://www.instagram.com/bbang.morning/" target="_blank" rel="noopener">bbang.morning<svg class="badge" viewBox="0 0 40 40" role="img" aria-label="인증됨"><path fill="#0095F6" fill-rule="evenodd" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></svg></a>
+        <dl>
+          <div><dt>게시물</dt><dd data-m="ig-posts">1,741</dd></div>
+          <div><dt>팔로워</dt><dd data-m="ig-followers">21.5만</dd></div>
+        </dl>
+      </div>
+      <div class="say">
+        <h2><em data-m="ig-followers-title">팔로워 21.5만</em> 인스타그램과 <span class="nb">함께 운영돼요.</span></h2>
+        <p><span class="s">빵 좋아하는 사람들이 모인 채널이에요.</span> <span class="s">앱에 올린 신메뉴·팝업 소식은</span> <span class="s">빵모닝 인스타그램에도 소개될 수 있어요.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-label="빵모닝 앱 숫자">
+  <div class="wrap">
+    <div class="nums">
+      <div class="num"><span>한 달 동안 앱을 쓴 사람</span><b data-m="active">7,119명</b><small>빵집을 찾으러 들어온 빵덕후예요.</small></div>
+      <div class="num"><span>빵집 페이지를 본 횟수</span><b data-m="views">50,872번</b><small>한 달 동안 열어 본 횟수예요.</small></div>
+      <div class="num"><span>앱에 등록된 빵집</span><b data-m="bakeries">2,281곳</b><small>전국 빵집이 모여 있어요.</small></div>
+    </div>
+    <p class="note"><span class="s" data-m="note-window">* 이용 기록은 2026년 10월 4일 ~ 11월 2일,</span> <span class="s" data-m="note-asof">등록 빵집은 2026년 12월 기준이에요.</span></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap center duo">
+    <div>
+      <h2>둘 중 한 명은 <span class="nb">사러 넘어가요.</span></h2>
+      <p class="desc"><span class="s">빵집 페이지를 본 사람의 절반 이상이</span> <span class="s">주문·예약 링크까지 눌렀어요.</span> <span class="s">보고 지나가는 노출이 아니에요.</span></p>
+    </div>
+    <div class="funnel" role="img" data-m="funnel" aria-label="한 달 동안 빵집 페이지를 본 사람 5,189명 가운데 2,823명이 주문·예약 링크를 눌렀다. 54퍼센트.">
+      <div class="row">
+        <div class="cap"><span>빵집 페이지를 본 사람</span><b data-m="viewers">5,189명</b></div>
+        <div class="track"><i style="width:100%"></i></div>
+      </div>
+      <div class="row hit">
+        <div class="cap"><span>주문·예약 링크를 누른 사람</span><b data-m="clickers">2,823명</b></div>
+        <div class="track"><i data-m="bar" style="width:54.4%"></i></div>
+      </div>
+      <p class="sum">100명이 보면 <em data-m="pct">54명</em>이 사러 넘어가요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec gray">
+  <div class="wrap center">
+    <h2>네이버 플레이스와 <span class="nb">인스타 방문도 함께 늘어요.</span></h2>
+    <p class="desc"><span class="s">앱의 우리 가게 페이지에</span> <span class="s">네이버지도와 인스타그램 버튼이 달려요.</span> <span class="s">가게를 본 손님이 한 번 눌러 바로 넘어가요.</span></p>
+    <div class="detail">
+      <div class="screen"><img src="img/detail.webp" alt="빵모닝 앱의 빵집 상세 화면 예시. 빵 사진과 가게 이름 아래에 전화, 네이버지도, 인스타그램 버튼과 스마트스토어 바로 구매 버튼이 있다" width="780" height="1600" loading="lazy">
+        <span class="tip">손님이 여기를 눌러요</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tools">
+  <div class="wrap center">
+    <h2>주문 확인도, 손님 알림도 <span class="nb">직접 쉽게 해요.</span></h2>
+    <p class="desc"><span class="s">들어온 주문을 보고,</span> <span class="s">손님에게 가게 소식을 알려요.</span> <span class="s">휴대폰이나 컴퓨터로 바로 할 수 있어요.</span></p>
+
+    <div class="picker" role="tablist" aria-label="사장님 어드민 기능">
+      <button type="button" role="tab" aria-selected="true" data-k="store">가게 정보</button>
+      <button type="button" role="tab" aria-selected="false" data-k="market">빵 판매</button>
+      <button type="button" role="tab" aria-selected="false" data-k="orders">주문 관리</button>
+      <button type="button" role="tab" aria-selected="false" data-k="news">소식·알림</button>
+    </div>
+    <div class="show" role="tabpanel">
+      <h3 id="show-title"><span class="s">오늘 쉬는 날,</span> <span class="s">휴대폰으로 바로 바꿔요</span></h3>
+      <p id="show-desc"><span class="s">사진, 메뉴, 영업시간을 고치면</span> <span class="s">앱에 바로 보여요.</span></p>
+      <div class="screen"><img id="show-img" src="img/home.webp" alt="어드민 홈 화면. 가게 정보 완성도 83퍼센트와 매출 늘리기, 홍보하기 버튼이 보인다" width="780" height="1600"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec join" id="join">
+  <div class="wrap center">
+    <h2>입점은 세 단계면 끝나요.</h2>
+    <ol class="steps">
+      <li><b>입점 문의</b><span>버튼을 눌러 가게 이름만 알려 주세요.</span></li>
+      <li><b>초대 코드 받기</b><span>담당자가 확인하고 코드를 보내 드려요.</span></li>
+      <li><b>가게 정보 채우기</b><span>로그인해서 사진과 메뉴를 올리면 끝.</span></li>
+    </ol>
+    <a class="btn" href="#join" data-cta data-cta-main>무료로 입점하기</a>
+    <p class="hint" id="cta-hint" hidden>문의 채널을 준비하고 있어요. 곧 연결됩니다.</p>
+  </div>
+</section>
+
+<section class="sec gray faq">
+  <div class="wrap center">
+    <h2>자주 묻는 질문</h2>
+    <div class="list">
+      <details>
+        <summary>입점비가 있나요?</summary>
+        <p>없어요. 입점비는 무료예요.</p>
+      </details>
+      <details>
+        <summary>지금 쓰는 스마트스토어·네이버 예약은 어떻게 되나요?</summary>
+        <p><span class="s">그대로 쓰면 돼요.</span> <span class="s">쓰던 주문·예약 링크가</span> <span class="s">우리 가게 페이지에 연결돼요.</span></p>
+      </details>
+      <details>
+        <summary>우리 가게가 이미 앱에 올라와 있어요.</summary>
+        <p><span class="s">괜찮아요.</span> <span class="s">입점하면 그 가게 페이지를</span> <span class="s">사장님이 직접 관리할 수 있게 넘겨 드려요.</span></p>
+      </details>
+      <details>
+        <summary>판매는 안 하고 가게 소개만 해도 되나요?</summary>
+        <p><span class="s">네. 가게 정보와 소식만 올려도 돼요.</span> <span class="s">판매는 원할 때 시작하면 됩니다.</span></p>
+      </details>
+      <details>
+        <summary>컴퓨터로도 쓸 수 있나요?</summary>
+        <p><span class="s">네. 휴대폰, 태블릿, 컴퓨터 어디서든</span> <span class="s">같은 주소로 들어와 쓸 수 있어요.</span></p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">빵모닝 · 화면은 예시 가게로 만든 이미지예요.</div>
+</footer>
+
+<div class="dock"><a class="btn" href="#join" data-cta>무료로 입점하기</a></div>
+
+<script>
+  // 입점 문의 채널 주소. 정해지면 이 한 줄만 채운다(카카오톡 채널·구글폼 등 https 주소).
+  var CONTACT_URL = '';
+
+  (function () {
+    var ctas = document.querySelectorAll('[data-cta]');
+    var hint = document.getElementById('cta-hint');
+    if (CONTACT_URL) {
+      ctas.forEach(function (a) { a.href = CONTACT_URL; a.target = '_blank'; a.rel = 'noopener'; });
+    } else {
+      document.querySelector('[data-cta-main]').addEventListener('click', function (e) { e.preventDefault(); hint.hidden = false; });
+    }
+
+    // 어드민 기능 고르기
+    var TOOLS = {
+      store:  { title: ['오늘 쉬는 날,', '휴대폰으로 바로 바꿔요'], desc: ['사진, 메뉴, 영업시간을 고치면', '앱에 바로 보여요.'], img: 'img/home.webp', alt: '어드민 홈 화면. 가게 정보 완성도 83퍼센트와 매출 늘리기, 홍보하기 버튼이 보인다' },
+      market: { title: ['택배·픽업 상품을', '직접 올려요'], desc: ['상품과 재고를 사장님이 직접 관리해요.', '판매는 원할 때 시작하면 돼요.'], img: 'img/market.webp', alt: '판매 상품 화면. 택배 상품과 픽업 상품 올리기 버튼, 빵 사진이 붙은 상품 목록이 보인다' },
+      orders: { title: ['주문부터 송장까지', '직접 끝내요'], desc: ['주문 확인과 취소 요청 처리를 따로 부탁하지 않아도 돼요.', '송장은 엑셀로 한 번에 올려요.'], img: 'img/orders.webp', alt: '주문 관리 화면. 보내야 할 주문 목록과 송장 등록 버튼이 보인다' },
+      news:   { title: ['신메뉴 나온 날,', '단골에게 먼저 알려요'], desc: ['신메뉴·휴무 소식을 올리고,', '우리 가게를 좋아하는 손님에게 알림을 보내요.'], img: 'img/news.webp', alt: '홍보하기 화면. 신메뉴 소식을 올린 모습' }
+    };
+    var tabs = document.querySelectorAll('.picker button');
+    function pick(btn) {
+      var t = TOOLS[btn.getAttribute('data-k')];
+      tabs.forEach(function (b) { b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+      [['show-title', t.title], ['show-desc', t.desc]].forEach(function (pair) {
+        var d = document.getElementById(pair[0]); d.textContent = '';
+        pair[1].forEach(function (part, n) { if (n) d.appendChild(document.createTextNode(' ')); var sp = document.createElement('span'); sp.className = 's'; sp.textContent = part; d.appendChild(sp); });
+      });
+      var img = document.getElementById('show-img'); img.src = t.img; img.alt = t.alt;
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { pick(b); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var next = tabs[(i + d + tabs.length) % tabs.length]; next.focus(); pick(next);
+      });
+    });
+    // 다른 화면 이미지를 미리 받아 둔다(탭을 눌렀을 때 깜빡이지 않게).
+    Object.keys(TOOLS).forEach(function (k) { var im = new Image(); im.src = TOOLS[k].img; });
+  })();
+</script>
+</body>
+</html>
