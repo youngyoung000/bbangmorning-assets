@@ -54,6 +54,13 @@
     return parts.join('&');
   }
 
+  /** https 페이지 주소에 출처 값을 덧붙인다(웹 GA·앱 웹뷰 진입 기록용). */
+  function withUtm(url, utm) {
+    var q = utmQuery(utm);
+    if (!q) return url;
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + q;
+  }
+
   function playUrl(utm) {
     var q = utmQuery(utm);
     return q ? PLAY_BASE + '&referrer=' + encodeURIComponent(q) : PLAY_BASE;
@@ -122,7 +129,7 @@
 
   var api = {
     GA_ID: GA_ID, PKG: PKG, DIRECT_UTM: DIRECT_UTM,
-    readUtm: readUtm, utmQuery: utmQuery, playUrl: playUrl, appStoreUrl: appStoreUrl,
+    readUtm: readUtm, utmQuery: utmQuery, withUtm: withUtm, playUrl: playUrl, appStoreUrl: appStoreUrl,
     deepLink: deepLink, intentUrl: intentUrl, inAppBrowser: inAppBrowser,
     initGa: initGa, trackRedirect: trackRedirect
   };

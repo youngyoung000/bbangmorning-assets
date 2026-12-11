@@ -61,6 +61,7 @@
     <p class="foot" id="foot">챌린지는 빵모닝 앱에서 참여할 수 있어요.<br>앱이 열리지 않으면 위에서 앱을 받아 주세요.</p>
   </main>
 
+<script src="../attr.js"></script>
 <script>
 (function () {
   // 기본 챌린지: 빵력장터 참여 맛집 리뷰 쓰기(빵모닝 굿즈, 2026-11-04 마감).
@@ -70,13 +71,14 @@
   var idParam = params.get('id') || '';
   var CHALLENGE_ID = /^[0-9a-f]{24}$/i.test(idParam) ? idParam : DEFAULT_ID;
 
-  var DEEP = 'bbangmorning://challenge/' + CHALLENGE_ID;
-  var IOS_STORE = 'https://apps.apple.com/kr/app/id6755493725';
-  var AOS_STORE = 'https://play.google.com/store/apps/details?id=io.ohmyapp.bbangmorning.aos';
-  var PKG = 'io.ohmyapp.bbangmorning.aos';
-  var INTENT = 'intent://challenge/' + CHALLENGE_ID
-    + '#Intent;scheme=bbangmorning;package=' + PKG
-    + ';S.browser_fallback_url=' + encodeURIComponent(AOS_STORE) + ';end';
+  // 들어온 출처 값(utm_*)을 스토어 링크로 넘긴다. 앱 딥링크의 UTM 은 go/attr.js 의 DIRECT_UTM 스위치를 따른다.
+  var G = window.BbangGo;
+  var UTM = G.readUtm(location.search);
+  var ROUTE = 'challenge/' + CHALLENGE_ID;
+  var DEEP = G.deepLink(ROUTE, UTM);
+  var IOS_STORE = G.appStoreUrl(UTM);
+  var AOS_STORE = G.playUrl(UTM);
+  var INTENT = G.intentUrl(ROUTE, UTM);
 
   var ua = navigator.userAgent || '';
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -87,6 +89,12 @@
   var $ = function (id) { return document.getElementById(id); };
   if (isIOS) $('store-aos').hidden = true;
   if (isAndroid) $('store-ios').hidden = true;
+  $('store-ios').href = IOS_STORE;
+  $('store-aos').href = AOS_STORE;
+  var GO_EXTRA = { os: isIOS ? 'ios' : (isAndroid ? 'android' : 'other'), in_app_browser: G.inAppBrowser(ua), link_to: 'challenge' };
+  $('store-ios').addEventListener('click', function () { G.trackRedirect('app_store', GO_EXTRA); });
+  $('store-aos').addEventListener('click', function () { G.trackRedirect('play_store', GO_EXTRA); });
+  G.initGa('go-challenge');
 
   var timer = null;
   function cancelFallback() { if (timer) { clearTimeout(timer); timer = null; } }
@@ -98,6 +106,7 @@
 
   function openApp() {
     cancelFallback();
+    if (isMobile) G.trackRedirect('app', GO_EXTRA);
     if (isAndroid) {
       setStatus('앱을 여는 중이에요…');
       // 크롬·삼성 인터넷·카카오 인앱: 앱 있으면 열고 없으면 Play 스토어로 보낸다.

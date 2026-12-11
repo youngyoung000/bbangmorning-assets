@@ -64,15 +64,20 @@
     <p class="foot">앱이 열리지 않으면 아래 주소로 바로 볼 수 있어요.<br><a id="page-link" href="#"></a></p>
   </main>
 
+<script src="../attr.js"></script>
 <script>
 (function () {
   // 안내 페이지 실제 위치 — 이 파일 기준 상대 경로라 github.io · event.bbangmorning.com 어느 쪽에서도 맞다.
   var PAGE = new URL('../../events/bbangryeok-market/', location.href).href;
-  var DEEP = 'bbangmorning://web?url=' + encodeURIComponent(PAGE);
-  var IOS_STORE = 'https://apps.apple.com/kr/app/id6755493725';
-  var AOS_STORE = 'https://play.google.com/store/apps/details?id=io.ohmyapp.bbangmorning.aos';
+  // 들어온 출처 값(utm_*)을 안내 페이지 주소와 스토어 링크로 넘긴다(go/attr.js).
+  var G = window.BbangGo;
+  var UTM = G.readUtm(location.search);
+  var APP_PAGE = G.withUtm(PAGE, UTM);
+  var DEEP = 'bbangmorning://web?url=' + encodeURIComponent(APP_PAGE);
+  var IOS_STORE = G.appStoreUrl(UTM);
+  var AOS_STORE = G.playUrl(UTM);
   var PKG = 'io.ohmyapp.bbangmorning.aos';
-  var INTENT = 'intent://web?url=' + encodeURIComponent(PAGE)
+  var INTENT = 'intent://web?url=' + encodeURIComponent(APP_PAGE)
     + '#Intent;scheme=bbangmorning;package=' + PKG
     + ';S.browser_fallback_url=' + encodeURIComponent(AOS_STORE) + ';end';
 
@@ -86,9 +91,15 @@
   var $ = function (id) { return document.getElementById(id); };
   $('page-link').textContent = PAGE.replace(/^https?:\/\//, '');
   $('page-link').href = PAGE;
-  $('open-web').href = PAGE;
+  $('open-web').href = APP_PAGE;
   if (isIOS) $('store-aos').hidden = true;
   if (isAndroid) $('store-ios').hidden = true;
+  $('store-ios').href = IOS_STORE;
+  $('store-aos').href = AOS_STORE;
+  var GO_EXTRA = { os: isIOS ? 'ios' : (isAndroid ? 'android' : 'other'), in_app_browser: G.inAppBrowser(ua), link_to: 'web' };
+  $('store-ios').addEventListener('click', function () { G.trackRedirect('app_store', GO_EXTRA); });
+  $('store-aos').addEventListener('click', function () { G.trackRedirect('play_store', GO_EXTRA); });
+  G.initGa('go-bbangryeok');
 
   var timer = null;
   function cancelFallback() { if (timer) { clearTimeout(timer); timer = null; } }
@@ -100,6 +111,7 @@
 
   function openApp() {
     cancelFallback();
+    if (isMobile) G.trackRedirect('app', GO_EXTRA);
     if (isAndroid) {
       setStatus('앱을 여는 중이에요…');
       // 크롬·삼성 인터넷·카카오 인앱: 앱 있으면 열고 없으면 Play 스토어로 보낸다.
@@ -120,7 +132,7 @@
       return;
     }
     // 데스크톱: 앱이 없으니 웹 안내 페이지로.
-    location.replace(PAGE);
+    location.replace(APP_PAGE);
   }
 
   $('open-app').addEventListener('click', openApp);
@@ -128,7 +140,7 @@
   if (!isMobile) {
     setStatus('PC에서는 웹 안내 페이지로 이동해요.');
     $('open-app').textContent = '빵력장터 안내 보기';
-    if (auto) location.replace(PAGE);
+    if (auto) location.replace(APP_PAGE);
   } else if (auto) {
     openApp();
   } else {
