@@ -1408,12 +1408,43 @@ async function prepShare() { const q = ++shareSeq; shareLink = ''; const code = 
   const local = location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname);
   return shareLink = (local ? location.href.split('#')[0] : 'https://event.bbangmorning.com/cake/') + '#c=' + code; } /* 친구 케이크는 웹에서 바로 보인다 */
 function copyOld(t) { try { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; app.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; } }
-$('#linkBtn').onclick = async () => { /* 모달 없이 바로 복사한다. 링크는 완성 화면에 들어올 때 미리 만들어 둔다 */
-  const link = shareLink || await prepShare(); let ok = false;
-  try { await navigator.clipboard.writeText(link); ok = true; } catch (err) { ok = copyOld(link); }
-  if (ok) return toast('링크를 복사했어요.');
+/* 짧은 주소: 케이크 코드를 서버에 맡기고 8자 id 를 받는다. 안 되면 언제든 긴 링크(#c=)로 대체한다 */
+const DEV_API = /^(localhost|127\.)/.test(location.hostname) ? new URLSearchParams(location.search).get('api') : ''; /* 로컬 개발에서만 ?api= 로 시험 서버 지정 */
+const SHARE_API = DEV_API || 'https://api.bbangmorning.com/api/cake-shares', SHARE_ON = location.hostname === 'event.bbangmorning.com' || !!DEV_API, shortCache = new Map();
+const track = (n, q) => { try { if (window.gtag) window.gtag('event', n, Object.assign({ page: 'cake-maker', in_app: IN_APP ? '1' : '0', transport_type: 'beacon' }, q)); } catch (e) {} };
+async function shortLink(code) {
+  if (!SHARE_ON) return { link: '', reason: 'none' };
+  if (shortCache.has(code)) return { link: shortCache.get(code), reason: 'none' }; /* 같은 케이크는 한 번만 저장 */
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 5000);
+  try {
+    const r = await fetch(SHARE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }), signal: ctl.signal });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (r.status === 201 && j && j.data && /^[0-9A-Za-z]{8}$/.test(j.data.id)) { const link = 'https://event.bbangmorning.com/cake/?s=' + j.data.id; shortCache.set(code, link); return { link, reason: 'none' }; }
+    const c = j && j.code;
+    return { link: '', reason: r.status === 429 ? 'rate_limited' : r.status === 413 ? 'too_large' : r.status === 400 ? 'invalid' : c === 'CAKE_SHARE_CAPACITY' ? 'capacity' : c === 'CAKE_SHARE_DISABLED' || c === 'CAKE_SHARE_NOT_READY' ? 'disabled' : 'server_error' };
+  } catch (e) { return { link: '', reason: 'network' }; } finally { clearTimeout(tm); }
+}
+$('#linkBtn').onclick = async () => { /* 모달 없이 바로 복사한다. 긴 링크는 완성 화면에 들어올 때 미리 만들어 둔다 */
+  const long = shareLink || await prepShare(), code = long.split('#c=')[1] || ''; let res = { link: '', reason: 'none' };
+  const job = shortLink(code).then(r => { res = r; return r.link || long; });
+  let ok = false;
+  try { if (!window.ClipboardItem || !navigator.clipboard.write) throw 0; /* 서버 응답을 기다리는 동안에도 누른 동작으로 인정받게 약속을 넘긴다 */
+    await navigator.clipboard.write([new ClipboardItem({ 'text/plain': job.then(t => new Blob([t], { type: 'text/plain' })) })]); ok = true; }
+  catch (err) { const t = await job; try { await navigator.clipboard.writeText(t); ok = true; } catch (err2) { ok = copyOld(t); } }
+  const link = await job, n = code.length;
+  if (SHARE_ON) track('cake_share_link_create', { link_type: res.link ? 'short' : 'long_fallback', fallback_reason: res.reason, code_length_bucket: n < 10000 ? '<10k' : n < 20000 ? '10-20k' : n < 40000 ? '20-40k' : '>=40k' });
+  if (ok) return toast(res.link ? '링크를 복사했어요. 30일 동안 누구나 열 수 있어요.' : '링크를 복사했어요.');
   openModal(`<h2>내 케이크 자랑하기</h2><p class="note">여기서는 바로 복사할 수 없어요. 아래 링크를 길게 눌러 복사해 주세요.</p><input class="link" id="linkOut" readonly value="${esc(link)}" aria-label="공유 링크"><div class="btns"><button data-close="1">닫기</button></div>`); $('#linkOut').select();
 };
+async function openShort(id) { /* ?s=<id> 로 들어온 경우: 서버에서 케이크 코드를 받아 온다 */
+  let result = 'network';
+  try { if (!/^[0-9A-Za-z]{8}$/.test(id)) result = 'invalid';
+    else { const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000); let r; try { r = await fetch(SHARE_API + '/' + id, { signal: ctl.signal }); } finally { clearTimeout(tm); }
+      if (r.status === 200) { const j = await r.json(); try { showShared(await fromCode(j.data.code)); result = 'ok'; } catch (e) { result = 'decode_error'; } }
+      else result = r.status === 404 ? 'not_found' : r.status === 400 ? 'invalid' : r.status === 429 ? 'rate_limited' : 'server_error'; } } catch (e) { result = 'network'; }
+  track('cake_share_link_open', { link_type: 'short', result });
+  if (result !== 'ok') { goHome(); toast(result === 'not_found' || result === 'invalid' || result === 'decode_error' ? '만료되었거나 없는 링크예요. 새 케이크를 만들어 보세요.' : '케이크를 불러오지 못했어요. 잠시 후 다시 열어 주세요.'); }
+}
 function showShared(c) { S.slice = false; sharedTarget = c.res && c.res.target || ''; $('#sharedName').textContent = c.res ? c.res.name : '케이크가 도착했어요'; $('#sharedScore').textContent = c.res && !c.res.free ? '완성도 ' + c.res.score + '%' : ''; $('#sharedMsg').textContent = c.msg || ''; setCake(c); setScreen('shared'); }
 
 /* ───────── 뿌수기 ─────────
@@ -1497,7 +1528,9 @@ function frame(now) {
   resize();
   { const t = /^#t=(.+)$/.exec(location.hash); if (t) { let nm = ''; try { nm = decodeURIComponent(t[1]); } catch (e) {} const i = PRESETS.findIndex(p => p[0] === nm); if (i >= 0) exIdx = i; } } /* 도전할 케이크를 지정해 들어온 경우 그 케이크부터 */
   const m = /^#c=(.+)$/.exec(location.hash);
-  if (m) { try { showShared(await fromCode(m[1])); } catch (e) { goHome(); } } else goHome();
+  const sid = new URLSearchParams(location.search).get('s');
+  if (m) { let ok = true; try { showShared(await fromCode(m[1])); } catch (e) { ok = false; goHome(); } track('cake_share_link_open', { link_type: 'long', result: ok ? 'ok' : 'decode_error' }); }
+  else if (sid) await openShort(sid); else goHome();
   applyCam(true); requestAnimationFrame(frame);
 })();
 window.__cake = { S, pick, scoreCake, get target() { return target; }, get cake() { return cake; }, pack, unpack, toCode, fromCode, stability, sheetActs, placeSheet, setSlice, rebuild };
@@ -1530,7 +1563,6 @@ window.__cake = { S, pick, scoreCake, get target() { return target; }, get cake(
     else if(t.id==='againBtn')track('cake_shared_start',{})
     else if(t.id==='realLink'||t.id==='realBtn')track('cake_real_click',{cake_name:cur})
   },true);
-  if(location.hash.indexOf('#c=')===0)track('cake_shared_open',{});
   if(inApp){var ids=['realLink','realBtn'];for(var i=0;i<ids.length;i++){var a=document.getElementById(ids[i]);if(a)a.removeAttribute('target')}} /* 앱 웹뷰에서는 새 창 대신 같은 화면에서 연다 */
 })();
 </script>
