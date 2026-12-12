@@ -1404,7 +1404,7 @@ $('#saveBtn').onclick = async () => {
 let shareLink = '', shareSeq = 0;
 async function prepShare() { const q = ++shareSeq; shareLink = ''; const code = await toCode(cake); if (q !== shareSeq) return shareLink;
   const local = location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname);
-  return shareLink = (local ? location.href.split('#')[0] : 'https://event.bbangmorning.com/cake/') + '#c=' + code; }
+  return shareLink = (local ? location.href.split('#')[0] : 'https://event.bbangmorning.com/go/cake/') + '#c=' + code; } /* 앱이 있으면 앱에서 열리는 주소 */
 function copyOld(t) { try { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; app.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; } }
 $('#linkBtn').onclick = async () => { /* 모달 없이 바로 복사한다. 링크는 완성 화면에 들어올 때 미리 만들어 둔다 */
   const link = shareLink || await prepShare(); let ok = false;
