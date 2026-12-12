@@ -79,7 +79,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('#open-app,
   var G = window.BbangGo;
   var UTM = G.readUtm(location.search);
   // 자랑하기 링크는 케이크 코드(#c=…)를 달고 온다. 그대로 게임 주소 뒤에 붙여 넘긴다.
-  var CAKE = /^#c=[\w\-.~%]+$/.test(location.hash) ? location.hash : '';
+  var CAKE = /^#[ct]=[\w\-.~%]+$/.test(location.hash) ? location.hash : ''; // c=친구 케이크(옛 링크), t=도전할 케이크 이름
   var APP_PAGE = G.withUtm(PAGE, UTM) + CAKE;
   var DEEP = 'bbangmorning://web?url=' + encodeURIComponent(APP_PAGE);
   var IOS_STORE = G.appStoreUrl(UTM);
@@ -99,13 +99,13 @@ document.addEventListener('click',function(e){var a=e.target.closest('#open-app,
   var $ = function (id) { return document.getElementById(id); };
   $('page-link').textContent = PAGE.replace(/^https?:\/\//, '');
   $('page-link').href = PAGE + CAKE;
-  if (CAKE) document.querySelector('h1').innerHTML = '친구의 케이크가 도착했어요.<br>빵모닝 앱에서 열어요';
+  if (CAKE.charAt(1) === 'c') document.querySelector('h1').innerHTML = '친구의 케이크가 도착했어요.<br>빵모닝 앱에서 열어요';
   $('open-web').href = APP_PAGE;
   if (isIOS) $('store-aos').hidden = true;
   if (isAndroid) $('store-ios').hidden = true;
   $('store-ios').href = IOS_STORE;
   $('store-aos').href = AOS_STORE;
-  var GO_EXTRA = { os: isIOS ? 'ios' : (isAndroid ? 'android' : 'other'), in_app_browser: G.inAppBrowser(ua), link_to: CAKE ? 'cake_shared' : 'web' };
+  var GO_EXTRA = { os: isIOS ? 'ios' : (isAndroid ? 'android' : 'other'), in_app_browser: G.inAppBrowser(ua), link_to: CAKE ? (CAKE.charAt(1) === 'c' ? 'cake_shared' : 'cake_challenge') : 'web' };
   $('store-ios').addEventListener('click', function () { G.trackRedirect('app_store', GO_EXTRA); });
   $('store-aos').addEventListener('click', function () { G.trackRedirect('play_store', GO_EXTRA); });
 

@@ -1362,6 +1362,7 @@ const REAL = {"팻어케이크 딸기생크림": "real/01.jpg", "카케야 이�
 { /* 같은 빵집·호텔이 연달아 나오지 않게 예시 순서를 섞는다 */ const br = p => splitName(p[0])[0];
   for (let t = 0; t < 400; t++) { for (let i = PRESETS.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [PRESETS[i], PRESETS[j]] = [PRESETS[j], PRESETS[i]]; }
     if (PRESETS.every((p, i) => br(p) !== br(PRESETS[(i + 1) % PRESETS.length]))) break; } }
+const IN_APP = /bbangmorning/i.test(navigator.userAgent) || !!window.flutter_inappwebview || !!window.BbangMorning;
 let target = null, exIdx = -1, targetSnap = null, sharedTarget = '';
 function pickTarget() { let i; do i = Math.floor(Math.random() * PRESETS.length); while (i === exIdx); exIdx = i; target = { name: PRESETS[i][0], cake: cakeOf(i) }; }
 function startMaking() {
@@ -1379,7 +1380,8 @@ function endPeek() { if (!S.peek) return; S.peek = false; cake = myCake; rebuild
   pb.addEventListener('contextmenu', e => e.preventDefault());
   pb.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) pb.dispatchEvent(new PointerEvent('pointerdown')); }); pb.addEventListener('keyup', up); }
 function recipe() { return splitName(target.name)[1] + '\n손을 떼면 내 케이크로 돌아가요.'; }
-$('#startBtn').onclick = () => { S.free = false; startMaking(); }; $('#freeBtn').onclick = () => { S.free = true; startMaking(); }; $('#againBtn').onclick = () => { /* 공유한 사람이 도전한 케이크부터 보여 준다 */ const i = sharedTarget ? PRESETS.findIndex(p => p[0] === sharedTarget) : -1; exIdx = i >= 0 ? i : Math.floor(Math.random() * PRESETS.length); goHome(); };
+$('#startBtn').onclick = () => { S.free = false; startMaking(); }; $('#freeBtn').onclick = () => { S.free = true; startMaking(); }; $('#againBtn').onclick = () => { /* 공유한 사람이 도전한 케이크부터 보여 준다 */
+  if (location.hostname === 'event.bbangmorning.com' && !IN_APP) { location.href = '/go/cake/' + (sharedTarget ? '#t=' + encodeURIComponent(sharedTarget) : ''); return; } /* 웹에서는 앱으로 보낸다. 주소에는 도전할 케이크 이름만 싣는다 */ const i = sharedTarget ? PRESETS.findIndex(p => p[0] === sharedTarget) : -1; exIdx = i >= 0 ? i : Math.floor(Math.random() * PRESETS.length); goHome(); };
 function showTarget() { if (exIdx < 0) exIdx = Math.floor(Math.random() * PRESETS.length); target = { name: PRESETS[exIdx][0], cake: cakeOf(exIdx) }; setCake(target.cake); { const [b, n] = splitName(target.name); $('#exName').textContent = n; $('#exBrand').textContent = b; } }
 function stepTarget(d) { if (S.screen !== 'home') return; exIdx = (exIdx + d + PRESETS.length) % PRESETS.length; showTarget(); slideX = d * 5; } // 새 케이크는 넘긴 반대쪽에서 들어온다
 $('#exPrev').onclick = () => stepTarget(-1); $('#exNext').onclick = () => stepTarget(1);
@@ -1404,7 +1406,7 @@ $('#saveBtn').onclick = async () => {
 let shareLink = '', shareSeq = 0;
 async function prepShare() { const q = ++shareSeq; shareLink = ''; const code = await toCode(cake); if (q !== shareSeq) return shareLink;
   const local = location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname);
-  return shareLink = (local ? location.href.split('#')[0] : 'https://event.bbangmorning.com/go/cake/') + '#c=' + code; } /* 앱이 있으면 앱에서 열리는 주소 */
+  return shareLink = (local ? location.href.split('#')[0] : 'https://event.bbangmorning.com/cake/') + '#c=' + code; } /* 친구 케이크는 웹에서 바로 보인다 */
 function copyOld(t) { try { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; app.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; } }
 $('#linkBtn').onclick = async () => { /* 모달 없이 바로 복사한다. 링크는 완성 화면에 들어올 때 미리 만들어 둔다 */
   const link = shareLink || await prepShare(); let ok = false;
@@ -1493,6 +1495,7 @@ function frame(now) {
 /* ───────── 시작 ───────── */
 (async () => {
   resize();
+  { const t = /^#t=(.+)$/.exec(location.hash); if (t) { let nm = ''; try { nm = decodeURIComponent(t[1]); } catch (e) {} const i = PRESETS.findIndex(p => p[0] === nm); if (i >= 0) exIdx = i; } } /* 도전할 케이크를 지정해 들어온 경우 그 케이크부터 */
   const m = /^#c=(.+)$/.exec(location.hash);
   if (m) { try { showShared(await fromCode(m[1])); } catch (e) { goHome(); } } else goHome();
   applyCam(true); requestAnimationFrame(frame);
