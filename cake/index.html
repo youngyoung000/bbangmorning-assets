@@ -696,6 +696,17 @@ function pmat(p, kind) {
   else if (p.f) _s.set(p.s * 1.6, p.s * 0.32, p.s * 1.6); else _s.set(p.s, p.s, p.s);
   return _m.compose(_p.set(p.x, p.y, p.z), _q, _s);
 }
+const _im = new T.Matrix4(), _sp = new T.Sphere(), _rv = new V3(), _rm = new T.Mesh(), _rh = [];
+function fastInstRaycast(raycaster, out) { /* 크림이 많아져도 빠르게: 경계 구로 먼저 거르고, 가까운 것부터 정밀 검사해 더 가까운 후보가 없으면 멈춘다 */
+  const g = this.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const ray = raycaster.ray, cand = [];
+  for (let i = 0; i < this.count; i++) { this.getMatrixAt(i, _im); _im.premultiply(this.matrixWorld); _sp.copy(g.boundingSphere).applyMatrix4(_im);
+    if (_sp.containsPoint(ray.origin)) cand.push([0, i]); else if (ray.intersectSphere(_sp, _rv)) cand.push([ray.origin.distanceTo(_rv), i]); }
+  cand.sort((a, b) => a[0] - b[0]); _rm.geometry = g; _rm.material = this.material; let best = null;
+  for (const [d, i] of cand) { if (best && d > best.distance) break;
+    this.getMatrixAt(i, _im); _rm.matrixWorld.multiplyMatrices(this.matrixWorld, _im); _rh.length = 0; _rm.raycast(raycaster, _rh);
+    for (const h of _rh) if (!best || h.distance < best.distance) { h.instanceId = i; h.object = this; best = h; } }
+  if (best) out.push(best);
+}
 class Pool {
   constructor(kind) { this.kind = kind; this.cap = kind === 'smear' ? 4096 : 1024; this.refs = []; this.limit = null; this.make(null); }
   make(old) {
@@ -703,7 +714,7 @@ class Pool {
     m.setColorAt(0, _c.set('#ffffff')); // 색 버퍼는 전체 용량으로 먼저 만든 뒤 개수를 줄인다
     m.count = old ? old.count : 0; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.userData.pool = this;
     if (old) { m.instanceMatrix.array.set(old.instanceMatrix.array); m.instanceColor.array.set(old.instanceColor.array); cakeGroup.remove(old); }
-    cakeGroup.add(m); this.mesh = m;
+    m.raycast = fastInstRaycast; cakeGroup.add(m); this.mesh = m;
     if (this.kind !== 'smear') { // 짠 크림은 외곽선을 같이 그린다(자리·색은 본체와 같은 버퍼)
       const o = new T.InstancedMesh(GEO[this.kind], lineMat(this.kind === 'rose' ? 0.07 : 0.09, this.kind.startsWith('rope')), this.cap);
       o.instanceMatrix = m.instanceMatrix; o.instanceColor = m.instanceColor; o.count = m.count; o.frustumCulled = false; o.raycast = () => {};
@@ -946,8 +957,9 @@ function resize() {
   const w = app.clientWidth, h = app.clientHeight; if (!w || !h) return;
   renderer.setSize(w, h, false); camera.aspect = w / h;
   const dr = ['#panel', '#finish'].map($).find(e => !e.hidden), bottom = (S.screen === 'make' ? 250 : dr ? dr.offsetHeight : 120) + ($('#tabbar') ? $('#tabbar').offsetHeight : 0), /* 만드는 동안은 탭을 바꿔도 케이크가 움직이지 않게 고정값 */ top = S.screen === 'make' ? 110 : 150;
-  camera.setViewOffset(w, h, 0, Math.round((bottom - top) / 2), w, h); camera.updateProjectionMatrix(); fit();
+  camera.setViewOffset(w, h, 0, Math.round((bottom - top) / 2), w, h); camera.updateProjectionMatrix(); if (w !== lastFitW) { lastFitW = w; fit(); } /* 주소창이 접히는 등 높이만 바뀔 때는 사용자가 맞춘 확대·각도를 그대로 둔다 */
 }
+let lastFitW = 0;
 new ResizeObserver(resize).observe(app);
 
 /* ───────── 집기(레이캐스트) ───────── */
@@ -984,6 +996,9 @@ function strokeMove(x, y) {
   for (let i = 1; i <= n; i++) { const h = pick(lastScr.x + dx * i / n, lastScr.y + dy * i / n, stroke.tip === 'smear'); if (h) strokeAt(h); }
   lastScr = { x, y, t: now };
 }
+function inReach(p) { // 크림을 짤 수 있는 자리: 시트 윤곽에서 0.45 안, 맨 윗면에서 1.0 아래
+  const list = sheetActs(); if (!list.length) return true; if (p.y > cakeTop() + 1.0) return false;
+  for (const a of list) if (p.y >= a.py - 0.15 && edgeDist(p.x - a.px, p.z - a.pz, a) >= -0.45) return true; return false; }
 function edgeDist(x, z, a) { // 시트 윤곽선까지 남은 거리(밖이면 음수)
   const r = Math.hypot(x, z); if (r < 1e-3) return a.R * SHAPES[a.shape].f;
   return r * (a.R / bScale(x, z, a) - 1);
@@ -1068,6 +1083,7 @@ function strokeAt(h) {
     if (lastSp && Math.hypot(h.p.x - lastSp.x, h.p.y - lastSp.y, h.p.z - lastSp.z) < rad * 0.2) return;
     const prev = lastSp; lastSp = h.p; spreadAt(h, rad, prev ? [h.p.x - prev.x, h.p.z - prev.z] : null);
   } else {
+    if (!inReach(h.p)) return; /* 짠 크림 위에 계속 짜면 화면 쪽으로 기둥처럼 자라 카메라까지 닿는다 — 케이크 둘레 가까이에서만 짠다 */
     const tp = TIPS[stroke.tip], s = S.pipe * tp.base * clamp(1.3 - spd * 0.9, 0.45, 1.3), rope = !!(tp.rope && lastPt && dist < s * 8);
     if (dist < s * (rope ? 0.6 : tp.sp)) return;
     let r = Math.random() * 6.28;
@@ -1087,10 +1103,12 @@ function addPt(h, s, r, l) {
 }
 function strokeEnd(abort) {
   if (!stroke) return;
-  for (const k in pools) pools[k].limit = null;
+  const lim = {}; for (const k in pools) { lim[k] = pools[k].limit; pools[k].limit = null; }
   const st = stroke; stroke = null; lastPt = null;
   st.ch = [...st.prev]; delete st.prev;
-  if (abort) { for (const c of st.ch) Object.assign(c[0], c[1]); rebuild(); return; }
+  if (abort) { for (const c of st.ch) Object.assign(c[0], c[1]);
+    if (!st.ch.length) { for (const k in pools) if (lim[k] != null) { pools[k].mesh.count = lim[k]; pools[k].refs.length = lim[k]; } syncLines(); return; } /* 새로 짠 것만 지우면 되면 다시 만들지 않는다(크림이 많을 때 두 손가락 조작이 끊기지 않게) */
+    rebuild(); return; }
   if (st.pts.length || st.ch.length) cake.actions.push(st);
 }
 
@@ -1161,7 +1179,8 @@ canvas.addEventListener('pointermove', e => {
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
   if (gesture === 'multi' && ptrs.size >= 2) {
     const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    zoom(multi.d / Math.max(d, 1)); orbit(mx - multi.mx, my - multi.my); multi = { d, mx, my };
+    const dd = Math.abs(d - multi.d), dm = Math.hypot(mx - multi.mx, my - multi.my); /* 벌리고 오므리면 확대만, 두 손가락을 같이 밀면 돌리기만 */
+    if (dd >= dm) zoom(multi.d / Math.max(d, 1)); else orbit(mx - multi.mx, my - multi.my); multi = { d, mx, my };
   } else if (gesture === 'swipe' && swipe) { swipe.dx = e.clientX - swipe.x0; slideX = swipe.dx / 70; }
   else if (gesture === 'orbit') orbit(dx, dy);
   else if (gesture === 'smash') { const h = smashPoint(e.clientX, e.clientY); if (h) smashAt(h); }
