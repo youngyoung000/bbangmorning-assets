@@ -1579,13 +1579,20 @@ const SHOT = (() => {
     g.save(); g.font = `800 38px ${SANS}`; g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = INKL; g.lineWidth = 3.5; g.strokeText('빵모닝에서 나도 케이크 만들기', 540, 1880); g.fillStyle = '#ffffff'; g.fillText('빵모닝에서 나도 케이크 만들기', 540, 1880); g.restore();
     return c;
   }
-  async function og() { /* 링크 미리보기 1200×630: 왼쪽에 제목과 도전 문구, 오른쪽에 케이크 */
+  async function og(o = {}) { /* 링크 미리보기 1200×630: 왼쪽에 제목과 도전 문구, 오른쪽에 케이크. o.kind 를 주면 그 링크 전용(케이크 이름 + 종류별 버튼, 메세지는 넣지 않는다) */
     await ready(); const s = shootToy({ cy: 0.52, fit: 7.8 }), w = 1200, h = 630, c = cv(w, h), g = c.getContext('2d'), P = s.P;
     wall3(g, w, h, 880, 330, 520); for (const [x, y, sz, r, a, b] of [[70, 86, 96, -16, PINK, LEMON], [1130, 104, 104, 13, BLUE, PINK], [620, 566, 72, 12, LEMON, PINK], [1152, 524, 62, -12, MINT, PINK]]) gstar(g, x, y, sz, r * Math.PI / 180, a, b);
     /* 세로로 찍은 케이크에서 접시 둘레만 잘라 오른쪽에 놓는다 */
     const x0 = P(-s.plateR * 1.12, 0)[0], x1 = P(s.plateR * 1.12, 0)[0], sw = x1 - x0, y0 = P(0, 0, s.top + 1.15)[1] - sw * 0.02, y1 = P(0, -s.plateR * 1.05, 0)[1] + sw * 0.04, sh = y1 - y0, k = Math.min(600 / sh, 640 / sw), dw = Math.round(sw * k), dh = Math.round(sh * k), dx = 880 - dw / 2, dy = (h - dh) / 2 + 6;
     const cut = cv(w, h), cg = cut.getContext('2d'); cg.imageSmoothingQuality = 'high'; cg.drawImage(s.c, x0, y0, sw, sh, dx, dy, dw, dh);
     g.drawImage(cut, 0, 0);
+    if (o.kind) { /* 링크 전용: 작은 제목 → 케이크 이름 알약 → 종류별 버튼 */
+      const res = cake.res || {}, nm = (res.free ? res.name : (splitName(res.target || '')[1] || res.name)) || '나만의 케이크';
+      titleText(g, '파티세리 빵모닝', 360, 196, 480, 96);
+      const ns = fitSize(g, nm, 470, 50, 800); pill(g, nm, 360, 300, ns, { wt: 800, max: 470, lw: 1.5 });
+      pill(g, o.kind === 'gift' ? '선물 열어 보기' : '나도 파티시에 도전하기', 360, 420, 30, { gloss: true, w: 380, lw: 1.5 });
+      tw4(g, 610, 150, 18); tw4(g, 1100, 470, 16); return c;
+    }
     titleText(g, '파티세리 빵모닝', 360, 290, 520, 134);
     pill(g, '나도 파티시에 도전하기', 360, 380, 30, { gloss: true, w: 380, lw: 1.5 });
     tw4(g, 610, 170, 18); tw4(g, 1100, 470, 16); return c;
@@ -1803,24 +1810,36 @@ $('#saveBtn').onclick = async () => {
 let shareLink = '', shareSeq = 0;
 async function prepShare() { const q = ++shareSeq; shareLink = ''; const code = await toCode(cake); if (q !== shareSeq) return shareLink;
   const local = location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname);
-  return shareLink = (local ? location.href.split('#')[0] : shareBase()) + '#c=' + code; }
+  prepThumb(code); return shareLink = (local ? location.href.split('#')[0] : shareBase()) + '#c=' + code; }
 function shareBase() { return 'https://event.bbangmorning.com/cake/' + (cake.res && cake.res.free ? 'gift/' : 'c/'); } /* 따라 만든 케이크와 선물 케이크는 미리보기 문구가 다른 주소로 보낸다(두 주소 모두 게임으로 바로 넘어간다) */ /* 친구 케이크는 웹에서 바로 보인다 */
 function copyOld(t) { try { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; app.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; } }
 /* 짧은 주소: 케이크 코드를 서버에 맡기고 8자 id 를 받는다. 안 되면 언제든 긴 링크(#c=)로 대체한다 */
 const DEV_API = /^(localhost|127\.)/.test(location.hostname) ? new URLSearchParams(location.search).get('api') : ''; /* 로컬 개발에서만 ?api= 로 시험 서버 지정 */
 const SHARE_API = DEV_API || 'https://api.bbangmorning.com/api/cake-shares', SHARE_ON = location.hostname === 'event.bbangmorning.com' || !!DEV_API, shortCache = new Map();
 const track = (n, q) => { try { if (window.gtag) window.gtag('event', n, Object.assign({ page: 'cake-maker', in_app: IN_APP ? '1' : '0', transport_type: 'beacon' }, q)); } catch (e) {} };
+/* 링크 미리보기 썸네일: 이 케이크·이 종류(c 따라 만들기 / gift 선물) 전용 1200×630 JPEG(200KB 이하, data: 접두 없는 base64). 완성 화면에서 미리 그려 둔다 */
+const shareKind = () => (cake.res && cake.res.free ? 'gift' : 'c'), thumbCache = new Map(); let thumbT = 0;
+function thumbFor(code) { const k = shareKind() + code; if (!thumbCache.has(k)) { const kind = shareKind();
+    thumbCache.set(k, ogImage({ kind }).then(c => { for (const q of [0.86, 0.78, 0.7, 0.62, 0.54]) { const b = c.toDataURL('image/jpeg', q).split(',')[1] || ''; if (b.length * 0.75 <= 196000) return b; } return ''; }).catch(() => '')); }
+  return thumbCache.get(k); }
+function prepThumb(code) { if (!SHARE_ON) return; clearTimeout(thumbT); thumbT = setTimeout(() => thumbFor(code), 700); } /* 이름을 고치는 동안은 기다렸다 한 번만 그린다 */
+const SHARE_URL_RE = /^https:\/\/api\.bbangmorning\.com\/share\/cake\/[0-9A-Za-z]{8}$/;
 async function shortLink(code) {
   if (!SHARE_ON) return { link: '', reason: 'none' };
-  const key = shareBase() + code; if (shortCache.has(key)) return { link: shortCache.get(key), reason: 'none' }; /* 같은 케이크는 한 번만 저장 */
-  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 5000);
+  const kind = shareKind(), key = shareBase() + code; if (shortCache.has(key)) return shortCache.get(key); /* 같은 케이크는 한 번만 저장 */
+  const image = await Promise.race([thumbFor(code), new Promise(r => setTimeout(() => r(''), 2500))]); /* 썸네일이 늦으면 없이 보낸다 */
+  const post = async withImg => { const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
+    try { const r = await fetch(SHARE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withImg && image ? { code, kind, image } : { code, kind }), signal: ctl.signal }); let j = null; try { j = await r.json(); } catch (e) {} return { r, j }; } finally { clearTimeout(tm); } };
   try {
-    const r = await fetch(SHARE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }), signal: ctl.signal });
-    let j = null; try { j = await r.json(); } catch (e) {}
-    if (r.status === 201 && j && j.data && /^[0-9A-Za-z]{8}$/.test(j.data.id)) { const link = shareBase() + '?s=' + j.data.id; shortCache.set(key, link); return { link, reason: 'none' }; }
+    let { r, j } = await post(true), sent = !!image;
+    if (r.status === 413 && sent) { ({ r, j } = await post(false)); sent = false; } /* 옛 서버(본문 한도 80kb)·롤백 대비: 이미지 없이 한 번 더 */
+    if (r.status === 201 && j && j.data && /^[0-9A-Za-z]{8}$/.test(j.data.id)) {
+      const d = j.data, pv = typeof d.shareUrl === 'string' && SHARE_URL_RE.test(d.shareUrl);
+      const out = { link: pv ? d.shareUrl : shareBase() + '?s=' + d.id, reason: 'none', type: pv ? 'preview' : 'short', img: !pv ? 'none' : d.hasImage ? 'saved' : sent ? 'failed' : 'none' };
+      shortCache.set(key, out); return out; }
     const c = j && j.code;
     return { link: '', reason: r.status === 429 ? 'rate_limited' : r.status === 413 ? 'too_large' : r.status === 400 ? 'invalid' : c === 'CAKE_SHARE_CAPACITY' ? 'capacity' : c === 'CAKE_SHARE_DISABLED' || c === 'CAKE_SHARE_NOT_READY' ? 'disabled' : 'server_error' };
-  } catch (e) { return { link: '', reason: 'network' }; } finally { clearTimeout(tm); }
+  } catch (e) { return { link: '', reason: 'network' }; }
 }
 $('#linkBtn').onclick = async () => { /* 모달 없이 바로 복사한다. 긴 링크는 완성 화면에 들어올 때 미리 만들어 둔다 */
   const long = shareLink || await prepShare(), code = long.split('#c=')[1] || ''; let res = { link: '', reason: 'none' };
@@ -1830,7 +1849,7 @@ $('#linkBtn').onclick = async () => { /* 모달 없이 바로 복사한다. 긴 
     await navigator.clipboard.write([new ClipboardItem({ 'text/plain': job.then(t => new Blob([t], { type: 'text/plain' })) })]); ok = true; }
   catch (err) { const t = await job; try { await navigator.clipboard.writeText(t); ok = true; } catch (err2) { ok = copyOld(t); } }
   const link = await job, n = code.length;
-  if (SHARE_ON) track('cake_share_link_create', { link_type: res.link ? 'short' : 'long_fallback', fallback_reason: res.reason, code_length_bucket: n < 10000 ? '<10k' : n < 20000 ? '10-20k' : n < 40000 ? '20-40k' : '>=40k' });
+  if (SHARE_ON) track('cake_share_link_create', { link_type: res.link ? res.type || 'short' : 'long_fallback', preview_image: res.img || 'none', share_kind: shareKind(), fallback_reason: res.reason, code_length_bucket: n < 10000 ? '<10k' : n < 20000 ? '10-20k' : n < 40000 ? '20-40k' : '>=40k' });
   if (ok) return toast('링크를 복사했어요.');
   openModal(`<h2>내 케이크 자랑하기</h2><p class="note">여기서는 바로 복사할 수 없어요. 아래 링크를 길게 눌러 복사해 주세요.</p><input class="link" id="linkOut" readonly value="${esc(link)}" aria-label="공유 링크"><div class="btns"><button data-close="1">닫기</button></div>`); $('#linkOut').select();
 };
