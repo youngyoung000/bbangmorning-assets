@@ -1019,13 +1019,14 @@ function lattice(a) { // 시트 겉면의 크림 자리(윗면 안쪽 격자 + �
     arr.forEach((q, i) => { const p = arr[(i + m - 1) % m], r = arr[(i + 1) % m]; q.c = p[2] * r[2] + p[3] * r[3]; if (q.c < 0.9) sharp.push(i); });
     arr.forEach((q, i) => { let d = 9; for (const k of sharp) { const n = Math.abs(i - k); d = Math.min(d, Math.min(n, m - n) * step); } q.cd = d; });
   };
-  const per = resample(poly, 0.06), span = Math.max(0.01, a.h - 0.19 - B), lv = Math.max(2, Math.ceil(span / 0.07) + 1); corners(per, 0.06);
+  const per = resample(poly, 0.06), sideTop = top - B, ss = clamp((sideTop - a.py) / 2, 0.03, 0.1); // 옆면 크림 크기: 낮은 시트에서는 작게 해서 윗면 위로 튀어나오지 않게 한다
+  const y0 = a.py + ss, span = Math.max(0, sideTop - ss - y0), lv = span > 0.005 ? Math.max(2, Math.ceil(span / 0.07) + 1) : 1; corners(per, 0.06);
   for (const q of per) {
     const ix = q[0] - q[2] * (B + 0.058), iz = q[1] - q[3] * (B + 0.058); // 윗면 테두리: 둘레에서 안쪽으로 일정하게 들어온 자리(접힌 곳도 빠짐없이)
     if (pointInPoly(ix, iz, poly)) L.push({ x: a.px + ix, y: top, z: a.pz + iz, nx: 0, ny: 1, nz: 0, s: 0.066, top: 1, tx: q[4], tz: q[5], c: q.c, cd: q.cd });
     for (let k = 0; k < lv; k++) { const mid = k > 0 && k < lv - 1; // 옆면: 맨 윗줄은 둥근 모서리가 시작되는 높이에서 끝난다
-      L.push({ x: a.px + q[0], y: a.py + 0.1 + span * k / (lv - 1) + (mid ? (Math.random() - 0.5) * 0.012 : 0), z: a.pz + q[1], nx: q[2], ny: 0, nz: q[3], s: 0.1, c: q.c, cd: q.cd }); }
-    L.push({ x: a.px + q[0], y: a.py - 0.005, z: a.pz + q[1], nx: q[2], ny: 0, nz: q[3], s: 0.075, c: q.c, cd: q.cd }); // 아래 단(또는 접시)과 맞닿아 접히는 골을 메운다
+      L.push({ x: a.px + q[0], y: lv > 1 ? y0 + span * k / (lv - 1) + (mid ? (Math.random() - 0.5) * 0.012 : 0) : (a.py + sideTop) / 2, z: a.pz + q[1], nx: q[2], ny: 0, nz: q[3], s: ss, c: q.c, cd: q.cd }); }
+    L.push({ x: a.px + q[0], y: a.py - 0.005, z: a.pz + q[1], nx: q[2], ny: 0, nz: q[3], s: Math.min(0.075, ss), c: q.c, cd: q.cd }); // 아래 단(또는 접시)과 맞닿아 접히는 골을 메운다
     for (const th of [0.26, 0.61, 0.96, 1.31]) { const co = Math.cos(th), si = Math.sin(th), d = B * (1 - co) - 0.003 * co; // 둥근 윗모서리를 따라 감싸는 띠
       L.push({ x: a.px + q[0] - q[2] * d, y: top - B + (B + 0.003) * si, z: a.pz + q[1] - q[3] * d, nx: q[2] * co, ny: si, nz: q[3] * co, s: Math.max(0.034, B * 0.48), c: q.c, cd: q.cd }); }
   }
