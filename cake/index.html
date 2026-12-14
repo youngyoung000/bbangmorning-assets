@@ -365,6 +365,8 @@ input[type=range]{accent-color:var(--accent)}
 .steps b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#f8a9cb,#e46fa6);color:#fff;font-size:11px;font-weight:800}
 #shared h1.svgt{font-size:0;line-height:0;background:none;-webkit-text-stroke:0;margin:0 auto;width:100%;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
 #shared h1.svgt svg{display:block;height:auto;margin:0 auto;overflow:visible}
+#tabbar[hidden]{display:none}
+#app.notab{--tabh:calc(14px + env(safe-area-inset-bottom,0px))}
 #tabbar{padding-bottom:0}
 #tabbar button{height:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)} /* 홈 표시줄 자리까지 탭 칸이 채운다 */
 @keyframes twk2{0%,100%{opacity:.45}50%{opacity:1}}
@@ -1587,7 +1589,7 @@ const HINTS = { sheet: '원본 케이크를 보고 모양·맛·크기·높이�
   top: '케이크 위를 누른 채 위치를 잡고 손을 떼면 올라가요.' };
 const FRUITS = ['strawberry', 'blueberry', 'cherry', 'raspberry', 'kiwi', 'orange', 'banana'];
 function setScreen(s) {
-  S.screen = s; hideSheetGhost(); hideTopGhost(); if (s !== 'home') { $('#floaters').hidden = true; clearInterval(floatT); } setTabs(s === 'home' ? !!S.homeFree : s === 'shared' ? false : !!S.free);
+  S.screen = s; $('#tabbar').hidden = s === 'shared'; app.classList.toggle('notab', s === 'shared'); /* 공유 링크로 들어온 화면에는 하단 탭을 두지 않는다 */ hideSheetGhost(); hideTopGhost(); if (s !== 'home') { $('#floaters').hidden = true; clearInterval(floatT); } setTabs(s === 'home' ? !!S.homeFree : s === 'shared' ? false : !!S.free);
   $('#home').hidden = s !== 'home'; $('#shared').hidden = s !== 'shared'; $('#hud').hidden = s !== 'make' && s !== 'finish';
   $('#panel').hidden = s !== 'make'; $('#finish').hidden = s !== 'finish';
   $('#undoBtn').hidden = s !== 'make' || S.smash; $('#smashBtn').hidden = s !== 'make' || S.smash; $('#steps').hidden = true; /* 단계 알약은 쓰지 않는다 */ $('#backBtn').hidden = s !== 'make' || S.smash; /* 만들기 화면에서 첫 화면으로 돌아간다 */ $('#retryBtn').hidden = s !== 'finish'; /* 완성 화면에서는 단계 표시 대신 다시 도전하기 */ $('#peekBtn').hidden = s !== 'make' || S.smash || S.free;
