@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>파티세리 빵모닝</title>
 <meta name="description" content="한 번 본 케이크라면 무엇이든 똑같이! 케이크를 보고 똑같이 만들거나, 나만의 케이크를 만들어 선물해 보세요.">
 <meta property="og:title" content="파티세리 빵모닝">
@@ -274,7 +274,7 @@ h1{font-family:var(--f-title);font-weight:400;letter-spacing:0;color:#fff;filter
 #shared h1{font-size:clamp(34px,10vw,48px)}
 .sub{color:var(--on-bg);text-shadow:0 0 8px #fff,0 0 3px #fff;background:none;border:0;padding:0;font-family:var(--f-body);font-weight:500;font-size:14.5px;line-height:1.7;max-width:23em}
 .sub em{color:var(--accent-deep);font-family:var(--f-body);font-weight:700}
-.msg{color:var(--accent-deep);font-family:var(--f-body);font-weight:700;text-shadow:0 0 6px #fff,0 0 2px #fff}
+.msg{word-break:keep-all;color:var(--accent-deep);font-family:var(--f-body);font-weight:700;text-shadow:0 0 6px #fff,0 0 2px #fff}
 .count,#hint{color:var(--on-bg);text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff;font-family:var(--f-body);font-weight:500}
 /* 흰 알약: 가는 검은 선 */
 .tag,.pill,.peek,#steps,.ic{background:#fff;border:1.2px solid var(--line);color:var(--ink);box-shadow:none}
@@ -363,6 +363,10 @@ input[type=range]{accent-color:var(--accent)}
 .steps[hidden]{display:none}
 .steps li{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.78);border:1px solid rgba(226,92,150,.3);border-radius:99px;padding:5px 10px 5px 5px;white-space:nowrap}
 .steps b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#f8a9cb,#e46fa6);color:#fff;font-size:11px;font-weight:800}
+#shared h1.svgt{font-size:0;line-height:0;background:none;-webkit-text-stroke:0;margin:0 auto;width:100%;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
+#shared h1.svgt svg{display:block;height:auto;margin:0 auto;overflow:visible}
+#tabbar{padding-bottom:0}
+#tabbar button{height:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)} /* 홈 표시줄 자리까지 탭 칸이 채운다 */
 @keyframes twk2{0%,100%{opacity:.45}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){ #bg .gs{animation:none} .fc-cakes img.on,.fc-card .gl{animation:none} }
 </style>
@@ -508,9 +512,13 @@ function outline(shape) {
       const mid = c * Math.PI / 2 + Math.PI / 4, cx = (half - cr) * Math.sign(Math.cos(mid)), cz = (half - cr) * Math.sign(Math.sin(mid));
       for (let j = 0; j <= 6; j++) { const a = c * Math.PI / 2 + j / 6 * Math.PI / 2; p.push([cx + cr * Math.cos(a), cz + cr * Math.sin(a)]); }
     }
-  } else if (shape === 'heart') {
-    for (let i = 0; i < 128; i++) { const t = i / 128 * TAU; const x = 16 * Math.sin(t) ** 3, y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); p.push([x / 16.5, -(y + 2.5) / 16.5]); }
-    for (let k = 0; k < 14; k++) { const o = p.map(q => q.slice()), m = p.length; // 뾰족한 끝과 골을 둥글린다
+  } else if (shape === 'heart') { /* 둥근 하트: 위쪽 두 원과 아래 작은 원을 접선으로 잇는다(끝이 뾰족하지 않아 크림이 고르게 발린다) */
+    const c = 0.46, cy = -0.27, r = 0.5, ty = 0.52, rt = 0.3, L = Math.hypot(c, ty - cy), na = Math.atan2(ty - cy, -c) - Math.acos((r - rt) / L), ca = Math.atan2(-Math.sqrt(r * r - c * c), -c), half = [];
+    for (let i = 0; i <= 40; i++) { const a = ca + (na - ca) * i / 40; half.push([c + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    for (let i = 1; i <= 12; i++) { const a = na + (Math.PI / 2 - na) * i / 12; half.push([rt * Math.cos(a), ty + rt * Math.sin(a)]); }
+    const full = half.concat(half.slice(1, -1).reverse().map(q => [-q[0], q[1]])); let per = 0; const seg = full.map((q, i) => { const b = full[(i + 1) % full.length], l = Math.hypot(b[0] - q[0], b[1] - q[1]); per += l; return l; });
+    for (let k = 0, i = 0, acc = 0; k < 128; k++) { const t = k / 128 * per; while (acc + seg[i] < t) acc += seg[i++]; const q = full[i], b = full[(i + 1) % full.length], f = (t - acc) / seg[i]; p.push([q[0] + (b[0] - q[0]) * f, q[1] + (b[1] - q[1]) * f]); } /* 둘레를 고르게 다시 찍는다 */
+    for (let k = 0; k < 6; k++) { const o = p.map(q => q.slice()), m = p.length; // 이음매와 골을 살짝 둥글린다
       for (let i = 0; i < m; i++) { const a = o[(i + m - 1) % m], b = o[(i + 1) % m]; p[i][0] = a[0] * 0.25 + o[i][0] * 0.5 + b[0] * 0.25; p[i][1] = a[1] * 0.25 + o[i][1] * 0.5 + b[1] * 0.25; } }
   } else if (shape === 'flower') {
     for (let i = 0; i < 96; i++) { const a = i / 96 * TAU, r = 0.9 + 0.1 * Math.cos(8 * a); p.push([r * Math.cos(a), r * Math.sin(a)]); }
@@ -1765,7 +1773,8 @@ $('#saveBtn').onclick = async () => {
 let shareLink = '', shareSeq = 0;
 async function prepShare() { const q = ++shareSeq; shareLink = ''; const code = await toCode(cake); if (q !== shareSeq) return shareLink;
   const local = location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname);
-  return shareLink = (local ? location.href.split('#')[0] : 'https://event.bbangmorning.com/cake/') + '#c=' + code; } /* 친구 케이크는 웹에서 바로 보인다 */
+  return shareLink = (local ? location.href.split('#')[0] : shareBase()) + '#c=' + code; }
+function shareBase() { return 'https://event.bbangmorning.com/cake/' + (cake.res && cake.res.free ? 'gift/' : 'c/'); } /* 따라 만든 케이크와 선물 케이크는 미리보기 문구가 다른 주소로 보낸다(두 주소 모두 게임으로 바로 넘어간다) */ /* 친구 케이크는 웹에서 바로 보인다 */
 function copyOld(t) { try { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; app.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; } }
 /* 짧은 주소: 케이크 코드를 서버에 맡기고 8자 id 를 받는다. 안 되면 언제든 긴 링크(#c=)로 대체한다 */
 const DEV_API = /^(localhost|127\.)/.test(location.hostname) ? new URLSearchParams(location.search).get('api') : ''; /* 로컬 개발에서만 ?api= 로 시험 서버 지정 */
@@ -1773,12 +1782,12 @@ const SHARE_API = DEV_API || 'https://api.bbangmorning.com/api/cake-shares', SHA
 const track = (n, q) => { try { if (window.gtag) window.gtag('event', n, Object.assign({ page: 'cake-maker', in_app: IN_APP ? '1' : '0', transport_type: 'beacon' }, q)); } catch (e) {} };
 async function shortLink(code) {
   if (!SHARE_ON) return { link: '', reason: 'none' };
-  if (shortCache.has(code)) return { link: shortCache.get(code), reason: 'none' }; /* 같은 케이크는 한 번만 저장 */
+  const key = shareBase() + code; if (shortCache.has(key)) return { link: shortCache.get(key), reason: 'none' }; /* 같은 케이크는 한 번만 저장 */
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 5000);
   try {
     const r = await fetch(SHARE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }), signal: ctl.signal });
     let j = null; try { j = await r.json(); } catch (e) {}
-    if (r.status === 201 && j && j.data && /^[0-9A-Za-z]{8}$/.test(j.data.id)) { const link = 'https://event.bbangmorning.com/cake/?s=' + j.data.id; shortCache.set(code, link); return { link, reason: 'none' }; }
+    if (r.status === 201 && j && j.data && /^[0-9A-Za-z]{8}$/.test(j.data.id)) { const link = shareBase() + '?s=' + j.data.id; shortCache.set(key, link); return { link, reason: 'none' }; }
     const c = j && j.code;
     return { link: '', reason: r.status === 429 ? 'rate_limited' : r.status === 413 ? 'too_large' : r.status === 400 ? 'invalid' : c === 'CAKE_SHARE_CAPACITY' ? 'capacity' : c === 'CAKE_SHARE_DISABLED' || c === 'CAKE_SHARE_NOT_READY' ? 'disabled' : 'server_error' };
   } catch (e) { return { link: '', reason: 'network' }; } finally { clearTimeout(tm); }
@@ -1792,7 +1801,7 @@ $('#linkBtn').onclick = async () => { /* 모달 없이 바로 복사한다. 긴 
   catch (err) { const t = await job; try { await navigator.clipboard.writeText(t); ok = true; } catch (err2) { ok = copyOld(t); } }
   const link = await job, n = code.length;
   if (SHARE_ON) track('cake_share_link_create', { link_type: res.link ? 'short' : 'long_fallback', fallback_reason: res.reason, code_length_bucket: n < 10000 ? '<10k' : n < 20000 ? '10-20k' : n < 40000 ? '20-40k' : '>=40k' });
-  if (ok) return toast(res.link ? '링크를 복사했어요. 30일 동안 누구나 열 수 있어요.' : '링크를 복사했어요.');
+  if (ok) return toast('링크를 복사했어요.');
   openModal(`<h2>내 케이크 자랑하기</h2><p class="note">여기서는 바로 복사할 수 없어요. 아래 링크를 길게 눌러 복사해 주세요.</p><input class="link" id="linkOut" readonly value="${esc(link)}" aria-label="공유 링크"><div class="btns"><button data-close="1">닫기</button></div>`); $('#linkOut').select();
 };
 async function openShort(id) { /* ?s=<id> 로 들어온 경우: 서버에서 케이크 코드를 받아 온다 */
@@ -1804,7 +1813,16 @@ async function openShort(id) { /* ?s=<id> 로 들어온 경우: 서버에서 케
   track('cake_share_link_open', { link_type: 'short', result });
   if (result !== 'ok') { goHome(); toast(result === 'not_found' || result === 'invalid' || result === 'decode_error' ? '만료되었거나 없는 링크예요. 새 케이크를 만들어 보세요.' : '케이크를 불러오지 못했어요. 잠시 후 다시 열어 주세요.'); }
 }
-function showShared(c) { S.slice = false; sharedTarget = c.res && c.res.target || ''; $('#sharedName').textContent = c.res ? c.res.name : '케이크가 도착했어요'; $('#sharedScore').textContent = c.res && !c.res.free ? '완성도 ' + c.res.score + '%' : ''; $('#sharedMsg').textContent = c.msg || ''; setCake(c); setScreen('shared'); }
+function setSharedTitle(t) { /* 친구 케이크 화면 제목: 첫 화면 '파티세리 빵모닝'과 같은 글꼴·선·채움으로 그린다 */
+  const h = $('#sharedName'); h.setAttribute('aria-label', t); h.classList.add('svgt');
+  const draw = () => { const g = document.createElement('canvas').getContext('2d'); g.font = "112px 'OG Renaissance Secret'"; const w = Math.ceil(g.measureText(t).width) + 24, NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${w} 180`); svg.setAttribute('aria-hidden', 'true'); svg.style.width = `min(100%, ${Math.round(w * 400 / 700)}px)`;
+    svg.innerHTML = '<defs><linearGradient id="titleG2" x1="0" y1="0" x2="0" y2="1"><stop offset=".12" stop-color="#fff29a"/><stop offset=".8" stop-color="#ffffff"/></linearGradient></defs>';
+    const gg = document.createElementNS(NS, 'g'); for (const [k, v] of [['font-family', "'OG Renaissance Secret','SUIT',serif"], ['font-size', '112'], ['text-anchor', 'middle'], ['stroke-linejoin', 'round'], ['stroke-linecap', 'round']]) gg.setAttribute(k, v);
+    for (const [fill, sw] of [['#3f3f3f', '5.5'], ['url(#titleG2)', '2']]) { const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', w / 2); tx.setAttribute('y', 128); tx.setAttribute('fill', fill); tx.setAttribute('stroke', fill); tx.setAttribute('stroke-width', sw); tx.textContent = t; gg.appendChild(tx); }
+    svg.appendChild(gg); h.replaceChildren(svg); };
+  h.textContent = t; draw(); document.fonts.load("112px 'OG Renaissance Secret'", t).then(draw, () => {}); }
+function showShared(c) { S.slice = false; sharedTarget = c.res && c.res.target || ''; setSharedTitle(c.res ? c.res.name : '케이크가 도착했어요'); $('#sharedScore').textContent = c.res && !c.res.free ? '완성도 ' + c.res.score + '%' : ''; $('#sharedMsg').textContent = c.msg || ''; setCake(c); setScreen('shared'); }
 
 /* ───────── 뿌수기 ─────────
    케이크는 한 덩어리 그대로 둔다. 손이 닿은 둘레의 시트 점·크림·토핑을 같은 식으로 옮겨서, 점토를 누르듯 눌린 자리가 불규칙하게 찌그러진다. */
