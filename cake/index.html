@@ -337,6 +337,11 @@ input[type=range]{accent-color:var(--accent)}
 .namef input::placeholder,.namef textarea::placeholder{font-size:16px;color:#9c97a4}
 #tabbar{gap:0;padding:0 max(0px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px,env(safe-area-inset-left,0px))}
 #tabbar button{height:60px;border-radius:0;border:0;background:#fff}
+/* 키보드: 아이폰은 입력칸을 누르면 문서를 밀어 올려 화면이 하얗게 비는 일이 있다 → 문서는 고정하고 서랍만 키보드 위로 올린다 */
+html,body{overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%}
+#app.kb .drawer{bottom:var(--kb,0px);max-height:calc(100% - var(--kb,0px) - 72px)}
+#app.kb #tabbar{visibility:hidden}
 #tabbar button+button{border-left:1.2px solid var(--line)}
 #tabbar button.on{background:linear-gradient(180deg,#fff 0%,#ffe7f1 100%);border-color:var(--line);color:var(--ink);box-shadow:none}
 #floaters{position:absolute;left:0;right:0;top:250px;bottom:calc(var(--tabh) + 100px);pointer-events:none;z-index:0;display:flex;align-items:center;gap:6px;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}
@@ -1586,15 +1591,8 @@ const SHOT = (() => {
     const x0 = P(-s.plateR * 1.12, 0)[0], x1 = P(s.plateR * 1.12, 0)[0], sw = x1 - x0, y0 = P(0, 0, s.top + 1.15)[1] - sw * 0.02, y1 = P(0, -s.plateR * 1.05, 0)[1] + sw * 0.04, sh = y1 - y0, k = Math.min(600 / sh, 640 / sw), dw = Math.round(sw * k), dh = Math.round(sh * k), dx = 880 - dw / 2, dy = (h - dh) / 2 + 6;
     const cut = cv(w, h), cg = cut.getContext('2d'); cg.imageSmoothingQuality = 'high'; cg.drawImage(s.c, x0, y0, sw, sh, dx, dy, dw, dh);
     g.drawImage(cut, 0, 0);
-    if (o.kind) { /* 링크 전용: 작은 제목 → 케이크 이름 알약 → 종류별 버튼 */
-      const res = cake.res || {}, nm = (res.free ? res.name : (splitName(res.target || '')[1] || res.name)) || '나만의 케이크';
-      titleText(g, '파티세리 빵모닝', 360, 196, 480, 96);
-      const ns = fitSize(g, nm, 470, 50, 800); pill(g, nm, 360, 300, ns, { wt: 800, max: 470, lw: 1.5 });
-      pill(g, o.kind === 'gift' ? '선물 열어 보기' : '나도 파티시에 도전하기', 360, 420, 30, { gloss: true, w: 380, lw: 1.5 });
-      tw4(g, 610, 150, 18); tw4(g, 1100, 470, 16); return c;
-    }
-    titleText(g, '파티세리 빵모닝', 360, 290, 520, 134);
-    pill(g, '나도 파티시에 도전하기', 360, 380, 30, { gloss: true, w: 380, lw: 1.5 });
+    titleText(g, '파티세리 빵모닝', 360, 290, 520, 134); /* 링크 전용(o.kind)도 케이크 이름은 넣지 않는다 — 버튼 문구만 종류별 */
+    pill(g, o.kind === 'gift' ? '선물 열어 보기' : '나도 파티시에 도전하기', 360, 380, 30, { gloss: true, w: 380, lw: 1.5 });
     tw4(g, 610, 170, 18); tw4(g, 1100, 470, 16); return c;
   }
   const star = (a, b) => { const c = cv(220, 220); gstar(c.getContext('2d'), 110, 110, 180, 0, a, b); return c.toDataURL(); }; // 화면 배경에 붙일 반짝이 별
@@ -1655,6 +1653,17 @@ function renderPanel() {
 const FREE_NAME = '나만의 케이크';
 $('#nameIn').addEventListener('input', e => { if (cake.res && cake.res.free) { cake.res.name = e.target.value.trim().slice(0, 20) || FREE_NAME; prepShare(); } });
 $('#nameIn').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+{ /* 키보드가 열리면 문서 스크롤을 0 으로 되돌리고, 키보드 높이(--kb)만큼 서랍을 올린 뒤 누른 칸이 서랍 안에서 보이게 한다 */
+  const vv = window.visualViewport, typing = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !!a.closest('.drawer'); };
+  const sync = () => { const k = vv ? Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) : 0, on = typing() && k > 60;
+    app.style.setProperty('--kb', on ? k + 'px' : '0px'); app.classList.toggle('kb', on);
+    if (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop) { window.scrollTo(0, 0); document.documentElement.scrollTop = document.body.scrollTop = 0; } if (app.scrollTop) app.scrollTop = 0;
+    if (on) { const el = document.activeElement, d = el.closest('.drawer'), r = el.closest('label') ? el.closest('label').getBoundingClientRect() : el.getBoundingClientRect(), dr = d.getBoundingClientRect(); if (r.bottom > dr.bottom - 6) d.scrollTop += r.bottom - dr.bottom + 10; else if (r.top < dr.top + 6) d.scrollTop -= dr.top - r.top + 10; } };
+  if (vv) { vv.addEventListener('resize', sync); vv.addEventListener('scroll', sync); }
+  window.addEventListener('scroll', sync, { passive: true });
+  document.addEventListener('focusin', () => { sync(); setTimeout(sync, 120); setTimeout(sync, 400); });
+  document.addEventListener('focusout', () => setTimeout(sync, 60));
+}
 $('#msgIn').addEventListener('input', e => { if (cake.res && cake.res.free) { cake.msg = e.target.value.replace(/\s+/g, ' ').slice(0, 40); prepShare(); } });
 $('#panel').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
