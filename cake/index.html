@@ -879,11 +879,11 @@ function updateMeter() {}
 function makeSheet(prm, dx, dz, dry) {
   const base = topInfo(), qi = base.quat.clone().invert();
   const up = scaled(prm.shape, prm.R), samples = [], ch = [], colors = {};
-  let gap = 0, cov = 0, rx = 0, rz = 0, cc = null;
+  let gap = 0, cov = 0, rx = 0, rz = 0, cc = null, lumpy = false; // lumpy: 짠 크림·토핑이 깔렸는지(바른 크림만이면 그 두께만큼만 띄운다)
   const loc = (x, y, z) => new V3(x - base.tc.x, y - base.tc.y, z - base.tc.z).applyQuaternion(qi);
   for (const a of cake.actions) {
-    if (a.t === 's') for (const p of a.pts) { if (p.dead) continue; const l = loc(p.x, p.y, p.z); if (l.y > -0.08 && l.y < 0.7 && pointInPoly(l.x - dx, l.z - dz, up)) { samples.push({ x: l.x, z: l.z, h: l.y + (a.tip === 'smear' ? 0.2 : p.f ? 0.32 : 1.25) * p.s, r: Math.max(p.s * 1.3, 0.12) }); colors[a.color] = (colors[a.color] || 0) + 1; if (a.tip !== 'smear' && !p.f) ch.push(p); } }
-    else if (a.t === 't') { const l = loc(a.x, a.y, a.z); if (l.y > -0.08 && l.y < 0.7 && pointInPoly(l.x - dx, l.z - dz, up)) samples.push({ x: l.x, z: l.z, h: l.y + TOPS[a.type].h * a.s * 0.7, r: 0.15 * a.s }); }
+    if (a.t === 's') for (const p of a.pts) { if (p.dead) continue; const l = loc(p.x, p.y, p.z); if (l.y > -0.08 && l.y < 0.7 && pointInPoly(l.x - dx, l.z - dz, up)) { samples.push({ x: l.x, z: l.z, h: l.y + (a.tip === 'smear' ? (p.t || 0.45) * 0.85 : p.f ? 0.32 : 1.25) * p.s, r: Math.max(p.s * 1.3, 0.12) }); colors[a.color] = (colors[a.color] || 0) + 1; if (a.tip !== 'smear') lumpy = true; if (a.tip !== 'smear' && !p.f) ch.push(p); } }
+    else if (a.t === 't') { const l = loc(a.x, a.y, a.z); if (l.y > -0.08 && l.y < 0.7 && pointInPoly(l.x - dx, l.z - dz, up)) samples.push({ x: l.x, z: l.z, h: l.y + TOPS[a.type].h * a.s * 0.7, r: 0.15 * a.s }); lumpy = true; }
   }
   if (samples.length) {
     const N = 8, cell = 2 * prm.R / N; let valid = 0, nz = 0, sum = 0, sxh = 0, szh = 0, sxx = 0, szz = 0;
@@ -893,7 +893,7 @@ function makeSheet(prm, dx, dz, dry) {
       let h = 0; for (const s of samples) if (Math.hypot(s.x - dx - ox, s.z - dz - oz) < s.r + cell * 0.35 && s.h > h) h = s.h;
       valid++; if (h > 0) { nz++; sum += h; } sxh += h * ox; szh += h * oz; sxx += ox * ox; szz += oz * oz;
     }
-    if (nz) { gap = clamp(sum / nz * 0.75, 0, 0.45); cov = nz / valid; if (cov > 0.3) gap = Math.max(gap, 0.1); }
+    if (nz) { cov = nz / valid; gap = lumpy ? clamp(sum / nz * 0.75, 0, 0.45) : clamp(sum / nz * 0.8, 0, 0.12); if (lumpy && cov > 0.3) gap = Math.max(gap, 0.1); } /* 바른 크림 위에는 크림 두께만큼만 띄워 시트가 크림에 얹힌다 */
     cc = Object.keys(colors).sort((a, b) => colors[b] - colors[a])[0] || null;
   }
   const pos = new V3(dx, gap, dz).applyQuaternion(base.quat).add(base.tc);
