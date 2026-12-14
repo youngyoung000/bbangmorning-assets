@@ -1767,10 +1767,17 @@ $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.ta
 $('#saveBtn').onclick = async () => {
   const c = await cardImage(), url = c.toDataURL('image/png');
   openModal(`<img src="${url}" alt="완성한 케이크 이미지"><p class="note" id="saveNote">이미지를 길게 눌러서 저장할 수 있어요</p><div class="btns"><button class="pri" id="dlBtn">기기에 저장</button><button data-close="1">닫기</button></div>`);
+  const blobP = new Promise(r => c.toBlob(r, 'image/png')), name = 'bbangmorning-cake.png'; /* 누르기 전에 미리 만들어 둔다: 아이폰은 누른 직후에만 저장 창을 열어 준다 */
+  const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), ANDROID_APP = IN_APP && /Android/i.test(navigator.userAgent);
+  const note = t => { $('#saveNote').textContent = t; };
   $('#dlBtn').onclick = async () => {
-    const blob = await new Promise(r => c.toBlob(r, 'image/png')), name = 'bbangmorning-cake.png', dl = await getDownloads();
-    if (dl) { try { await dl.save({ filename: name, data: blob }); toast('저장했어요'); } catch (err) { $('#saveNote').textContent = err && err.code === 'declined' ? '저장을 취소했어요.' : '여기서는 바로 저장할 수 없어요. 이미지를 길게 눌러서 저장할 수 있어요'; } }
-    else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
+    const blob = await blobP, dl = await getDownloads();
+    if (dl) { try { await dl.save({ filename: name, data: blob }); toast('저장했어요'); } catch (err) { note(err && err.code === 'declined' ? '저장을 취소했어요.' : '여기서는 바로 저장할 수 없어요. 이미지를 길게 눌러서 저장할 수 있어요'); } return; }
+    const file = new File([blob], name, { type: 'image/png' });
+    if ((IOS || ANDROID_APP) && navigator.canShare && navigator.canShare({ files: [file] })) { /* 아이폰·앱 안: 시스템 공유 창의 '이미지 저장'으로 사진첩에 바로 넣는다 */
+      try { await navigator.share({ files: [file] }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+    if (IOS || ANDROID_APP) { note('이미지를 길게 눌러 사진첩에 저장해 주세요'); return; } /* 바로 내려받기가 안 되는 곳 */
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; app.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('저장했어요'); /* PC·안드로이드 브라우저: 바로 내려받는다 */
   };
 };
 let shareLink = '', shareSeq = 0;
