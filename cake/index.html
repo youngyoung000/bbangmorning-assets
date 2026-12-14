@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>이세계 파티시에 | 빵모닝 케이크 공방</title>
-<meta name="description" content="눈을 떠 보니 이세계, 내게 주어진 건 파티시에 스킬 하나. 케이크를 보고 똑같이 만들어 보세요.">
-<meta property="og:title" content="이세계 파티시에">
-<meta property="og:description" content="눈을 떠 보니 이세계, 내게 주어진 건 파티시에 스킬 하나. 케이크를 보고 똑같이 만들어 보세요.">
+<title>파티세리 빵모닝</title>
+<meta name="description" content="한 번 본 케이크라면 무엇이든 똑같이! 케이크를 보고 똑같이 만들거나, 나만의 케이크를 만들어 선물해 보세요.">
+<meta property="og:title" content="파티세리 빵모닝">
+<meta property="og:description" content="한 번 본 케이크라면 무엇이든 똑같이! 케이크를 보고 똑같이 만들거나, 나만의 케이크를 만들어 선물해 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://event.bbangmorning.com/cake/">
 <meta property="og:image" content="https://event.bbangmorning.com/cake/og.jpg">
@@ -14,16 +14,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2b1029">
-<style>html,body{margin:0;background:#2b1029}body{font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="theme-color" content="#ffd9e6">
+<style>html,body{margin:0;background:#ffd9e6}body{font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&display=swap">
 <style>
 /* 레이아웃: 화면 전체가 작업대(3D 캔버스), 위에는 단계 표시, 아래에는 재료 슬롯 서랍 */
 :root{
-  /* 이세계 테마: 자줏빛 다마스크 벽지 위에 금빛 제목, 밝게 빛나는 유리 패널과 알약 버튼 */
+  /* 기본 테마 값(아래 테마 덧칠에서 다시 정한다) */
   --bg:#2b1029; --bg-hi:#4b1e47; --bg-lo:#1a081b; --on-bg:#fdeef6; --muted-on-bg:#d9b3cb;
   --ink:#4b2140; --muted:#9a6f8c; --panel:#fffafd; --panel2:#ffeaf4; --line:#f4c9de; --chip:#ffffff;
   --accent:#f0569a; --accent2:#ff9cc8; --accent-deep:#b3336f; --on-accent:#ffffff; --coral:#ff9a8b; --sky:#cfeaff; --lav:#e6dcff;
@@ -35,6 +34,8 @@
   --f-hand:'Shinyar','Nanum Myeongjo','Apple SD Gothic Neo',serif;
 }
 /* 신야르체 — Copyright (c) 2026 디셋. Based on Hakgyoansim Bareunbatang (KERIS 외). SIL Open Font License 1.1 */
+@font-face{font-family:'OG Renaissance Secret';src:url('fonts/OG_Renaissance_Secret-Rg.woff2') format('woff2');font-weight:400;font-display:swap} /* OG 르네상스 비밀 — 온글잎 */
+@font-face{font-family:'SUIT';src:url('fonts/SUIT-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap} /* 수트 — SUNN YOUN, SIL Open Font License 1.1 */
 @font-face{font-family:'Shinyar';src:url('fonts/ShinyarR.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Shinyar';src:url('fonts/ShinyarB.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'ShinyarB';src:url('fonts/ShinyarB.woff2') format('woff2');font-weight:100 900;font-display:swap}
@@ -145,7 +146,7 @@ textarea{font-family:var(--f-hand);font-size:22px;color:var(--ink);background:va
 .sparkles i{position:absolute;font-style:normal;color:var(--spark);text-shadow:0 0 10px #fff,0 0 18px #ffe9c4;animation:twinkle 2.6s ease-in-out infinite;line-height:1}
 @keyframes twinkle{0%,100%{transform:scale(.55) rotate(0);opacity:.35}50%{transform:scale(1.1) rotate(20deg);opacity:1}}
 
-/* ───── 이세계 테마 덧칠 ───── */
+/* ───── 테마 덧칠 ───── */
 .overlay{color:var(--on-bg)}
 #home header,#shared header{text-align:center;display:flex;flex-direction:column;align-items:center}
 .eyebrow{background:none;border:0;box-shadow:none;padding:0;color:var(--gold);font-size:13px;letter-spacing:.32em;text-indent:.32em;display:flex;align-items:center;gap:10px}
@@ -218,7 +219,7 @@ body{font-size:16px}
 #hud .topbar .peek img{width:30px;height:30px;border-radius:50%}
 #hud .topbar .pill{white-space:nowrap;padding-inline:12px}
 #hud .topbar .pill,#hud .topbar .peek,#hud .topbar .ic{height:40px;min-height:0;align-self:center;padding-block:0;line-height:1;box-sizing:border-box;border-width:2px} /* 이모지나 글꼴에 따라 높이가 달라지지 않게 고정 */ /* 상단 버튼 높이를 단계 표시와 맞춘다 */
-/* 현실 세계의 케이크 */
+/* 실제 케이크 카드 */
 .real{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--chip);border:2px solid var(--line);border-radius:18px;padding:8px 12px 8px 8px;min-width:0}
 .real img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none;background:var(--panel2)}
 .real .rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -241,28 +242,152 @@ body{font-size:16px}
 .resinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 .real:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){ #meter i{transition:none} .sparkles i{animation:none} #bg i{animation:none;opacity:.5} }
+
+/* ───── 레트로 키치 테마: 빛이 번지는 분홍 배경 위에, 가는 검은 선을 두른 흰 알약·버터빛 패널·윤이 나는 분홍 버튼 ───── */
+:root{
+  --bg:#ffd9e6; --on-bg:#1c1b1f; --muted-on-bg:#5d5866; --ink:#1c1b1f; --muted:#6f6a78; --panel:#ffffff; --panel2:#fffbe0; --line:#1c1b1f; --chip:#ffffff;
+  --accent:#f77fb0; --accent2:#fbd0e2; --accent-deep:#e0559b; --on-accent:#1c1b1f; --coral:#f9a8d0; --gold:#1c1b1f; --gold-hi:#ffffff; --gold-deep:#1c1b1f; --ind:#1c1b1f; --butter:#fff3a6;
+  --gloss:linear-gradient(180deg,#f78fb8 0%,#fde6f0 46%,#f9a2c5 100%); --glow:rgba(255,255,255,0); --shadow:none;
+  --f-title:'OG Renaissance Secret','SUIT','Apple SD Gothic Neo',serif;
+  --f-display:'SUIT','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --f-body:'SUIT','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --f-hand:'SUIT','Apple SD Gothic Neo',sans-serif;
+}
+body{font-family:var(--f-body);font-weight:500}
+#app{box-shadow:none}
+#gl{filter:none}
+#bg{left:0;transform:none;width:100%!important;height:100%!important;font-size:0;overflow:hidden;background:
+  radial-gradient(70% 36% at 50% 10%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),
+  radial-gradient(60% 34% at 0% 42%,rgba(190,200,255,.8),rgba(190,200,255,0) 70%),
+  radial-gradient(64% 36% at 100% 66%,rgba(200,222,255,.75),rgba(200,222,255,0) 70%),
+  radial-gradient(46% 26% at 94% 26%,rgba(255,245,196,.6),rgba(255,245,196,0) 70%),
+  radial-gradient(56% 30% at 8% 82%,rgba(255,160,200,.5),rgba(255,160,200,0) 70%),
+  linear-gradient(180deg,#ffe7ef,#ffd5e3 45%,#ffbcd4)}
+#bg .heart{position:absolute;left:50%;top:45%;width:94%;transform:translate(-50%,-50%) rotate(6deg);filter:blur(8px);opacity:.9}
+#bg .gs{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);transform:rotate(var(--r));animation:twk 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes twk{0%,100%{transform:rotate(var(--r)) scale(1)}50%{transform:rotate(calc(var(--r) + 6deg)) scale(1.07)}}
+.overlay{color:var(--on-bg);padding-top:26px}
+h1{font-family:var(--f-title);font-weight:400;letter-spacing:0;color:#fff;filter:drop-shadow(0 0 10px rgba(255,255,255,.9));text-shadow:none;
+  background:linear-gradient(180deg,#fff29a 10%,#fff 78%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.4px #3f3f3f;paint-order:stroke fill}
+#home h1{width:min(100%,400px);margin:0 auto;background:none;-webkit-text-stroke:0;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
+#home h1::after{content:none}
+#shared h1{font-size:clamp(34px,10vw,48px)}
+.sub{color:var(--on-bg);text-shadow:0 0 8px #fff,0 0 3px #fff;background:none;border:0;padding:0;font-family:var(--f-body);font-weight:500;font-size:14.5px;line-height:1.7;max-width:23em}
+.sub em{color:var(--accent-deep);font-family:var(--f-body);font-weight:700}
+.msg{color:var(--accent-deep);font-family:var(--f-body);font-weight:700;text-shadow:0 0 6px #fff,0 0 2px #fff}
+.count,#hint{color:var(--on-bg);text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff;font-family:var(--f-body);font-weight:500}
+/* 흰 알약: 가는 검은 선 */
+.tag,.pill,.peek,#steps,.ic{background:#fff;border:1.2px solid var(--line);color:var(--ink);box-shadow:none}
+.tag{font-family:var(--f-body);font-weight:700;font-size:18px;border-radius:999px;padding:10px 20px}
+.pick .tag{border-radius:999px}
+.ic{color:var(--ink)}
+.pill,.peek{font-family:var(--f-body);font-weight:600}
+.pill.on{background:var(--butter);color:var(--ink);border-color:var(--line)}
+#steps li.on,.tabs .tab.on{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.2px var(--line)}
+.brand{box-shadow:none;font-family:var(--f-body);font-weight:600;padding:3px 13px;background:var(--butter);color:var(--ink);border:1.2px solid var(--line)}
+.brand::before{content:none}
+/* 주 버튼: 윤이 나는 분홍 */
+.cta,.btns button.pri,.tabs .next,#hud .retry,.real .go,.realbtn{background:var(--gloss);color:var(--ink);border:1.2px solid var(--line);text-shadow:none;box-shadow:none;font-family:var(--f-body);font-weight:700}
+.cta{font-size:18px;letter-spacing:.02em;padding:16px 40px;border-radius:999px}
+.cta::before,.cta::after{content:none}
+.cta:active,.btns button.pri:active,.tabs .next:active{transform:scale(.97);box-shadow:none}
+.tabs .tab{font-family:var(--f-body);font-weight:600;color:var(--ink)}
+.btns button{border:1.2px solid var(--line);box-shadow:none;background:#fff;color:var(--ink);font-family:var(--f-body);font-weight:700;border-radius:999px}
+.cta2{color:var(--ink);background:#fff;border:1.2px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none;letter-spacing:.02em;font-family:var(--f-body);font-weight:600}
+/* 서랍: 버터빛 패널 */
+.drawer{background:radial-gradient(120% 90% at 50% 40%,#fffdf0,#fdf3a8);border-top:1.2px solid var(--line);border-radius:26px 26px 0 0;box-shadow:none;color:var(--ink)}
+.chip{border:1.2px solid var(--line);font-family:var(--f-body);font-weight:600;background:#fff}
+.chip.on{border-color:var(--line);background:var(--accent2);box-shadow:none}
+.note,.field,.sliders label{color:var(--muted)}
+#toast{background:#fff;color:var(--ink);border:1.2px solid var(--line);box-shadow:none;font-family:var(--f-body);font-weight:700;border-radius:999px;padding:12px 24px}
+#modal{background:rgba(253,230,240,.9)}
+.sheet{border:1.2px solid var(--line);border-radius:22px;box-shadow:none}
+.score{font-family:var(--f-body);font-weight:700}
+.score b{color:var(--accent-deep);font-family:var(--f-body);font-weight:800}
+.cname{font-family:var(--f-body);font-weight:800}
+.real{border:1.2px solid var(--line);border-radius:18px;background:#fff}
+.real img{border-radius:10px}
+.real small,.namef{color:var(--accent-deep);font-family:var(--f-body);font-weight:700}
+.real b{font-family:var(--f-body);font-weight:700}
+.resrow img{border:1.2px solid var(--line);border-radius:14px}
+.namef input{border:1.2px solid var(--line);border-radius:999px;padding:11px 18px}
+input[type=range]{accent-color:var(--accent)}
+#hud .topbar .pill,#hud .topbar .peek,#hud .topbar .ic{border-width:1.2px} /* 위쪽 버튼도 다른 버튼과 같은 가는 선 */
+.brand::before{content:"📍";margin-right:3px}
+#bg .gs{filter:blur(1.2px);opacity:.85}
+#bg .heart{transform:translate(-50%,-50%) rotate(6deg) scaleY(.78)}
+/* 하단 메뉴 탭: 항상 보인다 */
+:root{--tabh:calc(62px + env(safe-area-inset-bottom,0px))}
+#tabbar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;gap:8px;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:#fff;border-top:1.2px solid var(--line)}
+#tabbar button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;height:46px;border-radius:999px;border:1.2px solid transparent;font-family:var(--f-body);font-weight:700;font-size:14.5px;color:var(--muted);white-space:nowrap}
+#tabbar button.on{background:var(--gloss);border-color:var(--line);color:var(--ink)}
+#tabbar button:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}
+.drawer{bottom:var(--tabh)}
+.overlay{padding-bottom:calc(var(--tabh) + 18px)}
+.fab{bottom:calc(var(--tabh) + 260px)}
+#modal{z-index:6}
+/* 진짜 케이크 선물하기: 아래 두 버튼보다 한 단계 낮은 글자 링크 */
+#finish .realbtn{min-height:0;background:none;border:0;padding:4px 0;color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;align-self:center}
+#finish .realbtn:active{opacity:.6}
+.namef textarea{font:inherit;font-weight:500;font-size:16px;letter-spacing:0;color:var(--ink);background:#fff;border:1.2px solid var(--line);border-radius:18px;padding:10px 16px;resize:none;width:100%;box-sizing:border-box}
+.namef textarea:focus{outline:3px solid var(--accent);outline-offset:1px}
+#startBtn,#freeBtn{width:100%;padding-inline:20px}
+.namef input,.namef textarea{font-size:16px;outline:none}
+.namef input:focus,.namef textarea:focus{outline:none;border-color:var(--accent-deep);box-shadow:none}
+.namef input::placeholder,.namef textarea::placeholder{font-size:16px;color:#9c97a4}
+#tabbar{gap:0;padding:0 max(0px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px,env(safe-area-inset-left,0px))}
+#tabbar button{height:60px;border-radius:0;border:0;background:#fff}
+#tabbar button+button{border-left:1.2px solid var(--line)}
+#tabbar button.on{background:linear-gradient(180deg,#fff 0%,#ffe7f1 100%);border-color:var(--line);color:var(--ink);box-shadow:none}
+#floaters{position:absolute;left:0;right:0;top:250px;bottom:calc(var(--tabh) + 100px);pointer-events:none;z-index:0;display:flex;align-items:center;gap:6px;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}
+#floaters[hidden]{display:none}
+#home{z-index:1}
+.fc-cakes{position:relative;flex:1 1 52%;aspect-ratio:1;max-width:240px}
+.fc-cakes img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.9) translateY(8px);transition:opacity .9s ease,transform 1.4s ease;filter:drop-shadow(0 10px 12px rgba(176,74,134,.2))}
+.fc-cakes img.on{opacity:1;transform:none;animation:bob 3.6s ease-in-out infinite alternate}
+@keyframes bob{from{translate:0 -5px}to{translate:0 5px}}
+.fc-card{position:relative;flex:1 1 48%;display:flex;flex-direction:column;gap:8px;transform:rotate(2deg)}
+.fc-name,.fc-msg{background:#fff;border:1.2px solid #8c8c94;box-shadow:0 6px 16px rgba(226,92,150,.18);text-align:center}
+.fc-name{font-family:var(--f-title);font-size:26px;line-height:1.15;padding:10px 6px 8px;color:transparent;background-clip:padding-box;position:relative}
+.fc-name{background:#fff;-webkit-text-stroke:0}
+.fc-name{background-image:linear-gradient(180deg,#f8c6dd,#e98fbc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.9px #a95c86;paint-order:stroke fill}
+.fc-name::before{content:"";position:absolute;inset:0;background:#fff;z-index:-1}
+.fc-msg{font-family:var(--f-body);font-weight:500;font-size:13.5px;line-height:1.5;color:var(--ink);padding:12px 8px;margin:0 8px}
+.fc-card .gl{position:absolute;width:30px;height:30px;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.95) 10%,rgba(250,150,200,.55) 28%,rgba(250,150,200,0) 66%);filter:blur(.4px)}
+.fc-card .gl::before,.fc-card .gl::after{content:"";position:absolute;left:50%;top:50%;width:200%;height:3px;margin:-1.5px 0 0 -100%;background:radial-gradient(ellipse at center,#fff 0,rgba(255,255,255,.7) 30%,rgba(255,255,255,0) 70%)}
+.fc-card .gl::after{transform:rotate(90deg)}
+.fc-card .g1{right:-8px;top:-10px;animation:twk2 2.4s ease-in-out infinite}.fc-card .g2{left:-6px;top:44px;transform:scale(.7);animation:twk2 2.9s ease-in-out -1s infinite}.fc-card .g3{right:4px;bottom:-10px;transform:scale(.55);animation:twk2 3.3s ease-in-out -2s infinite}
+.fc-tag{align-self:center;font-family:var(--f-body);font-weight:700;font-size:11px;color:var(--accent-deep);background:rgba(255,255,255,.85);border:1px solid rgba(226,92,150,.35);border-radius:99px;padding:4px 9px;white-space:nowrap;transform:rotate(-2deg);box-shadow:0 3px 8px rgba(226,92,150,.15)}
+.fc-name,.fc-msg{transition:opacity .45s ease}.fc-card.swap .fc-name,.fc-card.swap .fc-msg{opacity:0}
+.steps{list-style:none;display:flex;justify-content:center;align-items:center;gap:4px;margin:12px auto 0;padding:0;font-family:var(--f-body);font-weight:600;font-size:12.5px;color:var(--ink)}
+.steps[hidden]{display:none}
+.steps li{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.78);border:1px solid rgba(226,92,150,.3);border-radius:99px;padding:5px 10px 5px 5px;white-space:nowrap}
+.steps b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#f8a9cb,#e46fa6);color:#fff;font-size:11px;font-weight:800}
+@keyframes twk2{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){ #bg .gs{animation:none} .fc-cakes img.on,.fc-card .gl{animation:none} }
 </style>
 
 <div id="app">
-  <div id="bg" aria-hidden="true"><i style="left:17.25%;top:13.81%;animation-delay:-0.00s;animation-duration:2.80s"></i><i style="left:50.23%;top:13.81%;animation-delay:-0.83s;animation-duration:3.17s"></i><i style="left:82.86%;top:13.81%;animation-delay:-1.66s;animation-duration:3.54s"></i><i style="left:33.45%;top:34.02%;animation-delay:-2.49s;animation-duration:3.91s"></i><i style="left:66.31%;top:34.02%;animation-delay:-3.32s;animation-duration:4.28s"></i><i style="left:17.25%;top:54.17%;animation-delay:-0.75s;animation-duration:3.15s"></i><i style="left:50.23%;top:54.17%;animation-delay:-1.58s;animation-duration:3.52s"></i><i style="left:82.86%;top:54.17%;animation-delay:-2.41s;animation-duration:3.89s"></i><i style="left:33.45%;top:74.32%;animation-delay:-3.24s;animation-duration:4.26s"></i><i style="left:66.31%;top:74.32%;animation-delay:-0.67s;animation-duration:3.13s"></i><i style="left:17.25%;top:94.53%;animation-delay:-1.50s;animation-duration:3.50s"></i><i style="left:50.23%;top:94.53%;animation-delay:-2.33s;animation-duration:3.87s"></i><i style="left:82.86%;top:94.53%;animation-delay:-3.16s;animation-duration:4.24s"></i></div>
+  <div id="bg" aria-hidden="true"><svg class="heart" viewBox="0 0 200 200"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffce6"/><stop offset="1" stop-color="#fff0ad"/></linearGradient></defs><path d="M100 178C40 132 16 98 16 66C16 40 36 24 58 24C76 24 90 34 100 48C110 34 124 24 142 24C164 24 184 40 184 66C184 98 160 132 100 178Z" fill="url(#hg)"/></svg></div>
   <canvas id="gl" aria-label="케이크 작업대"></canvas>
 
+  <div id="floaters" aria-hidden="true" hidden><div class="fc-cakes"></div><div class="fc-card"><span class="fc-tag">💌 받는 사람에겐 이렇게 보여요</span><div class="fc-name">생일 축하 케이크</div><div class="fc-msg">생일 축하해!<br>올해도 네가 제일 반짝이길</div><i class="gl g1"></i><i class="gl g2"></i><i class="gl g3"></i></div></div>
   <section id="home" class="overlay gut">
     <header>
-      <p class="eyebrow">빵모닝 케이크 공방</p>
-      <h1 aria-label="이세계 파티시에"><svg viewBox="-6 -4 714.7 108" fill="url(#titleGold)" aria-hidden="true"><defs><linearGradient id="titleGold" x1="0" y1="0" x2="0" y2="1"><stop offset=".06" stop-color="#fff6d8"/><stop offset=".5" stop-color="#f6dca4"/><stop offset=".94" stop-color="#cf9645"/></linearGradient></defs><g transform="translate(-9.5 0)"><path d="M85.6 83.6Q82.7 85.7 80.7 90Q78.7 94.3 78 100H75.2Q75.2 97.2 75.1 94.8Q75 92.4 74.9 90.2Q74.8 88 74.7 85.8Q74.6 83.6 74.6 81.1V11.2Q74.6 9.5 73.8 8.1Q72.9 6.7 71.6 5.6Q70.2 4.6 68.5 3.7Q66.8 2.9 65.1 2.3L66 0L88.2 4.8L85.6 11ZM38.6 26.8Q35.3 26.8 32.2 27.9Q29.1 29 26.6 31.1Q24.2 33.3 22.7 36.4Q21.2 39.6 21.2 43.8Q21.2 46.9 22.2 49.5Q23.2 52 25 53.9Q26.8 55.8 29.2 56.9Q31.6 58 34.4 58Q37.5 58 40 56.9Q42.5 55.8 44.2 54Q45.9 52.1 46.8 49.8Q47.7 47.5 47.7 44.9Q47.8 38.9 45 35.4Q42.2 32 38.4 31.4Q37.9 31.3 37.1 31.3Q36.3 31.4 35.7 31.5Q36.1 30.3 37.1 29.3Q38.1 28.3 39.5 28.1Q43.4 27.7 47 28.6Q50.5 29.6 53.2 31.8Q55.9 34 57.5 37.4Q59 40.8 58.9 45.3Q58.8 50.1 56.8 54Q54.7 57.9 51.3 60.6Q47.9 63.3 43.4 64.7Q39 66.1 34.1 66Q28.8 65.9 24.3 64.3Q19.8 62.7 16.5 59.9Q13.2 57 11.3 53Q9.5 49 9.5 44.1Q9.5 39.4 11.3 35.4Q13.2 31.4 16.3 28.5Q19.5 25.7 23.6 24.1Q27.8 22.5 32.5 22.5Q32.3 20.8 30.5 19Q28.7 17.2 25.9 16.3L26.9 14.2L42.3 19.2Z"/></g><g transform="translate(89.6 0)"><path d="M89.2 83.6Q86.7 86.5 84.7 90.4Q82.6 94.3 82 100H79Q79 97.2 78.9 94.8Q78.8 92.4 78.7 90.2Q78.6 88 78.5 85.8Q78.4 83.6 78.4 81.1V11.2Q78.4 9.5 77.6 8.1Q76.7 6.7 75.4 5.6Q74 4.6 72.3 3.7Q70.6 2.9 68.9 2.3L69.8 0L91.8 4.8L89.2 11ZM69.9 78.1Q67.4 81 65.4 85Q63.4 88.9 62.7 94.6H59.7Q59.7 91.8 59.6 89.4Q59.5 87 59.4 84.8Q59.3 82.5 59.2 80.3Q59.1 78.1 59.1 75.6V41.9L53.3 42.8L49.4 45L44 39.1Q43.4 38.3 42.5 36.7Q41.6 35.1 41.4 34.1L42.4 33.5Q42.9 34.3 43.9 34.8Q44.9 35.3 45.8 35.8Q47.5 35.9 49.2 35.8Q50.8 35.8 52.5 35.8L59.1 35.2V16.5Q59.1 14.8 58.4 13.4Q57.6 12.1 56.3 11Q55 9.9 53.4 9Q51.8 8.2 50.1 7.6L51 5.3L72.5 10.1L69.9 16.3ZM33 47.1Q32.6 46.6 32.3 46.3Q32 46 31.4 46Q30.7 46 29.8 46.7Q26.6 51.7 23.1 56.1Q19.6 60.5 16 63.7Q12.5 66.9 8.7 69.4Q4.9 71.9 0.4 73.2L0.5 70.5Q2.2 70.3 3.2 69.9Q4.2 69.4 4.9 68.9Q5.5 68.3 5.9 67.6Q6.4 66.8 6.8 65.9Q7.3 64.9 7.9 63.9Q8.6 62.8 9.6 61.6Q16 53.8 20.9 43.9Q25.8 33.9 28.2 23.2Q28.4 20.7 26.5 18.7Q24.7 16.8 21.7 15.5L23.1 13.1L44.3 21.1Q43.1 21.7 41.8 22.8Q40.6 23.9 40.1 25Q38.7 29.4 36.7 33.8Q34.7 38.2 32.3 42.5Q32.7 42.7 33.2 42.5Q33.8 42.4 34.3 42.1Q34.9 41.8 35.2 41.5Q35.8 41 36.3 40.7Q36.8 40.5 37.7 40.5Q39.2 44.8 42.7 47.4Q46.3 50 50.6 51.6Q50.8 53.3 50.8 54.9Q50.7 56.4 50.6 58Q50.5 59.6 50.6 61.3Q50.6 63 50.9 64.9Q50.4 65.7 49.4 66.6Q48.3 67.5 47.1 68.5Q45.9 69.5 44.7 70.4Q43.5 71.3 42.9 72.1L41.2 70.7Q42.3 69.9 43.3 68.8Q44.3 67.7 43.9 66.1Q43.4 63.7 42 61Q40.7 58.2 39 55.6Q37.4 53 35.7 50.8Q34.1 48.6 33 47.1Z"/></g><g transform="translate(188.7 0)"><path d="M20.5 20.6Q24.7 20.4 29.2 20.2Q33.8 20.1 37.1 19.5Q39.8 18.5 41.3 16.3L53 22.5Q51.7 22.9 50.8 24Q50 25.2 49.6 26.4Q49.1 27.8 48.6 29.2Q48.1 30.7 47.6 32.1Q48.9 32.2 50.2 32.2Q51.5 32.2 52.8 32.2L59.6 31.8V16.5Q59.6 14.8 58.9 13.4Q58.1 12.1 56.9 11Q55.6 9.9 54 9Q52.4 8.2 50.7 7.6L51.6 5.3L73 10.1L70.4 16.3V78.1Q68 81 66 85Q63.9 88.9 63.2 94.6H60.3Q60.3 91.8 60.2 89.4Q60.1 87 60 84.8Q59.8 82.5 59.7 80.3Q59.6 78.1 59.6 75.6V59.2L53.2 60.1L49.2 62.3L43.4 56.8Q42.3 55.7 41.6 54.4Q40.9 53.1 40.6 51.7L41.7 51.2Q42.2 52.3 43.1 52.6Q44 52.8 45.3 53.3Q46.9 53.4 48.8 53.3Q50.6 53.2 52.3 53.2L59.6 52.6V38.5L53.8 39.1L49.9 41.4L45.4 37Q42.8 42.5 39.6 47.3Q36.4 52.1 32.9 56.1Q29.5 60.1 26 63.3Q22.6 66.4 19.5 68.6Q17 70.3 14.2 71.9Q11.5 73.5 8.5 74.7Q7.3 75.2 6.1 75.7Q4.9 76.1 3.5 76.4L3.3 73.6Q5 73.6 6.1 73.3Q7.3 72.9 8.1 72.4Q9.6 71.5 10.5 70.3Q11.5 69 13.2 67.3Q16.2 64.1 19.7 59.5Q23.2 54.9 26.5 49.5Q29.9 44.1 32.9 38.1Q35.9 32.2 37.9 26.3Q34.4 26.3 30.2 26.5Q26 26.8 21.8 27.4L17.6 30.3L10.6 23.3Q9.6 22.3 9.1 20.9Q8.7 19.5 8.3 17.9L9.8 17.2Q10.4 18.6 11.3 19Q12.3 19.5 13.3 20.2Q15 20.4 16.8 20.5Q18.6 20.7 20.5 20.6ZM89.2 83.6Q86.7 86.5 84.7 90.4Q82.6 94.3 82 100H79Q79 97.2 78.9 94.8Q78.8 92.4 78.7 90.2Q78.6 88 78.5 85.8Q78.4 83.6 78.4 81.1V11.2Q78.4 9.5 77.6 8.1Q76.7 6.7 75.4 5.6Q74 4.6 72.3 3.7Q70.6 2.9 68.9 2.3L69.8 0L91.8 4.8L89.2 11Z"/></g><g transform="translate(313.6 0)"><path d="M79.4 43.7Q82.3 43.7 85.2 43.1L91.9 39.9L99 48.5L98.5 50.3L87.6 49.9Q85.9 50 83.8 50.1Q81.7 50.2 79.4 50.5V83.6Q76.5 85.7 74.5 90Q72.4 94.3 71.7 100H68.9Q68.9 97.2 68.8 94.8Q68.7 92.4 68.7 90.2Q68.6 88 68.5 85.8Q68.4 83.6 68.4 81.1V60.3Q66.6 60.7 64.2 61.9Q61.8 63 60.3 65.3Q56.5 66.2 51.2 67.3Q45.9 68.3 40 69.3Q34.2 70.2 28.4 71Q22.7 71.8 18.2 72.4L13.4 74.7L5.8 67.3Q4.6 66.1 3.8 64.4Q3.1 62.6 2.8 61.1L4.2 60.4Q4.7 62 5.8 62.8Q6.9 63.5 8.1 64Q9.8 64.2 11.7 64.3Q13.6 64.4 15.3 64.4Q16.7 64.4 18.2 64.3Q19.8 64.2 21.4 64.1L17 38.5Q16.8 36.8 15 35.5Q13.3 34.2 11.3 34L11.8 31.7L29.1 33.5L27.9 38.8L29.5 56Q28.1 57.4 26.9 59.5Q25.7 61.5 25.3 63.8Q28.7 63.6 32.3 63.3Q35.9 62.9 39.6 62.4L41.9 35.9Q41.9 35 41.4 34.2Q41 33.5 40.2 32.9Q39.5 32.3 38.5 31.8Q37.6 31.3 36.8 30.9L37.5 28.8L55.5 32.8L52.8 37.2L48.6 61.2Q54.4 60.4 59.5 59.5Q64.6 58.5 68.4 57.7V11.2Q68.4 9.5 67.6 8.1Q66.7 6.7 65.3 5.6Q63.9 4.6 62.2 3.7Q60.5 2.9 58.9 2.3L59.7 0L82 4.8L79.4 11ZM50 25.8Q46.6 25.8 42.5 25.8Q38.4 25.9 34 26Q29.6 26.2 25.1 26.4Q20.7 26.6 16.7 26.9L11.4 29.1L5.8 22.6Q3.9 20.3 3.4 17.6L4.5 16.7Q5 17.8 5.9 18.3Q6.9 18.8 7.9 19.3Q9.6 19.5 12 19.6Q14.4 19.8 16.1 19.8Q20.1 19.8 24.5 19.7Q28.9 19.7 33.3 19.5Q37.7 19.4 41.8 19.1Q46 18.9 49.5 18.5L55.2 16.3L61.8 25.4L60.7 27.1Q58.8 26.7 56 26.3Q53.1 26 50 25.8Z"/></g><g transform="translate(412.7 0)"><path d="M14.4 72.9Q14.7 70.9 14.8 68.9Q14.9 66.8 14.9 65.6V26.7L10.5 21.8Q9.5 20.7 8.7 19.3Q7.9 17.9 7.5 16.5L8.9 15.8Q9.4 17.2 10.2 17.6Q11.1 18 12.2 18.3Q13.5 18.6 15.3 18.7Q17.1 18.9 18.5 19Q21.5 19.2 25.2 19.2Q29 19.2 32.9 19.1Q36.8 19 40.7 18.8Q44.6 18.7 48 18.5L53.9 16.4L61.1 24.4L60.2 25.8L50.5 25.3Q48.2 25.3 45 25.4Q41.8 25.5 38.4 25.6Q35.1 25.8 31.8 25.9Q28.6 26.1 25.9 26.3V40.1Q28.5 40.1 31.3 40Q34.2 40 36.9 39.8Q39.7 39.7 42.2 39.5Q44.8 39.3 46.7 39L52.2 37L59.2 44.7L58.3 46.1L49.1 46Q47.2 46.1 44.4 46.2Q41.6 46.4 38.4 46.5Q35.2 46.7 31.9 46.9Q28.7 47.1 25.9 47.3V63.6Q29 63.5 32.8 63.3Q36.6 63.1 40.5 62.7Q44.4 62.3 48.2 61.9Q51.9 61.4 55.1 60.8Q58.3 60.2 61.4 59.2Q64.4 58.2 66 57.1L68.9 57Q67.9 58.8 66.2 60.5Q64.5 62.1 62.4 63.5Q60.2 64.9 57.8 66Q55.4 67 53 67.5Q50 68.2 46.3 68.8Q42.6 69.4 38.7 70Q34.8 70.6 30.8 71.1Q26.8 71.5 23.2 71.9ZM85.6 83.6Q82.7 85.7 80.7 90Q78.7 94.3 78 100H75.2Q75.2 97.2 75.1 94.8Q75 92.4 74.9 90.2Q74.8 88 74.7 85.8Q74.6 83.6 74.6 81.1V11.2Q74.6 9.5 73.8 8.1Q72.9 6.7 71.6 5.6Q70.2 4.6 68.5 3.7Q66.8 2.9 65.1 2.3L66 0L88.2 4.8L85.6 11Z"/></g><g transform="translate(511.8 0)"><path d="M85.6 83.6Q82.7 85.7 80.7 90Q78.7 94.3 78 100H75.2Q75.2 97.2 75.1 94.8Q75 92.4 74.9 90.2Q74.8 88 74.7 85.8Q74.6 83.6 74.6 81.1V11.2Q74.6 9.5 73.8 8.1Q72.9 6.7 71.6 5.6Q70.2 4.6 68.5 3.7Q66.8 2.9 65.1 2.3L66 0L88.2 4.8L85.6 11ZM39.3 44.7Q37.9 43.5 36.3 43.9Q32.2 50.1 27.4 55.3Q22.7 60.5 18 64.2Q14.4 67.1 10.5 69Q6.7 70.9 2.9 72.3L2.6 69.7Q3.8 69.4 4.9 69.1Q6 68.7 7 68.2Q8.6 67.3 9.4 65.7Q10.3 64.1 12 61.9Q15.2 58 18.4 53.3Q21.6 48.6 24.4 43.4Q27.3 38.3 29.6 33Q31.9 27.7 33.4 22.6Q33.6 20.1 31.9 18Q30.3 15.9 26.8 14.7L28.2 12.3L49.8 20.5Q48.7 21 47.4 22.1Q46.2 23.3 45.7 24.4Q43 32.8 38.4 40.7Q39.3 40.9 40.2 40.4Q41.1 40 41.6 39.5Q42.1 39 42.8 38.7Q43.6 38.5 44.7 39Q45.4 41.1 46.8 42.7Q48.3 44.3 50.2 45.6Q52.2 47 54.6 48Q57 49.1 59.6 50Q60 51.4 60.1 53.1Q60.1 54.7 60.1 56.4Q60.1 58.1 60.3 59.8Q60.4 61.4 61 62.9Q60.5 63.8 59.5 64.6Q58.5 65.4 57.3 66.3Q56.1 67.1 55 68.1Q53.8 69 53.1 70.2L51.2 68.6Q52.4 67.8 53.1 66.9Q53.8 66 53.2 64.4Q52.2 62 50.6 59.2Q49 56.4 47 53.8Q45.1 51.1 43 48.8Q41 46.4 39.3 44.7Z"/></g><g transform="translate(610.9 0)"><path d="M32.9 29.3Q30.2 29.3 27.5 30.2Q24.8 31.2 22.6 33.1Q20.4 35 19 37.9Q17.7 40.8 17.8 44.7Q17.8 47.3 18.7 49.6Q19.7 51.8 21.2 53.5Q22.7 55.1 24.6 56.1Q26.6 57 28.8 57Q31.3 57 33.2 56Q35.2 55 36.6 53.4Q38.1 51.8 38.8 49.8Q39.6 47.7 39.7 45.5Q39.8 42.8 39.2 40.8Q38.6 38.8 37.6 37.4Q36.6 36 35.2 35.1Q33.9 34.2 32.4 33.8Q31.2 33.4 30 33.7Q30.8 31.1 33.7 30.6Q39 29.9 43.5 32.3Q48 34.8 49.7 40Q49.9 40 50 40.2Q51.7 40.3 53.5 40.2Q55.2 40.2 56.9 40.2L59.2 40V16.5Q59.2 13.1 56.5 11Q53.8 8.9 50.5 7.6L51.3 5.3L72.3 10.1L69.7 16.3V78.1Q67.2 81 65.4 85Q63.5 88.9 62.8 94.6H59.8Q59.8 91.8 59.7 89.4Q59.6 87 59.5 84.8Q59.4 82.5 59.3 80.3Q59.2 78.1 59.2 75.6V46.9L57.9 47.1L53.9 49.2L50.5 45.8V46Q50.3 50.4 48.5 54Q46.7 57.5 43.6 60Q40.6 62.5 36.6 63.9Q32.7 65.2 28.4 65.2Q23.8 65.2 19.7 63.8Q15.7 62.3 12.7 59.6Q9.7 56.9 7.9 53.2Q6.2 49.5 6.2 45Q6.2 40.7 7.8 37.1Q9.4 33.5 12.2 30.8Q15.1 28.2 18.9 26.7Q22.8 25.3 27.2 25.3Q27 23.6 25.1 21.6Q23.2 19.6 20.4 18.8L21.5 16.5L36.6 21.3ZM89.2 83.6Q86.7 86.5 84.8 90.4Q82.8 94.3 82.1 100H79.1Q79.1 97.2 79 94.8Q78.9 92.4 78.8 90.2Q78.7 88 78.6 85.8Q78.5 83.6 78.5 81.1V11.2Q78.5 9.5 77.7 8.1Q76.8 6.7 75.5 5.6Q74.1 4.6 72.4 3.7Q70.7 2.9 69 2.3L69.9 0L91.8 4.8L89.2 11Z"/></g></svg></h1>
-      <p class="sub">눈을 떠 보니 이세계, 내게 주어진 건 <em>파티시에 스킬</em> 하나.<br>한 번 본 케이크라면 무엇이든 똑같이 만들 수 있다.</p>
+      <h1 aria-label="파티세리 빵모닝"><svg viewBox="0 0 700 180" aria-hidden="true"><defs><linearGradient id="titleG" x1="0" y1="0" x2="0" y2="1"><stop offset=".12" stop-color="#fff29a"/><stop offset=".8" stop-color="#ffffff"/></linearGradient></defs><g font-family="'OG Renaissance Secret','SUIT',serif" font-size="112" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round"><text x="350" y="128" fill="#3f3f3f" stroke="#3f3f3f" stroke-width="5.5">파티세리 빵모닝</text><text x="350" y="128" fill="url(#titleG)" stroke="url(#titleG)" stroke-width="2">파티세리 빵모닝</text></g></svg></h1>
+      <p class="sub" id="subCopy">한 번 본 케이크라면 무엇이든<br>똑같이 만들 수 있는 <em>파티시에 스킬</em>을 얻었어요.</p>
+      <p class="sub" id="subFree" hidden>직접 만든 케이크에 <em>마음을 적어</em><br>링크 하나로 선물해 보세요.</p>
+      <ol class="steps" id="stepsFree" hidden><li><b>1</b>케이크 만들기</li><li><b>2</b>메세지 쓰기</li><li><b>3</b>링크로 선물</li></ol>
     </header>
     <div class="foot">
       <div class="pick"><button id="exPrev" class="ic" aria-label="이전 케이크">‹</button><div class="ttl"><p id="exName" class="tag"></p><span id="exBrand" class="brand"></span></div><button id="exNext" class="ic" aria-label="다음 케이크">›</button></div>
       <button id="startBtn" class="cta">이 케이크 만들기</button>
-      <button id="freeBtn" class="cta2">나만의 케이크 만들기</button>
+      <button id="freeBtn" class="cta" hidden>선물할 케이크 만들기</button>
     </div>
   </section>
 
   <section id="shared" class="overlay gut" hidden>
     <header>
-      <p class="eyebrow">빵모닝 케이크 공방</p>
       <h1 id="sharedName">케이크가 도착했어요</h1>
       <p id="sharedScore" class="sub"></p>
       <p id="sharedMsg" class="msg"></p>
@@ -274,7 +399,7 @@ body{font-size:16px}
 
   <div id="hud" class="gut" hidden>
     <div class="topbar">
-      <button id="backBtn" class="ic" aria-label="이전 단계">‹</button>
+      <button id="backBtn" class="ic" aria-label="첫 화면으로">‹</button>
       <ol id="steps"><li>만들기</li><li>완성</li></ol>
       <button id="retryBtn" class="pill retry" hidden>↻ 다시 도전하기</button>
       <button id="peekBtn" class="peek" aria-pressed="false"><img id="peekImg" alt="원본 케이크" width="30" height="30" draggable="false"><span>꾹 눌러<br>케이크 보기</span></button>
@@ -287,17 +412,18 @@ body{font-size:16px}
   <button id="undoBtn" class="pill fab" hidden>↶ 되돌리기</button>
 
   <div id="finish" class="drawer gut" hidden>
-    <div class="field"><div class="resrow" id="resRow"><img id="resImg" alt="원본 케이크" width="88" height="88" draggable="false"><div class="resinfo"><p class="score" id="resScoreP">완성도 <b id="resScore">0%</b></p><p class="cname" id="resName"></p><p style="margin:0" id="resBrandP"><span class="brand" id="resBrand"></span></p></div></div><p class="note" id="resNote"></p><label class="namef" id="nameF" hidden><span>케이크 이름</span><input id="nameIn" type="text" maxlength="20" placeholder="이름을 지어 주세요" autocomplete="off" enterkeyhint="done"></label></div>
+    <div class="field"><div class="resrow" id="resRow"><img id="resImg" alt="원본 케이크" width="88" height="88" draggable="false"><div class="resinfo"><p class="score" id="resScoreP">완성도 <b id="resScore">0%</b></p><p class="cname" id="resName"></p><p style="margin:0" id="resBrandP"><span class="brand" id="resBrand"></span></p></div></div><p class="note" id="resNote"></p><label class="namef" id="nameF" hidden><span>케이크 이름</span><input id="nameIn" type="text" maxlength="20" placeholder="이름을 지어 주세요" autocomplete="off" enterkeyhint="done"></label><label class="namef" id="msgF" hidden><span>선물 메시지</span><textarea id="msgIn" rows="2" maxlength="40" placeholder="케이크와 함께 전할 말을 적어 주세요"></textarea></label></div>
     <a class="real" id="realLink" href="https://event.bbangmorning.com/events/xmas-cake/" target="_blank" rel="noopener">
-      <img id="realImg" alt="" width="72" height="72"><span class="rt"><small>현실 세계의 케이크</small><b id="realName"></b><span class="rn" id="realNote"></span></span><span class="go">보러가기 ›</span>
+      <img id="realImg" alt="" width="72" height="72"><span class="rt"><b id="realName"></b><span class="rn" id="realNote"></span></span><span class="go">보러가기 ›</span>
     </a>
-    <a class="realbtn" id="realBtn" href="https://event.bbangmorning.com/events/xmas-cake/" target="_blank" rel="noopener" hidden>현실 세계의 케이크 보러가기 ›</a>
+    <a class="realbtn" id="realBtn" href="https://event.bbangmorning.com/events/xmas-cake/" target="_blank" rel="noopener" hidden><span aria-hidden="true" style="margin-right:5px">🎁</span>진짜 케이크 선물하기 ›</a>
     <div class="btns">
       <button id="saveBtn" class="pri">내 케이크 저장</button>
       <button id="linkBtn">내 케이크 자랑하기</button>
     </div>
   </div>
 
+  <nav id="tabbar" aria-label="만들기 메뉴"><button id="tabCopy" class="on" aria-pressed="true"><span aria-hidden="true">🍰</span>케이크 따라 만들기</button><button id="tabFree" aria-pressed="false"><span aria-hidden="true">🎁</span>나만의 케이크 만들기</button></nav>
   <div id="modal" class="gut" hidden><div class="sheet" id="modalBody"></div></div>
   <div id="toast" hidden></div>
 </div>
@@ -337,12 +463,12 @@ const softRamp = (() => { const n = 32, d = new Uint8Array(n * 4); // 빛을 덜
 const toon = o => new T.MeshToonMaterial(Object.assign({ gradientMap: softRamp }, o));
 /* 외곽선: 같은 모양을 살짝 부풀려 뒷면만 그린다 */
 const LINE = new T.Color('#c0906c').convertSRGBToLinear();
-const lineCache = {};
+const lineCache = {}, LINE_W = { value: 1 }; // 저장 이미지를 찍을 때만 선을 굵게 한다
 function lineMat(th, rope) { // rope: 이어 짠 줄기는 마디마다 선이 생기지 않게 옆으로만 부풀린다
   const k = th + (rope ? 'r' : '');
   if (!lineCache[k]) { const m = new T.MeshBasicMaterial({ color: LINE, side: T.BackSide });
     const push = rope ? 'vec3(normal.xy / max(length(normal.xy), 0.001), 0.0) * step(0.2, length(normal.xy))' : 'normalize(normal)';
-    m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += ' + push + ' * ' + th.toFixed(4) + ';'); };
+    m.onBeforeCompile = sh => { sh.uniforms.uLine = LINE_W; sh.vertexShader = 'uniform float uLine;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += ' + push + ' * ' + th.toFixed(4) + ' * uLine;'); };
     m.customProgramCacheKey = () => 'line' + k; lineCache[k] = m; }
   return lineCache[k];
 }
@@ -445,8 +571,50 @@ function mat(color, o = {}) {
   if (!matCache[k]) { matCache[k] = toon({ color }); matCache[k].color.convertSRGBToLinear(); }
   return matCache[k];
 }
+/* 만화풍 윤기: 보는 쪽 왼쪽 위에 또렷한 흰 빛(큰 것 하나, 작은 점 하나)이 맺힌다. 둥근 과일·구슬에만 쓴다 */
+const glossCache = {};
+function gloss(color, map) {
+  const k = color + (map ? map.uuid : '');
+  if (!glossCache[k]) { const m = glossCache[k] = toon(map ? { color: 0xffffff, map } : { color }); if (!map) m.color.convertSRGBToLinear();
+    m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <tonemapping_fragment>', `{ vec3 gn = normalize(normal);
+      float g1 = smoothstep(0.952, 0.964, dot(gn, normalize(vec3(-0.52, 0.62, 0.59)))), g2 = smoothstep(0.9955, 0.9975, dot(gn, normalize(vec3(-0.27, 0.36, 0.89))));
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0), max(g1, g2) * 0.92); }
+      #include <tonemapping_fragment>`); };
+    m.customProgramCacheKey = () => 'gloss'; }
+  return glossCache[k];
+}
+const paint = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; };
+const berryTex = () => tg('sbTex', () => paint(256, 256, (g, w, h) => { // 위(끝)는 짙은 빨강, 아래(꼭지 쪽)는 옅은 살구빛. 씨는 작은 금빛 물방울
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#e2332a'); gr.addColorStop(0.6, '#ea3d31'); gr.addColorStop(0.9, '#f0573f'); gr.addColorStop(1, '#f58a66'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (let r = 0; r < 6; r++) { const y = 34 + r * 33, n = r < 1 ? 6 : 8; for (let i = 0; i < n; i++) { const x = (i + (r % 2) * 0.5) / n * w;
+    for (const dx of [0, w, -w]) { g.fillStyle = 'rgba(255,160,130,.5)'; g.beginPath(); g.ellipse(x + dx, y + 3, 5.2, 10, 0, 0, 7); g.fill(); g.fillStyle = '#c4241f'; g.beginPath(); g.ellipse(x + dx, y, 4.4, 9, 0, 0, 7); g.fill(); g.fillStyle = '#f2b65c'; g.beginPath(); g.ellipse(x + dx, y + 1, 1.8, 4, 0, 0, 7); g.fill(); } } } }));
+const cutTex = () => tg('sbCut', () => paint(256, 256, (g, w, h) => { // 딸기 단면: 붉은 테두리, 살구빛 속살, 가운데 흰 심과 가는 결
+  const path = k => { const c = 0.44, P = t => [0.186 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.6)), 0.7) / 0.372 * k, c + (t - c) * k]; g.beginPath(); for (let i = 0; i <= 40; i++) { const q = P(i / 40); g.lineTo((0.5 + q[0]) * w, (1 - q[1]) * h); } for (let i = 40; i >= 0; i--) { const q = P(i / 40); g.lineTo((0.5 - q[0]) * w, (1 - q[1]) * h); } g.closePath(); };
+  g.fillStyle = '#e5372d'; g.fillRect(0, 0, w, h);
+  path(0.86); const gr = g.createRadialGradient(w / 2, h * 0.56, 8, w / 2, h * 0.56, w * 0.46); gr.addColorStop(0, '#ffe0d2'); gr.addColorStop(0.55, '#ffb5a2'); gr.addColorStop(1, '#ff7f6c'); g.fillStyle = gr; g.fill();
+  g.save(); path(0.86); g.clip(); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 2.2; g.lineCap = 'round'; for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283; g.beginPath(); g.moveTo(w / 2 + Math.cos(a) * w * 0.13, h * 0.56 + Math.sin(a) * h * 0.17); g.lineTo(w / 2 + Math.cos(a) * w * 0.4, h * 0.56 + Math.sin(a) * h * 0.46); g.stroke(); } g.restore();
+  path(0.4); g.fillStyle = '#fff3ea'; g.fill(); path(0.17); g.fillStyle = '#ffb9a6'; g.fill(); }));
+const sliceTex = kind => tg('sl' + kind, () => paint(160, 160, (g, w) => { const c = w / 2; g.translate(c, c);
+  const disc = (r, col) => { g.fillStyle = col; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); };
+  if (kind === 'kiwi') { disc(c, '#7fb845'); disc(c * 0.93, '#9fd35a'); g.strokeStyle = 'rgba(232,246,170,.8)'; g.lineWidth = 3; for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283; g.beginPath(); g.moveTo(Math.cos(a) * c * 0.36, Math.sin(a) * c * 0.36); g.lineTo(Math.cos(a) * c * 0.84, Math.sin(a) * c * 0.84); g.stroke(); }
+    disc(c * 0.34, '#f6f3cf'); g.fillStyle = '#2c2416'; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + 0.2; g.beginPath(); g.ellipse(Math.cos(a) * c * 0.47, Math.sin(a) * c * 0.47, 5.5, 3, a, 0, 7); g.fill(); } }
+  else if (kind === 'orange') { disc(c, '#ff8f1a'); disc(c * 0.9, '#fff0cf'); for (let i = 0; i < 9; i++) { const a0 = i / 9 * 6.283 + 0.05, a1 = (i + 1) / 9 * 6.283 - 0.05; g.fillStyle = '#ffb236'; g.beginPath(); g.moveTo(Math.cos((a0 + a1) / 2) * c * 0.1, Math.sin((a0 + a1) / 2) * c * 0.1); g.arc(0, 0, c * 0.83, a0, a1); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(255,226,150,.9)'; g.lineWidth = 2.5; g.lineCap = 'round'; for (const t of [0.3, 0.55, 0.75]) { const a = a0 + (a1 - a0) * t; g.beginPath(); g.moveTo(Math.cos(a) * c * 0.38, Math.sin(a) * c * 0.38); g.lineTo(Math.cos(a) * c * 0.7, Math.sin(a) * c * 0.7); g.stroke(); } } }
+  else { disc(c, '#f3d98a'); disc(c * 0.92, '#fff3c4'); disc(c * 0.5, '#ffeaa8'); g.fillStyle = '#b8935a'; for (let i = 0; i < 3; i++) { const a = i / 3 * 6.283 + 0.5; for (const r of [0.1, 0.2]) { g.beginPath(); g.arc(Math.cos(a) * c * r, Math.sin(a) * c * r, 3.2, 0, 7); g.fill(); } } } }));
+const sliceMat = (kind, side) => tg('slm' + kind, () => [mat(side), toon({ color: 0xffffff, map: sliceTex(kind) }), mat(side)]);
+const toyR = (m, r, cc) => { m.userData.toy = [r, cc]; return m; }; // 저장 이미지(장난감풍)에서 쓸 거칠기·코팅
+function mergeGeo(list) { // 여러 모양을 하나로 합친다: [geometry, matrix]
+  const pos = [], nor = [], uv = [], idx = []; let off = 0;
+  for (const [g0, m] of list) { const g = g0.clone(); if (m) g.applyMatrix4(m); const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nor.push(n.getX(i), n.getY(i), n.getZ(i)); uv.push(u ? u.getX(i) : 0, u ? u.getY(i) : 0); }
+    if (g.index) for (let i = 0; i < g.index.count; i++) idx.push(g.index.getX(i) + off); else for (let i = 0; i < p.count; i++) idx.push(i + off); off += p.count; g.dispose(); }
+  const g = new T.BufferGeometry(); g.setIndex(idx); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); return g;
+}
 const spongeCache = {};
 const spongeMat = fl => { if (!spongeCache[fl]) { spongeCache[fl] = toon({ color: (FLAVORS[fl] || FLAVORS.vanilla)[1], map: spongeTex }); spongeCache[fl].color.convertSRGBToLinear(); } return spongeCache[fl]; };
+const SHEEN = { value: 0 };
+let blobMeshes = []; // 매끈한 크림 덩어리(집기 대상)
+let toyOf = m => m, sheetGeo = (poly, h) => polyGeo(poly, h, true), dress = () => {}; // 장난감풍 재질·시트 모양·크림 덩어리(아래 SHOT 에서 채운다)
 const creamMat = toon({ color: 0xffffff, clipShadows: true, gradientMap: creamRamp }), smearMat = toon({ color: 0xffffff });
 /* 바른 크림은 조각마다 따로 빛을 받으면 결이 생긴다. 케이크 가운데에서 바깥으로 향하는 매끈한 방향으로 빛을 받게 해 명암이 끊김 없이 이어지게 한다 */
 smearMat.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <defaultnormal_vertex>', `#include <defaultnormal_vertex>
@@ -455,20 +623,29 @@ smearMat.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#i
     if (ul > 1e-6) { float ny = clamp(up.y / ul, -1.0, 1.0); vec3 wp = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz; float rl = length(wp.xz);
       vec3 sm = rl > 1e-4 ? vec3(wp.x / rl * sqrt(1.0 - ny * ny), ny, wp.z / rl * sqrt(1.0 - ny * ny)) : vec3(0.0, 1.0, 0.0);
       transformedNormal = normalize((viewMatrix * vec4(sm, 0.0)).xyz); } }
-  #endif`); };
+  #endif`);
+  /* 저장 이미지에서만 켜는 윤기: 빛을 받는 옆면에 은은한 띠와 또렷한 점이 맺힌다(흰 크림에서는 보이지 않는다) */
+  sh.uniforms.uSheen = SHEEN; sh.fragmentShader = 'uniform float uSheen;\n' + sh.fragmentShader.replace('#include <tonemapping_fragment>', `{ float sd = dot(normalize(normal), normalize(vec3(-0.5, 0.55, 0.67)));
+    gl_FragColor.rgb += uSheen * vec3(1.0, 0.93, 0.9) * (smoothstep(0.86, 0.95, sd) * 0.14 + smoothstep(0.972, 0.985, sd) * 0.3); }
+  #include <tonemapping_fragment>`); };
 smearMat.customProgramCacheKey = () => 'smear';
 
 /* ───────── 크림(깍지) 모양 ───────── */
 const GEO = {};
 (() => {
-  GEO.round = new T.SphereGeometry(1, 14, 10); GEO.round.scale(1, 0.85, 1); GEO.round.translate(0, 0.45, 0);
+  { // 원형깍지: 봉긋하게 올라와 끝이 살짝 솟은 덩어리. 짠 결이 두 줄로 감겨 올라간다
+    const prof = new T.SplineCurve([[0.84, -0.4], [0.9, -0.1], [0.99, 0.2], [1.0, 0.44], [0.92, 0.72], [0.72, 0.98], [0.45, 1.16], [0.2, 1.28], [0.07, 1.36], [0.001, 1.4]].map(a => new T.Vector2(a[0], a[1]))).getPoints(26), M = 40, pos = [], idx = [];
+    prof.forEach((q, k) => { const t = k / (prof.length - 1); for (let j = 0; j < M; j++) { const b = j / M * Math.PI * 2, rr = q.x * (1 - 0.045 * (0.5 + 0.5 * Math.cos(2 * (b - t * 4.2))) * Math.sin(Math.min(1, t * 1.6) * Math.PI)); pos.push(Math.cos(b) * rr, q.y, Math.sin(b) * rr); } });
+    for (let k = 0; k < prof.length - 1; k++) for (let j = 0; j < M; j++) { const a = k * M + j, b = k * M + (j + 1) % M, c = a + M, d = b + M; idx.push(a, c, b, b, c, d); }
+    const g = new T.BufferGeometry(); g.setIndex(idx); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); GEO.round = g; }
   GEO.smear = new T.SphereGeometry(1, 12, 8); GEO.smear.scale(1, 0.2, 1);
   { const nr = GEO.smear.attributes.normal; // 바른 크림은 면 방향으로 거의 평평하게 빛을 받아 겹친 자국이 보이지 않는다
     for (let i = 0; i < nr.count; i++) { nr.setXYZ(i, 0, 1, 0); } }
   { // 별깍지: 여섯 갈래로 비틀려 올라가는 봉우리
-    const N = 8, M = 24, pos = [], idx = [];
-    for (let k = 0; k < N; k++) { const t = k / (N - 1), rad = Math.pow(1 - t, 0.75);
-      for (let j = 0; j < M; j++) { const b = j / M * Math.PI * 2, a = b + t * 1.1, rr = rad * (0.78 + 0.22 * Math.cos(6 * b)); pos.push(Math.cos(a) * rr, t * 1.5, Math.sin(a) * rr); } }
+    const N = 22, M = 48, pos = [], idx = [];
+    const sp = new T.SplineCurve([[1.0, 0], [1.03, 0.2], [0.93, 0.5], [0.7, 0.84], [0.42, 1.13], [0.2, 1.36], [0.07, 1.5], [0.001, 1.58]].map(a => new T.Vector2(a[0], a[1]))).getPoints(N - 1);
+    for (let k = 0; k < N; k++) { const t = k / (N - 1), rad = sp[k].x;
+      for (let j = 0; j < M; j++) { const b = j / M * Math.PI * 2, a = b + t * 2.0, rr = rad * (0.75 + 0.25 * Math.pow(0.5 + 0.5 * Math.cos(7 * b), 0.8)); pos.push(Math.cos(a) * rr, sp[k].y, Math.sin(a) * rr); } } // 소프트아이스크림처럼 부드럽게 말려 올라간다
     for (let k = 0; k < N - 1; k++) for (let j = 0; j < M; j++) { const a = k * M + j, b = k * M + (j + 1) % M, c = a + M, d = b + M; idx.push(a, c, b, b, c, d); }
     const g = new T.BufferGeometry(); g.setIndex(idx); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); GEO.star = g;
     GEO.shell = g.clone(); GEO.shell.scale(0.8, 0.7, 1.7); GEO.shell.computeVertexNormals();
@@ -482,12 +659,12 @@ const GEO = {};
     for (let i = 0; i < p.count; i++) { const z = p.getZ(i), f = clamp((1.4 - z) / 2.8, 0, 1); p.setX(i, p.getX(i) * (0.15 + 0.85 * Math.sqrt(f))); }
     g.translate(0, 0.25, 0); g.computeVertexNormals(); GEO.leaf = g;
   }
-  const rope = star => { // 누른 채 움직일 때 길게 이어지는 크림 줄기(뒤쪽 -z 로 뻗음)
-    const M = 14, pos = [], idx = [], Z = [-1.08, 0.08];
-    for (const z of Z) for (let j = 0; j <= M; j++) { const a = j / M * Math.PI, r = star ? 0.8 + 0.2 * Math.cos(a * 10) : 1; pos.push(Math.cos(a) * r, Math.sin(a) * r * 0.9, z); }
-    for (let j = 0; j < M; j++) { const a = j, b = j + 1, c = a + M + 1, d = b + M + 1; idx.push(a, b, c, b, d, c); }
-    const cB = pos.length / 3; pos.push(0, 0.2, Z[0], 0, 0.2, Z[1]);
-    for (let j = 0; j < M; j++) idx.push(cB, j + 1, j, cB + 1, j + M + 1, j + M + 2);
+  const rope = star => { // 누른 채 움직일 때 길게 이어지는 크림 줄기(뒤쪽 -z 로 뻗음). 별깍지는 골이 한 마디만큼 돌아가 이어 붙이면 꼬인 밧줄이 된다
+    const M = star ? 30 : 14, K = star ? 8 : 1, pos = [], idx = [], z0 = -1.08, z1 = 0.08, W = M + 1;
+    for (let k = 0; k <= K; k++) { const z = z0 + (z1 - z0) * k / K, tw = star ? k / K * Math.PI / 5 : 0; for (let j = 0; j <= M; j++) { const a = j / M * Math.PI, r = star ? 0.8 + 0.2 * Math.cos((a + tw) * 10) : 1; pos.push(Math.cos(a) * r, Math.sin(a) * r * 0.9, z); } }
+    for (let k = 0; k < K; k++) for (let j = 0; j < M; j++) { const a = k * W + j, b = a + 1, c = a + W, d = b + W; idx.push(a, b, c, b, d, c); }
+    const cB = pos.length / 3; pos.push(0, 0.2, z0, 0, 0.2, z1);
+    for (let j = 0; j < M; j++) idx.push(cB, j + 1, j, cB + 1, K * W + j, K * W + j + 1);
     const g = new T.BufferGeometry(); g.setIndex(idx); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
   };
   GEO.ropeR = rope(false); GEO.ropeS = rope(true);
@@ -512,7 +689,7 @@ function pmat(p, kind) {
 class Pool {
   constructor(kind) { this.kind = kind; this.cap = kind === 'smear' ? 4096 : 1024; this.refs = []; this.limit = null; this.make(null); }
   make(old) {
-    const m = new T.InstancedMesh(GEO[this.kind], this.kind === 'smear' ? smearMat : creamMat, this.cap);
+    const m = new T.InstancedMesh(GEO[this.kind], toyOf(this.kind === 'smear' ? smearMat : creamMat), this.cap);
     m.setColorAt(0, _c.set('#ffffff')); // 색 버퍼는 전체 용량으로 먼저 만든 뒤 개수를 줄인다
     m.count = old ? old.count : 0; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.userData.pool = this;
     if (old) { m.instanceMatrix.array.set(old.instanceMatrix.array); m.instanceColor.array.set(old.instanceColor.array); cakeGroup.remove(old); }
@@ -547,28 +724,34 @@ const TOPS = {
 const TG = {};
 function tg(name, make) { return TG[name] || (TG[name] = make()); }
 function upright(poly, depth) { // 눕힌 판을 세워서 바닥에 살짝 박히게
-  const g = polyGeo(poly, depth); g.rotateX(Math.PI / 2); g.computeBoundingBox(); g.translate(0, -g.boundingBox.min.y - 0.03, depth / 2); return g;
+  const b = Math.min(0.016, depth * 0.34), g = new T.ExtrudeGeometry(new T.Shape(poly.map(p => new T.Vector2(p[0], -p[1]))), { depth: depth - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelOffset: -b, bevelSegments: 4, steps: 1 }); // 모서리를 둥글려 도톰한 판으로
+  g.translate(0, 0, b); g.computeBoundingBox(); g.translate(0, -g.boundingBox.min.y - 0.03, depth / 2); return g;
 }
 function buildTopping(type, color, seed) {
   const G = new T.Group(), add = (geo, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; if (type !== 'sprinkle' && type !== 'mint' && geo !== GEO.leaf) o.add(hull(geo, 0.009)); G.add(o); return o; };
   const glint = (x, y, z, r) => { const o = new T.Mesh(tg('gl' + r, () => new T.SphereGeometry(r, 8, 6)), tg('glm', () => new T.MeshBasicMaterial({ color: '#ffffff' }))); o.position.set(x, y, z); G.add(o); };
   const cyl = (r, h) => tg('c' + r + '_' + h, () => new T.CylinderGeometry(r, r, h, 24)), sph = r => tg('s' + r, () => new T.SphereGeometry(r, 14, 10));
   switch (type) {
-    case 'strawberry': add(tg('sb', () => new T.LatheGeometry([[0.001, 0], [0.09, 0.008], [0.15, 0.045], [0.176, 0.11], [0.166, 0.18], [0.125, 0.255], [0.065, 0.305], [0.001, 0.325]].map(a => new T.Vector2(a[0], a[1])), 28)), mat('#f0304a', { roughness: 0.45 })); glint(0.1, 0.19, 0.1, 0.024); glint(0.128, 0.135, 0.06, 0.012);
-      [[0.07, 0.168, 5, 0.3], [0.14, 0.177, 6, 0.9], [0.21, 0.152, 5, 0.1], [0.27, 0.108, 4, 0.7]].forEach(([y, r, n, o]) => { for (let i = 0; i < n; i++) { const a = o + i / n * 6.283, sd = new T.Mesh(tg('seed', () => new T.SphereGeometry(0.011, 6, 5)), tg('seedm', () => new T.MeshBasicMaterial({ color: '#ffd9a0' }))); sd.position.set(Math.cos(a) * r, y, Math.sin(a) * r); sd.scale.y = 1.5; G.add(sd); } }); break;
-    case 'blueberry': add(sph(0.07), mat('#4a5cb0', { roughness: 0.5 }), 0, 0.07); glint(0.03, 0.11, 0.035, 0.014); add(cyl(0.025, 0.01), mat('#232c5c'), 0, 0.14); break;
-    case 'cherry': add(sph(0.11), mat('#d01a38', { roughness: 0.15 }), 0, 0.11); glint(0.05, 0.17, 0.06, 0.022);
-      add(tg('stem', () => new T.TubeGeometry(new T.CatmullRomCurve3([new V3(0, 0.2, 0), new V3(0.02, 0.32, 0.01), new V3(0.07, 0.42, 0.02)]), 8, 0.008, 5)), mat('#5b7a2a')); break;
-    case 'raspberry': add(sph(0.09), mat('#d6336c', { roughness: 0.85 }), 0, 0.085).scale.set(1, 1.05, 1); break;
-    case 'kiwi': add(cyl(0.16, 0.04), mat('#8cc152'), 0, 0.02); add(cyl(0.055, 0.044), mat('#f4f1c9'), 0, 0.02); break;
-    case 'orange': add(cyl(0.17, 0.04), mat('#ff9a1f'), 0, 0.02); add(cyl(0.145, 0.044), mat('#ffc45c'), 0, 0.02); break;
-    case 'banana': add(cyl(0.12, 0.05), mat('#fbe8a6'), 0, 0.025); add(cyl(0.03, 0.054), mat('#dcc06e'), 0, 0.025); break;
+    case 'strawberry': add(tg('sb', () => { const p = []; for (let i = 0; i <= 22; i++) { const t = i / 22; p.push(new T.Vector2(Math.max(0.001, 0.186 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.6)), 0.7)), t * 0.345)); } return new T.LatheGeometry(p, 32); }), gloss('#ffffff', berryTex())); break;
+    case 'strawberryHalf': { const prof = []; for (let i = 0; i <= 22; i++) { const t = i / 22; prof.push(new T.Vector2(Math.max(0.001, 0.186 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.6)), 0.7)), t * 0.345)); } // 자른 면이 -x 를 본다
+      add(tg('sbh', () => { const g = new T.LatheGeometry(prof, 20, 0, Math.PI), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 0.5); return g; }), gloss('#ffffff', berryTex()));
+      const cap = new T.Mesh(tg('sbc', () => { const sh = new T.Shape(); prof.forEach((q, i) => i ? sh.lineTo(q.x, q.y) : sh.moveTo(q.x, q.y)); for (let i = prof.length - 1; i >= 0; i--) sh.lineTo(-prof[i].x, prof[i].y);
+        const g = new T.ShapeGeometry(sh, 8), uv = g.attributes.uv, ps = g.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, ps.getX(i) / 0.372 + 0.5, ps.getY(i) / 0.345); g.rotateY(-Math.PI / 2); return g; }), tg('sbcm', () => toon({ color: 0xffffff, map: cutTex() }))); cap.castShadow = true; G.add(cap); break; }
+    case 'blueberry': add(tg('bb', () => new T.SphereGeometry(0.074, 20, 14)), toyR(gloss('#4f66b0'), 0.5, 0.12), 0, 0.072).scale.y = 0.94; // 위에 별 모양 꼭지 자국
+      add(tg('bbc', () => { const sh = new T.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283, r = i % 2 ? 0.013 : 0.03; i ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); } const g = new T.ExtrudeGeometry(sh, { depth: 0.012, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g; }), mat('#27315f'), 0, 0.131); break;
+    case 'cherry': add(tg('chy', () => new T.LatheGeometry(new T.SplineCurve([[0.001, 0.006], [0.055, 0], [0.1, 0.03], [0.12, 0.09], [0.116, 0.15], [0.09, 0.2], [0.05, 0.218], [0.016, 0.205], [0.001, 0.195]].map(a => new T.Vector2(a[0], a[1]))).getPoints(30), 30)), gloss('#e0222e')); // 위가 옴폭 들어간 통통한 체리
+      add(tg('stem', () => new T.TubeGeometry(new T.CatmullRomCurve3([new V3(0, 0.19, 0), new V3(0.012, 0.31, 0.008), new V3(0.05, 0.43, 0.018), new V3(0.115, 0.52, 0.03), new V3(0.19, 0.57, 0.04)]), 16, 0.013, 8)), mat('#c2242c')); add(sph(0.021), mat('#c2242c'), 0.19, 0.57, 0.04); break;
+    case 'raspberry': add(tg('rasp', () => { const list = [], b = new T.SphereGeometry(0.03, 10, 8), put = (x, y, z) => list.push([b, new T.Matrix4().makeTranslation(x, y, z)]); // 알갱이가 모여 붙은 라즈베리
+        [[0.55, 6], [1.0, 9], [1.5, 10], [2.0, 9], [2.5, 6]].forEach(([th, n], r) => { for (let i = 0; i < n; i++) { const ph = (i + (r % 2) * 0.5) / n * 6.283; put(Math.sin(th) * Math.cos(ph) * 0.068, 0.088 - Math.cos(th) * 0.072, Math.sin(th) * Math.sin(ph) * 0.068); } }); put(0, 0.158, 0); list.push([new T.SphereGeometry(0.058, 12, 10), new T.Matrix4().makeTranslation(0, 0.088, 0)]); return mergeGeo(list); }), toyR(mat('#e23a52'), 0.48, 0.2)); break;
+    case 'kiwi': add(cyl(0.16, 0.04), sliceMat('kiwi', '#7fb845'), 0, 0.02); break;
+    case 'orange': add(cyl(0.17, 0.04), sliceMat('orange', '#ff8f1a'), 0, 0.02); break;
+    case 'banana': add(cyl(0.12, 0.05), sliceMat('banana', '#f3d98a'), 0, 0.025); break;
     case 'chocoHeart': add(tg('ch', () => upright(scaled('heart', 0.2), 0.05)), mat('#4a2a18', { roughness: 0.3 })); break;
     case 'chocoStar': add(tg('cs', () => { const p = []; for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + Math.PI / 2, r = i % 2 ? 0.09 : 0.2; p.push([Math.cos(a) * r, Math.sin(a) * r]); } return upright(p, 0.05); }), mat('#4a2a18', { roughness: 0.3 })); break;
     case 'chocoBar': add(tg('cb', () => new T.BoxGeometry(0.36, 0.28, 0.04)), mat('#3b2416', { roughness: 0.3 }), 0, 0.12).rotation.z = 0.12; break;
     case 'macaron': { const s = sph(0.16); add(s, mat(color), 0, 0.06).scale.y = 0.42; add(s, mat(color), 0, 0.15).scale.y = 0.42; add(cyl(0.15, 0.045), mat('#fffaf0'), 0, 0.105); break; }
-    case 'candle': add(cyl(0.025, 0.5), mat(color), 0, 0.25); add(sph(0.035), tg('flame', () => new T.MeshBasicMaterial({ color: '#ffb02e' })), 0, 0.56).scale.y = 1.7; break;
-    case 'pearl': add(sph(0.05), mat(color, { roughness: 0.2, metalness: 0.25 }), 0, 0.05); glint(0.02, 0.08, 0.025, 0.01); break;
+    case 'candle': add(cyl(0.03, 0.5), mat(color), 0, 0.25); add(sph(0.03), mat(color), 0, 0.5).scale.y = 0.5; add(tg('flm', () => new T.LatheGeometry([[0.001, 0], [0.026, 0.012], [0.04, 0.045], [0.036, 0.08], [0.02, 0.118], [0.006, 0.142], [0.001, 0.15]].map(a => new T.Vector2(a[0], a[1])), 16)), tg('flame', () => new T.MeshBasicMaterial({ color: '#ffb02e' })), 0, 0.53); break;
+    case 'pearl': add(sph(0.05), gloss(color), 0, 0.05); break;
     case 'cookie': add(cyl(0.16, 0.035), mat('#2b1b14'), 0, 0.0175); add(cyl(0.15, 0.02), mat('#fffaf0'), 0, 0.045); add(cyl(0.16, 0.035), mat('#2b1b14'), 0, 0.0725); break;
     case 'snow': add(tg('sn', () => { const p = []; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2 + Math.PI / 2, r = i % 4 === 0 ? 0.22 : i % 2 ? 0.075 : 0.13; p.push([Math.cos(a) * r, Math.sin(a) * r]); } return upright(p, 0.04); }), mat(color)); break;
     case 'colorStar': add(tg('cs', () => { const p = []; for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + Math.PI / 2, r = i % 2 ? 0.09 : 0.2; p.push([Math.cos(a) * r, Math.sin(a) * r]); } return upright(p, 0.05); }), mat(color)); break;
@@ -577,11 +760,12 @@ function buildTopping(type, color, seed) {
     case 'goldStar': add(tg('cs', () => { const p = []; for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + Math.PI / 2, r = i % 2 ? 0.09 : 0.2; p.push([Math.cos(a) * r, Math.sin(a) * r]); } return upright(p, 0.05); }), mat('#f7c948')); glint(0.03, 0.2, 0.05, 0.014); break;
     case 'blossom': for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283; add(cyl(0.075, 0.03), mat('#ffc4d6'), Math.cos(a) * 0.085, 0.015, Math.sin(a) * 0.085); } add(cyl(0.04, 0.04), mat('#ffd84d'), 0, 0.02); break;
     case 'holly': for (const k of [-1, 1]) { const o = add(GEO.leaf, mat('#3f8f4f'), 0, 0, 0); o.scale.setScalar(0.13); o.rotation.y = k * 1.15 + Math.PI; }
-      for (const [x, z] of [[0, 0.03], [0.055, -0.03], [-0.055, -0.03]]) { add(sph(0.05), mat('#e0263a'), x, 0.05, z); } glint(0.015, 0.085, 0.05, 0.01); break;
+      for (const [x, z] of [[0, 0.03], [0.055, -0.03], [-0.055, -0.03]]) { add(sph(0.05), gloss('#e0263a'), x, 0.05, z); } break;
     case 'mint': add(GEO.leaf, mat('#4c9a4c'), 0, 0).scale.setScalar(0.12); break;
     case 'sprinkle': { let s = Math.floor(seed * 1000) + 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; const cols = ['#ff5d8f', '#ffd84d', '#6ecbff', '#8ee27a', '#ffffff', '#b89cff'];
       for (let i = 0; i < 12; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 0.24, o = add(cyl(0.012, 0.07), mat(cols[i % 6]), Math.cos(a) * r, 0.012, Math.sin(a) * r); o.rotation.set(Math.PI / 2, 0, rnd() * 3.14); } break; }
   }
+  G.traverse(o => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(toyOf) : toyOf(o.material); }); // 장난감풍 재질로
   return G;
 }
 function placeTop(G, a) {
@@ -616,6 +800,11 @@ function sliceInfo() {
 }
 function inWedge(x, z, sl) { return sl.n.every(n => n[0] * (x - sl.cx) + n[1] * (z - sl.cz) >= 0); }
 
+function tucked(a) { // 위 단이 지붕처럼 덮은 자리에 선 딸기는 바깥을 보는 반쪽 딸기로 그린다(프레지에 옆면). [바깥 방향 x, z] 또는 null
+  if ((a.ny || 0) < 0.9) return null;
+  for (const b of sheetActs()) { if (b.py < a.y + 0.05 || b.py > a.y + 0.345 * a.s + 0.3) continue; const dx = a.x - b.px, dz = a.z - b.pz, l = Math.hypot(dx, dz); if (l < 0.05 || !pointInPoly(dx, dz, scaled(b.shape, b.R + 0.02))) continue; return [dx / l, dz / l]; }
+  return null;
+}
 /* ───────── 다시 그리기 ───────── */
 function rebuild() {
   for (const o of [...dyn.children]) { dyn.remove(o); for (const c of o.children) if (c.userData.tmp) c.geometry.dispose(); if (o.userData.own) o.geometry.dispose(); }
@@ -627,22 +816,23 @@ function rebuild() {
       const clip = (poly, a) => { if (!sl) return poly; for (const n of sl.n) poly = clipPoly(poly, n[0], n[1], n[0] * (a.px - sl.cx) + n[1] * (a.pz - sl.cz)); return poly; };
       const poly = clip(scaled(a.shape, a.R), a);
       if (poly.length >= 3) {
-        const m = new T.Mesh(polyGeo(poly, a.h, true), spongeMat(a.fl)); m.userData.own = true; m.userData.act = a;
+        const m = new T.Mesh(sheetGeo(poly, a.h), toyOf(spongeMat(a.fl))); m.userData.own = true; m.userData.act = a;
         m.position.set(a.px, a.py, a.pz); m.quaternion.copy(quatOf(a)); m.castShadow = m.receiveShadow = true; m.add(hull(m.geometry, 0.02)); dyn.add(m); sheetMeshes.push(m);
         if (a.gap > 0.02 && a.cov > 0.3) {
           const cp = clip(scaled(a.shape, a.R * 0.97), a);
-          if (cp.length >= 3) { const c = new T.Mesh(polyGeo(cp, a.gap + 0.01), mat(a.cc || '#fffaf0', { roughness: 0.55 })); c.userData.own = true; c.userData.act = a;
+          if (cp.length >= 3) { const c = new T.Mesh(polyGeo(cp, a.gap + 0.01), toyOf(mat(a.cc || '#fffaf0', { roughness: 0.55 }))); c.userData.own = true; c.userData.act = a;
             c.position.set(a.px, a.py, a.pz).addScaledVector(upOf(a), -a.gap); c.quaternion.copy(m.quaternion); c.castShadow = true; dyn.add(c); }
         }
       }
     } else if (a.t === 's') { for (const p of a.pts) if (!p.dead) pools[kindOf(a.tip, p)].add(p, a.color); }
-    else if (a.t === 't') { if (sl && !inWedge(a.x, a.z, sl)) continue; const G = buildTopping(a.type, a.color, a.r); placeTop(G, a); G.userData.act = a; dyn.add(G); }
+    else if (a.t === 't') { if (sl && !inWedge(a.x, a.z, sl)) continue; const tk = a.type === 'strawberry' ? tucked(a) : null, G = buildTopping(tk ? 'strawberryHalf' : a.type, a.color, a.r); placeTop(G, a);
+      if (tk) { G.quaternion.setFromAxisAngle(UP, Math.atan2(tk[1], -tk[0])); G.position.x += tk[0] * 0.06 * a.s; G.position.z += tk[1] * 0.06 * a.s; } G.userData.act = a; dyn.add(G); }
   }
   const off = sl ? [-sl.cx, -(sl.cz + sl.R * 0.6)] : [0, 0]; cakeGroup.position.set(off[0], 0, off[1]); // 조각은 판 중앙으로 옮겨 보여 준다
   creamMat.clippingPlanes = sl ? sl.n.map(n => new T.Plane(new V3(n[0], 0, n[1]), -(n[0] * (sl.cx + off[0]) + n[1] * (sl.cz + off[1])))) : [];
   creamMat.side = sl ? T.DoubleSide : T.FrontSide; creamMat.needsUpdate = true;
   { const a0 = sheetActs()[0]; contact.visible = !!a0; if (a0) { contact.position.set(a0.px + cakeGroup.position.x + 0.06, 0.004, a0.pz + cakeGroup.position.z + 0.06); contact.scale.setScalar(a0.R * 2.75); } }
-  updateMeter();
+  dress(sl); updateMeter();
 }
 
 /* ───────── 균형 ───────── */
@@ -744,9 +934,8 @@ function orbit(dx, dy) { camT.th -= dx * 0.008; camT.ph = clamp(camT.ph - dy * 0
 function zoom(f) { camT.r = clamp(camT.r * f, 2.5, 60); }
 function resize() {
   const w = app.clientWidth, h = app.clientHeight; if (!w || !h) return;
-  { const k = Math.max(w / 852, h / 1846), b = $('#bg'); b.style.width = 852 * k + 'px'; b.style.height = 1846 * k + 'px'; b.style.fontSize = 8.52 * k + 'px'; } /* 배경 그림 비율(852×1846)을 지키며 덮는다 */
   renderer.setSize(w, h, false); camera.aspect = w / h;
-  const dr = ['#panel', '#finish'].map($).find(e => !e.hidden), bottom = S.screen === 'make' ? 250 : dr ? dr.offsetHeight : 120, /* 만드는 동안은 탭을 바꿔도 케이크가 움직이지 않게 고정값 */ top = S.screen === 'make' ? 110 : 150;
+  const dr = ['#panel', '#finish'].map($).find(e => !e.hidden), bottom = (S.screen === 'make' ? 250 : dr ? dr.offsetHeight : 120) + ($('#tabbar') ? $('#tabbar').offsetHeight : 0), /* 만드는 동안은 탭을 바꿔도 케이크가 움직이지 않게 고정값 */ top = S.screen === 'make' ? 110 : 150;
   camera.setViewOffset(w, h, 0, Math.round((bottom - top) / 2), w, h); camera.updateProjectionMatrix(); fit();
 }
 new ResizeObserver(resize).observe(app);
@@ -756,7 +945,7 @@ const ray = new T.Raycaster(), ndc = new T.Vector2();
 function setRay(x, y) { const r = canvas.getBoundingClientRect(); ndc.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); }
 function pick(x, y, noCream) {
   setRay(x, y);
-  const targets = [board, ...sheetMeshes], saved = [];
+  const targets = [...sheetMeshes, ...blobMeshes], saved = [];
   for (const k in pools) { const pl = pools[k]; saved.push(pl.mesh.count); if (pl.limit != null) pl.mesh.count = Math.min(pl.limit, pl.mesh.count); if (!noCream) targets.push(pl.mesh); }
   const hits = ray.intersectObjects(targets, false);
   let i = 0; for (const k in pools) pools[k].mesh.count = saved[i++];
@@ -913,12 +1102,12 @@ function hideSheetGhost() { clearTimeout(sheetGhostT); if (!sheetGhost) return; 
 let topPrev = null, topPrevT = 0;
 function showTopGhost() { // 고른 토핑을 모양·색 그대로 반투명하게 올려 크기와 방향을 가늠하게 한다
   hideTopGhost(); const b = topInfo(); topPrev = buildTopping(S.top, S.color, S.topR);
-  topPrev.traverse(o => { if (!o.isMesh) return; if (o.material.side === T.BackSide) { o.visible = false; return; } o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.6; o.userData.tmpMat = true; o.raycast = () => {}; });
+  topPrev.traverse(o => { if (!o.isMesh) return; if (o.material.side === T.BackSide) { o.visible = false; return; } { const cl = m => { const c = m.clone(); c.transparent = true; c.opacity = 0.6; return c; }; o.material = Array.isArray(o.material) ? o.material.map(cl) : cl(o.material); } o.userData.tmpMat = true; o.raycast = () => {}; });
   const up = new V3(0, 1, 0).applyQuaternion(b.quat), p = b.tc.clone().addScaledVector(up, 0.012);
   placeTop(topPrev, { x: p.x, y: p.y, z: p.z, nx: up.x, ny: up.y, nz: up.z, s: S.topS, r: S.topR }); cakeGroup.add(topPrev);
   topPrevT = setTimeout(hideTopGhost, 2600);
 }
-function hideTopGhost() { clearTimeout(topPrevT); if (!topPrev) return; cakeGroup.remove(topPrev); topPrev.traverse(o => { if (o.userData.tmpMat) o.material.dispose(); }); topPrev = null; }
+function hideTopGhost() { clearTimeout(topPrevT); if (!topPrev) return; cakeGroup.remove(topPrev); topPrev.traverse(o => { if (o.userData.tmpMat) [].concat(o.material).forEach(m => m.dispose()); }); topPrev = null; }
 function fitGhost(topY) { const need = 8.2 + Math.max(0.6, topY) * 1.35; if (camT.r < need) camT.r = need; camT.tg.y = Math.max(camT.tg.y, topY * 0.5); } // 미리보기가 화면 밖으로 나가지 않게
 function showGuide(r) {
   const b = topInfo(); guide.position.copy(b.tc).addScaledVector(new V3(0, 1, 0).applyQuaternion(b.quat), 0.04); guide.quaternion.copy(b.quat);
@@ -1108,7 +1297,7 @@ function scoreCake(u, t, name) {
   if (!uS.length) return { score: 0, name: name + '라고 우기는 빈 접시', note: '아직 빈 접시예요. 시트부터 소환해 주세요.', parts: [] };
   const n = Math.max(tS.length, uS.length); let ss = 0, cs = 0, cn = 0;
   for (let i = 0; i < n; i++) { const a = tS[i], b = uS[i];
-    if (a && b) ss += 0.35 * (a.shape === b.shape) + 0.3 * (a.fl === b.fl) + 0.2 * (1 - Math.min(1, Math.abs(a.R - b.R) / 0.5)) + 0.15 * (1 - Math.min(1, Math.abs(a.h - b.h) / 0.3));
+    if (a && b) ss += 0.5 * (a.shape === b.shape) + 0.28 * (1 - Math.min(1, Math.abs(a.R - b.R) / 0.5)) + 0.22 * (1 - Math.min(1, Math.abs(a.h - b.h) / 0.3)); // 시트 맛은 고르지 않는다
     if (a && a.gap > 0) { cn++; if (b && b.cov > 0.5) cs += 0.6 + 0.4 * colSim(a.cc, b.cc); else if (b && b.cov > 0.2) cs += 0.3; } }
   const sheet = ss / n, sand = cn ? cs / cn : 1;
   const tierCol = (c, a) => { const m = {}; for (const x of c.actions) if (x.t === 's' && x.tip === 'smear') for (const p of x.pts) if (!p.dead && p.y >= a.py - 0.02 && p.y <= a.py + a.h + 0.05) m[x.color] = (m[x.color] || 0) + 1; return Object.keys(m).sort((p, q) => m[q] - m[p])[0] || null; };
@@ -1124,7 +1313,7 @@ function scoreCake(u, t, name) {
   const score = Math.round(100 * W.reduce((x, w) => x + w[1] * w[2], 0) / W.reduce((x, w) => x + w[2], 0));
   const tilt = Math.acos(clamp(upOf(uS[uS.length - 1]).y, -1, 1));
   const nm = name;
-  const note = score >= 85 ? '파티시에 스킬 완전 발동! 원본과 구분할 수 없는 케이크예요.' : score >= 60 ? '스킬 숙련도 상승 중. 조금만 더 다듬으면 전설 등급이에요.' : score >= 35 ? '스킬이 아직 손에 익지 않았어요. 그래도 맛은 같을 거예요.' : '스킬이 폭주했어요. 이세계에 없던 새로운 케이크가 태어났습니다.';
+  const note = score >= 85 ? '원본과 구분할 수 없는 완벽한 케이크예요!' : score >= 60 ? '거의 다 왔어요. 조금만 더 다듬으면 똑같아져요.' : score >= 35 ? '모양은 잡혔어요. 원본을 한 번 더 보고 다듬어 보세요.' : '세상에 없던 새로운 케이크가 태어났어요.';
   return { score, name: nm, note, parts: W.map(w => w[0] + ' ' + Math.round(w[1] * w[2]) + '/' + w[2]) };
 }
 
@@ -1176,63 +1365,209 @@ function snap(w, h) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(canvas, 0, 0);
   renderer.setPixelRatio(pr); resize(); return c;
 }
-const bgImg = new Image(); bgImg.src = 'bg.jpg';
-function paper(g, w, h) { // 페이지와 같은 배경(그림이 아직 안 왔으면 바탕색만)
-  g.fillStyle = '#2b1029'; g.fillRect(0, 0, w, h);
-  if (bgImg.complete && bgImg.naturalWidth) { const k = Math.max(w / 852, h / 1846); g.drawImage(bgImg, (w - 852 * k) / 2, 0, 852 * k, 1846 * k);
-    for (const [x, y] of [[147, 255], [428, 255], [706, 255], [285, 628], [565, 628], [147, 1000], [428, 1000], [706, 1000]]) { const px = (w - 852 * k) / 2 + x * k, py = y * k, r = 30 * k; if (py > h) continue;
-      const gr = g.createRadialGradient(px, py, 0, px, py, r); gr.addColorStop(0, 'rgba(255,235,246,.95)'); gr.addColorStop(0.25, 'rgba(255,170,215,.35)'); gr.addColorStop(1, 'rgba(255,170,215,0)'); g.fillStyle = gr; g.fillRect(px - r, py - r, 2 * r, 2 * r); } }
-}
-const TITLE = {"w":702.7,"h":100,"glyphs":[{"x":-9.5,"d":["M85.6 83.6Q82.7 85.7 80.7 90Q78.7 94.3 78 100H75.2Q75.2 97.2 75.1 94.8Q75 92.4 74.9 90.2Q74.8 88 74.7 85.8Q74.6 83.6 74.6 81.1V11.2Q74.6 9.5 73.8 8.1Q72.9 6.7 71.6 5.6Q70.2 4.6 68.5 3.7Q66.8 2.9 65.1 2.3L66 0L88.2 4.8L85.6 11ZM38.6 26.8Q35.3 26.8 32.2 27.9Q29.1 29 26.6 31.1Q24.2 33.3 22.7 36.4Q21.2 39.6 21.2 43.8Q21.2 46.9 22.2 49.5Q23.2 52 25 53.9Q26.8 55.8 29.2 56.9Q31.6 58 34.4 58Q37.5 58 40 56.9Q42.5 55.8 44.2 54Q45.9 52.1 46.8 49.8Q47.7 47.5 47.7 44.9Q47.8 38.9 45 35.4Q42.2 32 38.4 31.4Q37.9 31.3 37.1 31.3Q36.3 31.4 35.7 31.5Q36.1 30.3 37.1 29.3Q38.1 28.3 39.5 28.1Q43.4 27.7 47 28.6Q50.5 29.6 53.2 31.8Q55.9 34 57.5 37.4Q59 40.8 58.9 45.3Q58.8 50.1 56.8 54Q54.7 57.9 51.3 60.6Q47.9 63.3 43.4 64.7Q39 66.1 34.1 66Q28.8 65.9 24.3 64.3Q19.8 62.7 16.5 59.9Q13.2 57 11.3 53Q9.5 49 9.5 44.1Q9.5 39.4 11.3 35.4Q13.2 31.4 16.3 28.5Q19.5 25.7 23.6 24.1Q27.8 22.5 32.5 22.5Q32.3 20.8 30.5 19Q28.7 17.2 25.9 16.3L26.9 14.2L42.3 19.2Z"]},{"x":89.6,"d":["M89.2 83.6Q86.7 86.5 84.7 90.4Q82.6 94.3 82 100H79Q79 97.2 78.9 94.8Q78.8 92.4 78.7 90.2Q78.6 88 78.5 85.8Q78.4 83.6 78.4 81.1V11.2Q78.4 9.5 77.6 8.1Q76.7 6.7 75.4 5.6Q74 4.6 72.3 3.7Q70.6 2.9 68.9 2.3L69.8 0L91.8 4.8L89.2 11ZM69.9 78.1Q67.4 81 65.4 85Q63.4 88.9 62.7 94.6H59.7Q59.7 91.8 59.6 89.4Q59.5 87 59.4 84.8Q59.3 82.5 59.2 80.3Q59.1 78.1 59.1 75.6V41.9L53.3 42.8L49.4 45L44 39.1Q43.4 38.3 42.5 36.7Q41.6 35.1 41.4 34.1L42.4 33.5Q42.9 34.3 43.9 34.8Q44.9 35.3 45.8 35.8Q47.5 35.9 49.2 35.8Q50.8 35.8 52.5 35.8L59.1 35.2V16.5Q59.1 14.8 58.4 13.4Q57.6 12.1 56.3 11Q55 9.9 53.4 9Q51.8 8.2 50.1 7.6L51 5.3L72.5 10.1L69.9 16.3ZM33 47.1Q32.6 46.6 32.3 46.3Q32 46 31.4 46Q30.7 46 29.8 46.7Q26.6 51.7 23.1 56.1Q19.6 60.5 16 63.7Q12.5 66.9 8.7 69.4Q4.9 71.9 0.4 73.2L0.5 70.5Q2.2 70.3 3.2 69.9Q4.2 69.4 4.9 68.9Q5.5 68.3 5.9 67.6Q6.4 66.8 6.8 65.9Q7.3 64.9 7.9 63.9Q8.6 62.8 9.6 61.6Q16 53.8 20.9 43.9Q25.8 33.9 28.2 23.2Q28.4 20.7 26.5 18.7Q24.7 16.8 21.7 15.5L23.1 13.1L44.3 21.1Q43.1 21.7 41.8 22.8Q40.6 23.9 40.1 25Q38.7 29.4 36.7 33.8Q34.7 38.2 32.3 42.5Q32.7 42.7 33.2 42.5Q33.8 42.4 34.3 42.1Q34.9 41.8 35.2 41.5Q35.8 41 36.3 40.7Q36.8 40.5 37.7 40.5Q39.2 44.8 42.7 47.4Q46.3 50 50.6 51.6Q50.8 53.3 50.8 54.9Q50.7 56.4 50.6 58Q50.5 59.6 50.6 61.3Q50.6 63 50.9 64.9Q50.4 65.7 49.4 66.6Q48.3 67.5 47.1 68.5Q45.9 69.5 44.7 70.4Q43.5 71.3 42.9 72.1L41.2 70.7Q42.3 69.9 43.3 68.8Q44.3 67.7 43.9 66.1Q43.4 63.7 42 61Q40.7 58.2 39 55.6Q37.4 53 35.7 50.8Q34.1 48.6 33 47.1Z"]},{"x":188.7,"d":["M20.5 20.6Q24.7 20.4 29.2 20.2Q33.8 20.1 37.1 19.5Q39.8 18.5 41.3 16.3L53 22.5Q51.7 22.9 50.8 24Q50 25.2 49.6 26.4Q49.1 27.8 48.6 29.2Q48.1 30.7 47.6 32.1Q48.9 32.2 50.2 32.2Q51.5 32.2 52.8 32.2L59.6 31.8V16.5Q59.6 14.8 58.9 13.4Q58.1 12.1 56.9 11Q55.6 9.9 54 9Q52.4 8.2 50.7 7.6L51.6 5.3L73 10.1L70.4 16.3V78.1Q68 81 66 85Q63.9 88.9 63.2 94.6H60.3Q60.3 91.8 60.2 89.4Q60.1 87 60 84.8Q59.8 82.5 59.7 80.3Q59.6 78.1 59.6 75.6V59.2L53.2 60.1L49.2 62.3L43.4 56.8Q42.3 55.7 41.6 54.4Q40.9 53.1 40.6 51.7L41.7 51.2Q42.2 52.3 43.1 52.6Q44 52.8 45.3 53.3Q46.9 53.4 48.8 53.3Q50.6 53.2 52.3 53.2L59.6 52.6V38.5L53.8 39.1L49.9 41.4L45.4 37Q42.8 42.5 39.6 47.3Q36.4 52.1 32.9 56.1Q29.5 60.1 26 63.3Q22.6 66.4 19.5 68.6Q17 70.3 14.2 71.9Q11.5 73.5 8.5 74.7Q7.3 75.2 6.1 75.7Q4.9 76.1 3.5 76.4L3.3 73.6Q5 73.6 6.1 73.3Q7.3 72.9 8.1 72.4Q9.6 71.5 10.5 70.3Q11.5 69 13.2 67.3Q16.2 64.1 19.7 59.5Q23.2 54.9 26.5 49.5Q29.9 44.1 32.9 38.1Q35.9 32.2 37.9 26.3Q34.4 26.3 30.2 26.5Q26 26.8 21.8 27.4L17.6 30.3L10.6 23.3Q9.6 22.3 9.1 20.9Q8.7 19.5 8.3 17.9L9.8 17.2Q10.4 18.6 11.3 19Q12.3 19.5 13.3 20.2Q15 20.4 16.8 20.5Q18.6 20.7 20.5 20.6ZM89.2 83.6Q86.7 86.5 84.7 90.4Q82.6 94.3 82 100H79Q79 97.2 78.9 94.8Q78.8 92.4 78.7 90.2Q78.6 88 78.5 85.8Q78.4 83.6 78.4 81.1V11.2Q78.4 9.5 77.6 8.1Q76.7 6.7 75.4 5.6Q74 4.6 72.3 3.7Q70.6 2.9 68.9 2.3L69.8 0L91.8 4.8L89.2 11Z"]},{"x":313.6,"d":["M79.4 43.7Q82.3 43.7 85.2 43.1L91.9 39.9L99 48.5L98.5 50.3L87.6 49.9Q85.9 50 83.8 50.1Q81.7 50.2 79.4 50.5V83.6Q76.5 85.7 74.5 90Q72.4 94.3 71.7 100H68.9Q68.9 97.2 68.8 94.8Q68.7 92.4 68.7 90.2Q68.6 88 68.5 85.8Q68.4 83.6 68.4 81.1V60.3Q66.6 60.7 64.2 61.9Q61.8 63 60.3 65.3Q56.5 66.2 51.2 67.3Q45.9 68.3 40 69.3Q34.2 70.2 28.4 71Q22.7 71.8 18.2 72.4L13.4 74.7L5.8 67.3Q4.6 66.1 3.8 64.4Q3.1 62.6 2.8 61.1L4.2 60.4Q4.7 62 5.8 62.8Q6.9 63.5 8.1 64Q9.8 64.2 11.7 64.3Q13.6 64.4 15.3 64.4Q16.7 64.4 18.2 64.3Q19.8 64.2 21.4 64.1L17 38.5Q16.8 36.8 15 35.5Q13.3 34.2 11.3 34L11.8 31.7L29.1 33.5L27.9 38.8L29.5 56Q28.1 57.4 26.9 59.5Q25.7 61.5 25.3 63.8Q28.7 63.6 32.3 63.3Q35.9 62.9 39.6 62.4L41.9 35.9Q41.9 35 41.4 34.2Q41 33.5 40.2 32.9Q39.5 32.3 38.5 31.8Q37.6 31.3 36.8 30.9L37.5 28.8L55.5 32.8L52.8 37.2L48.6 61.2Q54.4 60.4 59.5 59.5Q64.6 58.5 68.4 57.7V11.2Q68.4 9.5 67.6 8.1Q66.7 6.7 65.3 5.6Q63.9 4.6 62.2 3.7Q60.5 2.9 58.9 2.3L59.7 0L82 4.8L79.4 11ZM50 25.8Q46.6 25.8 42.5 25.8Q38.4 25.9 34 26Q29.6 26.2 25.1 26.4Q20.7 26.6 16.7 26.9L11.4 29.1L5.8 22.6Q3.9 20.3 3.4 17.6L4.5 16.7Q5 17.8 5.9 18.3Q6.9 18.8 7.9 19.3Q9.6 19.5 12 19.6Q14.4 19.8 16.1 19.8Q20.1 19.8 24.5 19.7Q28.9 19.7 33.3 19.5Q37.7 19.4 41.8 19.1Q46 18.9 49.5 18.5L55.2 16.3L61.8 25.4L60.7 27.1Q58.8 26.7 56 26.3Q53.1 26 50 25.8Z"]},{"x":412.7,"d":["M14.4 72.9Q14.7 70.9 14.8 68.9Q14.9 66.8 14.9 65.6V26.7L10.5 21.8Q9.5 20.7 8.7 19.3Q7.9 17.9 7.5 16.5L8.9 15.8Q9.4 17.2 10.2 17.6Q11.1 18 12.2 18.3Q13.5 18.6 15.3 18.7Q17.1 18.9 18.5 19Q21.5 19.2 25.2 19.2Q29 19.2 32.9 19.1Q36.8 19 40.7 18.8Q44.6 18.7 48 18.5L53.9 16.4L61.1 24.4L60.2 25.8L50.5 25.3Q48.2 25.3 45 25.4Q41.8 25.5 38.4 25.6Q35.1 25.8 31.8 25.9Q28.6 26.1 25.9 26.3V40.1Q28.5 40.1 31.3 40Q34.2 40 36.9 39.8Q39.7 39.7 42.2 39.5Q44.8 39.3 46.7 39L52.2 37L59.2 44.7L58.3 46.1L49.1 46Q47.2 46.1 44.4 46.2Q41.6 46.4 38.4 46.5Q35.2 46.7 31.9 46.9Q28.7 47.1 25.9 47.3V63.6Q29 63.5 32.8 63.3Q36.6 63.1 40.5 62.7Q44.4 62.3 48.2 61.9Q51.9 61.4 55.1 60.8Q58.3 60.2 61.4 59.2Q64.4 58.2 66 57.1L68.9 57Q67.9 58.8 66.2 60.5Q64.5 62.1 62.4 63.5Q60.2 64.9 57.8 66Q55.4 67 53 67.5Q50 68.2 46.3 68.8Q42.6 69.4 38.7 70Q34.8 70.6 30.8 71.1Q26.8 71.5 23.2 71.9ZM85.6 83.6Q82.7 85.7 80.7 90Q78.7 94.3 78 100H75.2Q75.2 97.2 75.1 94.8Q75 92.4 74.9 90.2Q74.8 88 74.7 85.8Q74.6 83.6 74.6 81.1V11.2Q74.6 9.5 73.8 8.1Q72.9 6.7 71.6 5.6Q70.2 4.6 68.5 3.7Q66.8 2.9 65.1 2.3L66 0L88.2 4.8L85.6 11Z"]},{"x":511.8,"d":["M85.6 83.6Q82.7 85.7 80.7 90Q78.7 94.3 78 100H75.2Q75.2 97.2 75.1 94.8Q75 92.4 74.9 90.2Q74.8 88 74.7 85.8Q74.6 83.6 74.6 81.1V11.2Q74.6 9.5 73.8 8.1Q72.9 6.7 71.6 5.6Q70.2 4.6 68.5 3.7Q66.8 2.9 65.1 2.3L66 0L88.2 4.8L85.6 11ZM39.3 44.7Q37.9 43.5 36.3 43.9Q32.2 50.1 27.4 55.3Q22.7 60.5 18 64.2Q14.4 67.1 10.5 69Q6.7 70.9 2.9 72.3L2.6 69.7Q3.8 69.4 4.9 69.1Q6 68.7 7 68.2Q8.6 67.3 9.4 65.7Q10.3 64.1 12 61.9Q15.2 58 18.4 53.3Q21.6 48.6 24.4 43.4Q27.3 38.3 29.6 33Q31.9 27.7 33.4 22.6Q33.6 20.1 31.9 18Q30.3 15.9 26.8 14.7L28.2 12.3L49.8 20.5Q48.7 21 47.4 22.1Q46.2 23.3 45.7 24.4Q43 32.8 38.4 40.7Q39.3 40.9 40.2 40.4Q41.1 40 41.6 39.5Q42.1 39 42.8 38.7Q43.6 38.5 44.7 39Q45.4 41.1 46.8 42.7Q48.3 44.3 50.2 45.6Q52.2 47 54.6 48Q57 49.1 59.6 50Q60 51.4 60.1 53.1Q60.1 54.7 60.1 56.4Q60.1 58.1 60.3 59.8Q60.4 61.4 61 62.9Q60.5 63.8 59.5 64.6Q58.5 65.4 57.3 66.3Q56.1 67.1 55 68.1Q53.8 69 53.1 70.2L51.2 68.6Q52.4 67.8 53.1 66.9Q53.8 66 53.2 64.4Q52.2 62 50.6 59.2Q49 56.4 47 53.8Q45.1 51.1 43 48.8Q41 46.4 39.3 44.7Z"]},{"x":610.9,"d":["M32.9 29.3Q30.2 29.3 27.5 30.2Q24.8 31.2 22.6 33.1Q20.4 35 19 37.9Q17.7 40.8 17.8 44.7Q17.8 47.3 18.7 49.6Q19.7 51.8 21.2 53.5Q22.7 55.1 24.6 56.1Q26.6 57 28.8 57Q31.3 57 33.2 56Q35.2 55 36.6 53.4Q38.1 51.8 38.8 49.8Q39.6 47.7 39.7 45.5Q39.8 42.8 39.2 40.8Q38.6 38.8 37.6 37.4Q36.6 36 35.2 35.1Q33.9 34.2 32.4 33.8Q31.2 33.4 30 33.7Q30.8 31.1 33.7 30.6Q39 29.9 43.5 32.3Q48 34.8 49.7 40Q49.9 40 50 40.2Q51.7 40.3 53.5 40.2Q55.2 40.2 56.9 40.2L59.2 40V16.5Q59.2 13.1 56.5 11Q53.8 8.9 50.5 7.6L51.3 5.3L72.3 10.1L69.7 16.3V78.1Q67.2 81 65.4 85Q63.5 88.9 62.8 94.6H59.8Q59.8 91.8 59.7 89.4Q59.6 87 59.5 84.8Q59.4 82.5 59.3 80.3Q59.2 78.1 59.2 75.6V46.9L57.9 47.1L53.9 49.2L50.5 45.8V46Q50.3 50.4 48.5 54Q46.7 57.5 43.6 60Q40.6 62.5 36.6 63.9Q32.7 65.2 28.4 65.2Q23.8 65.2 19.7 63.8Q15.7 62.3 12.7 59.6Q9.7 56.9 7.9 53.2Q6.2 49.5 6.2 45Q6.2 40.7 7.8 37.1Q9.4 33.5 12.2 30.8Q15.1 28.2 18.9 26.7Q22.8 25.3 27.2 25.3Q27 23.6 25.1 21.6Q23.2 19.6 20.4 18.8L21.5 16.5L36.6 21.3ZM89.2 83.6Q86.7 86.5 84.8 90.4Q82.8 94.3 82.1 100H79.1Q79.1 97.2 79 94.8Q78.9 92.4 78.8 90.2Q78.7 88 78.6 85.8Q78.5 83.6 78.5 81.1V11.2Q78.5 9.5 77.7 8.1Q76.8 6.7 75.5 5.6Q74.1 4.6 72.4 3.7Q70.7 2.9 69 2.3L69.9 0L91.8 4.8L89.2 11Z"]}]}; /* 제목 글자 윤곽선(빛의계승자체로 조판해 title/make_title_font.py 로 뽑음. 폰트 파일은 싣지 않는다) */
-function goldTitle(g, cx, top, width) { // 홈 화면과 같은 금빛 제목을 가운데 정렬로 그린다
-  const k = width / TITLE.w, x0 = cx - width / 2, draw = () => { for (const gl of TITLE.glyphs) { g.save(); g.translate(x0 + gl.x * k, top); g.scale(k, k); for (const d of gl.d) g.fill(new Path2D(d)); g.restore(); } };
-  g.save(); g.shadowColor = 'rgba(255,170,220,.6)'; g.shadowBlur = width * 0.035; g.shadowOffsetY = k * 3; g.fillStyle = '#6d2357'; draw();
-  g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0; const gr = g.createLinearGradient(0, top, 0, top + 100 * k); gr.addColorStop(0.06, '#fff6d8'); gr.addColorStop(0.5, '#f6dca4'); gr.addColorStop(0.94, '#cf9645'); g.fillStyle = gr; draw(); g.restore();
-}
 function pillPath(g, x, y, w, h) { const r = h / 2; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function wrap(g, text, maxW) { const lines = []; let cur = ''; for (const ch of text) { if (g.measureText(cur + ch).width > maxW && cur) { lines.push(cur); cur = ch.trim() ? ch : ''; } else cur += ch; } if (cur) lines.push(cur); return lines.slice(0, 3); }
-async function fontsReady() { try { await Promise.all([document.fonts.load('700 64px Shinyar'), document.fonts.load('40px ShinyarB'), document.fonts.load("900 120px 'Noto Serif KR'", '이세계 파티시에')]); } catch (e) {} }
 function fitText(g, text, size, face, maxW) { do { g.font = size + 'px ' + face; size -= 2; } while (g.measureText(text).width > maxW && size > 20); }
-function eyebrow(g, cx, y, size) { /* 글자 사이를 띄운 머리글과 양옆 선 */
-  g.save(); g.fillStyle = '#f6dca4'; g.font = size + 'px ShinyarB, serif'; g.textAlign = 'left'; const t = '빵모닝 케이크 공방', sp = size * 0.36; let tw = 0; for (const ch of t) tw += g.measureText(ch).width + sp; tw -= sp; let x = cx - tw / 2;
-  for (const ch of t) { g.fillText(ch, x, y); x += g.measureText(ch).width + sp; }
-  for (const d of [-1, 1]) { const x0 = cx + d * (tw / 2 + size * 0.9), x1 = x0 + d * size * 2.3, gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, '#f6dca4'); gr.addColorStop(1, 'rgba(246,220,164,0)'); g.strokeStyle = gr; g.lineWidth = Math.max(2, size / 15); g.beginPath(); g.moveTo(x0, y - size * 0.33); g.lineTo(x1, y - size * 0.33); g.stroke(); }
-  g.restore(); }
 function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function realPhoto(res) { /* 완성 화면에 떠 있는 실제 케이크 사진. 없거나 캔버스에 못 쓰면 null */
   const ri = $('#realImg'); if (!res || !REAL[res.target] || !ri.complete || !ri.naturalWidth) return null;
   try { const t = document.createElement('canvas'); t.width = t.height = 4; t.getContext('2d').drawImage(ri, 0, 0, 4, 4); t.toDataURL(); return ri; } catch (e) { return null; } }
-async function cardImage() { /* SNS 에 올리기 좋은 세로 9:16 */
-  await fontsReady();
-  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); paper(g, W, H);
-  g.drawImage(snap(1240, 1240), -80, 340);
-  eyebrow(g, 540, 150, 46); goldTitle(g, 540, 196, 880);
-  g.save(); g.fillStyle = '#f6dca4'; g.textAlign = 'center'; g.font = '30px ShinyarB, serif'; g.globalAlpha = 0.9; g.fillText('✦    ❖    ✦', 540, 392); g.restore();
-  const res = cake.res || { name: '내가 만든 케이크', score: 0 }, ph = realPhoto(res), orig = !res.free && (ph || targetSnap), bh = res.free ? 140 : 330, by = 1850 - bh;
-  rrect(g, 60, by, 960, bh, 48); g.fillStyle = 'rgba(255,250,253,.95)'; g.fill(); g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.stroke();
-  g.textAlign = 'center';
-  if (res.free) { g.fillStyle = '#4b2140'; fitText(g, res.name, 62, 'ShinyarB, serif', 880); g.fillText(res.name, 540, by + 92); return c; }
-  let cx = 540, mw = 880;
-  if (orig) { const tx = 92, ty = by + 34, ts = 262; cx = 60 + 34 + ts + (960 - 34 - ts) / 2; mw = 960 - 34 - ts - 60;
-    g.save(); rrect(g, tx, ty, ts, ts, 40); g.fillStyle = '#f6dfeb'; g.fill(); g.clip(); g.drawImage(orig, tx, ty, ts, ts);
-    g.fillStyle = 'rgba(75,33,64,.78)'; g.fillRect(tx, ty + ts - 50, ts, 50); g.fillStyle = '#ffffff'; g.font = '28px ShinyarB, serif'; g.fillText('원본 케이크', tx + ts / 2, ty + ts - 15); g.restore();
-    rrect(g, tx, ty, ts, ts, 40); g.strokeStyle = '#f3bcd6'; g.lineWidth = 3; g.stroke(); }
-  g.fillStyle = '#f0569a'; g.font = '40px ShinyarB, serif'; const sc = '' + res.score + '%', w1 = g.measureText('완성도 ').width; g.font = '84px ShinyarB, serif'; const w2 = g.measureText(sc).width, sx = cx - (w1 + w2) / 2;
-  g.textAlign = 'left'; g.fillStyle = '#4b2140'; g.font = '40px ShinyarB, serif'; g.fillText('완성도 ', sx, by + 118); g.fillStyle = '#f0569a'; g.font = '84px ShinyarB, serif'; g.fillText(sc, sx + w1, by + 122);
-  g.textAlign = 'center'; g.fillStyle = '#4b2140'; fitText(g, res.name, 50, 'ShinyarB, serif', mw); g.fillText(res.name, cx, by + 200);
-  if (res.brand) { g.font = '32px ShinyarB, serif'; const t = '📍 ' + res.brand, tw = g.measureText(t).width + 52, gr = g.createLinearGradient(cx - tw / 2, 0, cx + tw / 2, 0); gr.addColorStop(0, '#f0569a'); gr.addColorStop(1, '#ff9a8b');
-    pillPath(g, cx - tw / 2, by + 232, tw, 56); g.fillStyle = gr; g.fill(); g.fillStyle = '#ffffff'; g.fillText(t, cx, by + 271); }
-  return c;
+/* ───────── 저장·공유 이미지 ─────────
+   빛이 번지는 그라데이션 배경에 반짝이 별, 가는 선 글자, 각진 흰 글상자. 케이크는 장난감처럼 매끈한 재질과 부드러운 그림자로 따로 찍는다 */
+const SHOT = (() => {
+  const W = 1080, H = 1920;
+  const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const rnd = seed => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const amb = scene.children.find(o => o.isAmbientLight);
+  function halo(src, r, color) { const c = cv(src.width, src.height), g = c.getContext('2d'); for (let i = 0; i < 28; i++) { const a = i / 28 * 6.2832; g.drawImage(src, Math.cos(a) * r, Math.sin(a) * r); } g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height); return c; }
+  const patCache = {};
+  const soft = (g, blur = 22, dy = 10) => { g.shadowColor = 'rgba(226,92,150,.24)'; g.shadowBlur = blur; g.shadowOffsetY = dy; };
+  const PINK = ['#ffb5d2', '#ff8fbd'], BLUE = ['#bcdcff', '#93c2ff'], MINT = ['#bff0e6', '#8fdccd'], LEMON = ['#fff0a8', '#ffdc6a'];
+  const IND = '#2b2b30', INKL = '#1c1b1f', SANS = "'SUIT', 'Apple SD Gothic Neo', sans-serif", TFONT = "'OG Renaissance Secret', 'SUIT', serif";
+  function blurDraw(g, x, y, w, h, r, draw) { /* (x,y,w,h) 영역에 draw 로 그린 것을 r 만큼 흐리게 얹는다 */
+    const pad = Math.ceil(r * 3), c = cv(Math.ceil(w + pad * 2), Math.ceil(h + pad * 2)), q = c.getContext('2d'); q.translate(pad - x, pad - y); draw(q);
+    const k = Math.max(1, r / 1.2); let src = c; for (let f = 2; f <= k * 2; f *= 2) { const t = cv(Math.max(1, Math.round(c.width / Math.min(f, k))), Math.max(1, Math.round(c.height / Math.min(f, k)))), tq = t.getContext('2d'); tq.imageSmoothingQuality = 'high'; tq.drawImage(src, 0, 0, t.width, t.height); src = t; if (f >= k) break; }
+    g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(src, x - pad, y - pad, c.width, c.height); g.restore(); }
+  function wall3(g, w = W, h = H, hx = w / 2, hy = h * 0.45, hw = w * 0.94) { /* 게임 화면 배경(#bg)과 같은 그라데이션·하트 */
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#ffe7ef'); gr.addColorStop(0.45, '#ffd5e3'); gr.addColorStop(1, '#ffbcd4'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    const ell = (px, py, rx, ry, rgb, a) => { g.save(); g.translate(px * w, py * h); g.scale(rx * w, ry * h); const b = g.createRadialGradient(0, 0, 0, 0, 0, 1); b.addColorStop(0, `rgba(${rgb},${a})`); b.addColorStop(0.7, `rgba(${rgb},0)`); g.fillStyle = b; g.fillRect(-1, -1, 2, 2); g.restore(); };
+    ell(0.08, 0.82, 0.56, 0.30, '255,160,200', 0.5); ell(0.94, 0.26, 0.46, 0.26, '255,245,196', 0.6); ell(1, 0.66, 0.64, 0.36, '200,222,255', 0.75); ell(0, 0.42, 0.6, 0.34, '190,200,255', 0.8); ell(0.5, 0.1, 0.7, 0.36, '255,255,255', 0.95);
+    blurDraw(g, hx - hw * 0.6, hy - hw * 0.6, hw * 1.2, hw * 1.2, hw * 0.045, g => {
+    g.save(); g.globalAlpha = 0.9; g.translate(hx, hy); g.rotate(0.105); g.scale(hw / 200, hw / 200 * 0.78); g.translate(-100, -100); g.beginPath(); g.moveTo(100, 178); g.bezierCurveTo(40, 132, 16, 98, 16, 66); g.bezierCurveTo(16, 40, 36, 24, 58, 24); g.bezierCurveTo(76, 24, 90, 34, 100, 48); g.bezierCurveTo(110, 34, 124, 24, 142, 24); g.bezierCurveTo(164, 24, 184, 40, 184, 66); g.bezierCurveTo(184, 98, 160, 132, 100, 178); g.closePath();
+    const hg = g.createLinearGradient(16, 24, 184, 178); hg.addColorStop(0, '#fffce6'); hg.addColorStop(1, '#fff0ad'); g.fillStyle = hg; g.fill(); g.restore(); });
+  }
+  function bgStars(g, w = W, h = H) { /* 게임 화면과 같은 자리의 반짝이 별 */
+    const k = w / 430; for (const [x, y, sz, r, a, b] of [[8, 31, 76, -16, PINK, LEMON], [91, 27, 60, 13, BLUE, PINK], [90, 64, 50, 12, MINT, PINK], [9, 66, 38, -12, LEMON, PINK]]) gstar(g, x / 100 * w, y / 100 * h, sz * k, r * Math.PI / 180, a, b); }
+  function glitter(g, base, hi) { const k = 'gl' + base + hi; if (!patCache[k]) { const t = cv(96, 96), q = t.getContext('2d'), R = rnd(base.length * 131 + hi.length * 17 + base.charCodeAt(3)); q.fillStyle = base; q.fillRect(0, 0, 96, 96);
+      for (let i = 0; i < 1100; i++) { const v = R(); q.fillStyle = v < 0.42 ? `rgba(255,255,255,${0.35 + R() * 0.6})` : v < 0.78 ? hi : 'rgba(255,255,255,.18)'; const s = 1 + R() * 2.2; q.fillRect(R() * 96, R() * 96, s, s); } patCache[k] = t; } return g.createPattern(patCache[k], 'repeat'); }
+  function gstar(g0, x, y, size, rot, a, b) { blurDraw(g0, x - size, y - size, size * 2, size * 2, size * 0.06, g => gstar0(g, x, y, size, rot, a, b)); }
+  function gstar0(g, x, y, size, rot, a, b) { /* 반짝이 가루 별: 바깥 별 안에 다른 색 별 */
+    const path = (R0, r0) => { g.beginPath(); for (let i = 0; i < 10; i++) { const an = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r0 : R0; g.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } g.closePath(); };
+    g.save(); g.translate(x, y); g.rotate(rot); g.globalAlpha = 0.85; const R0 = size / 2; g.lineJoin = 'round';
+    g.save(); g.shadowColor = 'rgba(255,255,255,.95)'; g.shadowBlur = size * 0.14; path(R0, R0 * 0.44); g.fillStyle = glitter(g, a[0], a[1]); g.fill(); g.restore();
+    path(R0 * 0.55, R0 * 0.44 * 0.55); g.fillStyle = glitter(g, b[0], b[1]); g.fill(); path(R0, R0 * 0.44); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 2; g.stroke(); g.restore(); }
+  function tw4(g, x, y, r, rot) { /* 빛 반짝이: 가운데 빛이 넓게 번지고, 가늘어지며 끝이 투명하게 사라지는 빛줄기 */
+    g.save(); g.translate(x, y); g.rotate(rot || 0);
+    const gl = g.createRadialGradient(0, 0, 0, 0, 0, r * 1.6); for (const [t, a] of [[0, .85], [.12, .6], [.3, .3], [.55, .1], [.8, .03], [1, 0]]) gl.addColorStop(t, `rgba(255,${Math.round(255 - 30 * t)},${Math.round(255 - 15 * t)},${a})`); g.fillStyle = gl; g.fillRect(-r * 1.6, -r * 1.6, r * 3.2, r * 3.2);
+    const beam = (len, wid, a, k) => { g.save(); g.rotate(a); g.scale(1, wid / len); const bg = g.createRadialGradient(0, 0, 0, 0, 0, len); for (const [t, al] of [[0, 1], [.15, .75], [.35, .4], [.6, .15], [.85, .04], [1, 0]]) bg.addColorStop(t, `rgba(255,255,255,${al * k})`); g.fillStyle = bg; g.beginPath(); g.arc(0, 0, len, 0, 7); g.fill(); g.restore(); };
+    beam(r * 1.8, r * 0.2, 0, 1); beam(r * 1.8, r * 0.2, Math.PI / 2, 1); beam(r * 0.9, r * 0.14, Math.PI / 4, .7); beam(r * 0.9, r * 0.14, -Math.PI / 4, .7); g.restore(); }
+  const sparkle = (g, x, y, r, rot) => { const p = g.createRadialGradient(x, y, 0, x, y, r * 1.9); for (const [t, a] of [[0, .55], [.25, .35], [.5, .15], [.75, .05], [1, 0]]) p.addColorStop(t, `rgba(248,150,198,${a})`); g.fillStyle = p; g.fillRect(x - r * 1.9, y - r * 1.9, r * 3.8, r * 3.8); tw4(g, x, y, r * 1.05, rot); }; // 흰 카드 위에서도 보이게 분홍 빛을 먼저 넓게 번지게 한다
+  function titleText(g, text, cx, y, max, size) { /* 제목: 위는 레몬빛·아래는 흰색으로 채우고 가는 짙은 선을 두른다(그림자 없음) */
+    g.save(); g.textAlign = 'center'; g.lineJoin = 'round'; let sz = size; g.font = `${sz}px ${TFONT}`; while (g.measureText(text).width + sz * 0.12 > max && sz > 40) { sz -= 2; g.font = `${sz}px ${TFONT}`; }
+    g.save(); g.shadowColor = 'rgba(255,255,255,.95)'; g.shadowBlur = sz * 0.22; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = sz * 0.06; g.strokeText(text, cx, y); g.restore();
+    g.lineCap = 'round'; g.strokeStyle = '#3f3f3f'; g.lineWidth = sz * 0.05; g.strokeText(text, cx, y); // 바깥 선(굵게 칠한 뒤 안쪽을 글자색으로 덮어 가는 선만 남긴다)
+    const gr = g.createLinearGradient(0, y - sz * 0.78, 0, y + sz * 0.12); gr.addColorStop(0.12, '#fff29a'); gr.addColorStop(0.8, '#ffffff'); g.strokeStyle = gr; g.lineWidth = sz * 0.018; g.strokeText(text, cx, y); g.fillStyle = gr; g.fillText(text, cx, y); g.restore(); return sz; }
+  const glossBar = (g, x, y, w, h) => { const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#f78fb8'); gr.addColorStop(0.46, '#fde6f0'); gr.addColorStop(1, '#f9a2c5'); g.fillStyle = gr; g.fillRect(x, y, w, h); };
+  function pill(g, t, cx, cy, size, o = {}) { /* 가는 검은 선을 두른 알약 글상자. left 를 주면 왼쪽 맞춤, w 를 주면 너비 고정 */
+    g.save(); g.font = `${o.wt || 700} ${size}px ${SANS}`; const tw = Math.min(o.max || 9999, g.measureText(t).width), w = o.w || tw + size * 1.5, h = size * 1.9, x = o.left != null ? o.left : cx - w / 2;
+    pillPath(g, x, cy - h / 2, w, h); if (o.gloss) { g.save(); g.clip(); glossBar(g, x, cy - h / 2, w, h); g.restore(); pillPath(g, x, cy - h / 2, w, h); } else { g.fillStyle = o.bg || '#ffffff'; g.fill(); }
+    g.strokeStyle = INKL; g.lineWidth = o.lw || 2.5; g.stroke(); g.fillStyle = INKL; g.textAlign = 'center'; g.fillText(t, x + w / 2, cy + size * 0.36, tw); g.restore(); return w; }
+  const fitSize = (g, t, max, size, wt = 700) => { let sz = size; g.font = `${wt} ${sz}px ${SANS}`; while (g.measureText(t).width > max && sz > 26) { sz -= 2; g.font = `${wt} ${sz}px ${SANS}`; } return sz; };
+  function infoBox(g, res, orig) { /* 분홍 패널 하나에 흰 알약으로 원본·이름·빵집·완성도를 모은다 */
+    if (res.free) { /* 케이크 이름은 크게 강조하고, 메시지는 깔끔한 흰 카드에 */
+      const msg = (cake.msg || '').trim(), box = (bx, by, bw, bh) => { g.save(); soft(g, 16, 6); g.fillStyle = '#ffffff'; g.fillRect(bx, by, bw, bh); g.restore(); g.strokeStyle = '#8c8c94'; g.lineWidth = 2.5; g.strokeRect(bx, by, bw, bh); };
+      const ny = msg ? 1430 : 1500; box(110, ny, 860, 150);
+      { g.save(); g.textAlign = 'center'; g.lineJoin = 'round'; let sz = 92; g.font = `${sz}px ${TFONT}`; while (g.measureText(res.name).width > 760 && sz > 40) { sz -= 2; g.font = `${sz}px ${TFONT}`; }
+        const yy = ny + 75 + sz * 0.34; g.strokeStyle = '#a95c86'; g.lineWidth = sz * 0.09; g.strokeText(res.name, 540, yy); g.strokeStyle = '#ffffff'; g.lineWidth = sz * 0.05; g.strokeText(res.name, 540, yy);
+        const pg = g.createLinearGradient(0, yy - sz * 0.8, 0, yy + sz * 0.1); pg.addColorStop(0, '#f8c6dd'); pg.addColorStop(1, '#e98fbc'); g.fillStyle = pg; g.fillText(res.name, 540, yy); g.restore(); }
+      sparkle(g, 930, ny + 30, 24, 0.2); sparkle(g, 150, ny + 118, 16, -0.2);
+      if (msg) { box(150, ny + 178, 780, 120); g.save(); g.fillStyle = INKL; g.textAlign = 'center'; const ms = fitSize(g, msg, 700, 36, 500); g.font = `500 ${ms}px ${SANS}`; g.fillText(msg, 540, ny + 178 + 60 + ms * 0.35); g.restore();
+        sparkle(g, 905, ny + 200, 20, 0.3); sparkle(g, 178, ny + 276, 14, 0); sparkle(g, 952, ny + 262, 11, -0.3); }
+      return; }
+    const x = 90, y = 1440, w = 900, h = 300, gr = g.createRadialGradient(x + w / 2, y + h / 2, 20, x + w / 2, y + h / 2, w * 0.62); gr.addColorStop(0, '#fde8f1'); gr.addColorStop(0.7, '#f9a9ca'); gr.addColorStop(1, '#f78fb8');
+    rrect(g, x, y, w, h, 44); g.fillStyle = gr; g.fill(); g.strokeStyle = INKL; g.lineWidth = 2.5; g.stroke();
+    if (!orig) { const msg = (res.free && cake.msg || '').trim(); pill(g, res.free ? '🎁 나만의 케이크' : '오늘 내가 만든 케이크', 540, y + (msg ? 64 : 88), 28, { bg: '#fff3a6', wt: 600 }); const sz = fitSize(g, res.name, 700, msg ? 50 : 58); pill(g, res.name, 540, y + (msg ? 150 : 196), sz, { w: 800 });
+      if (msg) { g.save(); g.fillStyle = INKL; g.textAlign = 'center'; const ms = fitSize(g, msg, 780, 32, 500); g.font = `500 ${ms}px ${SANS}`; g.fillText('“' + msg + '”', 540, y + 246); g.restore(); } return; }
+    const ps = 216, px = x + 38, py = y + 42; g.save(); rrect(g, px, py, ps, ps, 30); g.clip(); g.drawImage(orig, px, py, ps, ps); g.restore(); rrect(g, px, py, ps, ps, 30); g.strokeStyle = INKL; g.lineWidth = 2.5; g.stroke();
+    pill(g, '원본', px + 54, py + 6, 22, { bg: '#fff3a6', wt: 600, lw: 2 });
+    const tx = px + ps + 30, rw = x + w - 38 - tx, sz = fitSize(g, res.name, rw - 70, 46);
+    pill(g, res.name, 0, y + 102, sz, { left: tx, w: rw });
+    g.font = `800 34px ${SANS}`; const st = `완성도 ${res.score}%`, sw = g.measureText(st).width + 34 * 1.5; pill(g, st, 0, y + 204, 34, { left: x + w - 38 - sw, w: sw, bg: '#fff3a6', wt: 800 });
+    if (res.brand) pill(g, '📍 ' + res.brand, 0, y + 204, 28, { left: tx, wt: 600, max: rw - sw - 60 });
+  }
+
+  /* ───────── 장난감 같은 케이크: 게임 화면과 저장 이미지가 같은 재질·조명을 쓴다 ─────────
+     선 없이 보송한 재질, 위아래 색이 다른 바탕빛과 부드러운 그림자, 모서리를 크게 둥글린 시트, 다 바른 단은 매끈한 크림 덩어리, 상아색 접시 */
+  const SNIP = (() => { const f = { vertexShader: '#include <defaultnormal_vertex>', fragmentShader: '', uniforms: {} }; smearMat.onBeforeCompile(f); return f.vertexShader; })();
+  const toyCache = {}, plasticCache = {}, IVORY = new T.Color('#fff6e8').convertSRGBToLinear(); let berryToy = null, poreTex = null;
+  const ivory = c => { if (c.r > 0.86 && c.g > 0.86 && c.b > 0.8) c.multiply(IVORY); return c; }; // 흰 크림은 상아빛으로
+  const ENVT = (() => { /* 촬영실: 따뜻한 흰 바탕에 머리 위 큰 조명판. 어느 쪽에서 돌려 봐도 윤기가 같은 자리에 맺힌다 */
+    const sc = new T.Scene(), t = cv(8, 256), q = t.getContext('2d'), gr = q.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#fffaf4'); gr.addColorStop(0.5, '#fff2e6'); gr.addColorStop(1, '#ffe4d2'); q.fillStyle = gr; q.fillRect(0, 0, 8, 256);
+    const tex = new T.CanvasTexture(t); tex.encoding = T.sRGBEncoding; sc.add(new T.Mesh(new T.SphereGeometry(40, 24, 12), new T.MeshBasicMaterial({ map: tex, side: T.BackSide })));
+    const lamp = new T.Mesh(new T.CircleGeometry(12, 32), new T.MeshBasicMaterial({ color: new T.Color(5, 5, 5), side: T.DoubleSide })); lamp.position.set(-3, 22, 3); lamp.lookAt(0, 0, 0); sc.add(lamp);
+    const pm = new T.PMREMGenerator(renderer), out = pm.fromScene(sc, 0.04).texture; pm.dispose(); tex.dispose(); return out; })();
+  function berryMaps() { /* 장난감 딸기: 따뜻한 빨강에 옴폭 파인 씨 */
+    if (berryToy) return berryToy; const c = cv(256, 256), g = c.getContext('2d'), b = cv(256, 256), q = b.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#e2332a'); gr.addColorStop(0.6, '#ea3d31'); gr.addColorStop(0.92, '#f0573f'); gr.addColorStop(1, '#f4775a'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); q.fillStyle = '#ffffff'; q.fillRect(0, 0, 256, 256);
+    for (let r = 0; r < 6; r++) { const y = 36 + r * 33, n = r < 1 ? 6 : 8; for (let i = 0; i < n; i++) { const x = (i + (r % 2) * 0.5) / n * 256; for (const dx of [0, 256, -256]) {
+      g.fillStyle = '#d32a24'; g.beginPath(); g.ellipse(x + dx, y, 3.4, 7.2, 0, 0, 7); g.fill();
+      const bg = q.createRadialGradient(x + dx, y, 0, x + dx, y, 9); bg.addColorStop(0, '#3a3a3a'); bg.addColorStop(0.55, '#8a8a8a'); bg.addColorStop(1, '#ffffff'); q.save(); q.translate(x + dx, y); q.scale(0.5, 1); q.translate(-(x + dx), -y); q.fillStyle = bg; q.beginPath(); q.arc(x + dx, y, 9, 0, 7); q.fill(); q.restore(); } } }
+    const map = new T.CanvasTexture(c); map.encoding = T.sRGBEncoding; map.anisotropy = 4; return berryToy = { map, bump: new T.CanvasTexture(b) }; }
+  function pores() { if (poreTex) return poreTex; const t = cv(256, 256), g = t.getContext('2d'), R = rnd(23); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 520; i++) { const x = R() * 256, y = R() * 256, r = 1 + R() * R() * 4; g.fillStyle = `rgba(0,0,0,${0.25 + R() * 0.4})`; for (const dx of [0, 256, -256]) for (const dy of [0, 256, -256]) { g.beginPath(); g.ellipse(x + dx, y + dy, r * 1.3, r * 0.8, R() * 3, 0, 7); g.fill(); } }
+    poreTex = new T.CanvasTexture(t); poreTex.wrapS = poreTex.wrapT = T.RepeatWrapping; poreTex.repeat.set(3.2, 3.2); return poreTex; }
+  function toyMat(m) { if (!m || !m.isMeshToonMaterial) return m; let p = toyCache[m.uuid]; if (p) return p;
+    const gl = Object.values(glossCache).includes(m), sp = Object.values(spongeCache).includes(m), cr = m === creamMat, sm = m === smearMat, berry = gl && !!m.map, u = m.userData.toy;
+    const rough = u ? u[0] : berry ? 0.5 : gl ? 0.16 : cr ? 0.6 : sm ? 0.58 : sp ? 0.72 : 0.5, coat = u ? u[1] : berry ? 0.15 : gl ? 1 : 0.06;
+    p = toyCache[m.uuid] = new T.MeshPhysicalMaterial({ color: ivory(m.color.clone()), map: sp ? null : berry ? berryMaps().map : m.map, metalness: 0, roughness: rough, clearcoat: coat, clearcoatRoughness: coat > 0.6 ? 0.08 : 0.45, envMap: ENVT, envMapIntensity: coat > 0.6 ? 0.5 : 0.06, side: m.side });
+    if (berry) { p.bumpMap = berryMaps().bump; p.bumpScale = 0.012; } if (sp) { p.bumpMap = pores(); p.bumpScale = 0.004; }
+    if (sm) { p.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <defaultnormal_vertex>', SNIP); }; p.customProgramCacheKey = () => 'toySmear'; }
+    return p; }
+  function toyGeo(poly, h, r) { /* 옆면이 각지지 않게 방향을 이어 붙인 시트: 옆면 → 둥근 모서리 → 윗면 */
+    const n = poly.length, en = poly.map((a, i) => { const b = poly[(i + 1) % n], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; return [dz / l, -dx / l]; });
+    { let ar = 0; for (let i = 0; i < n; i++) { const a = poly[i], b = poly[(i + 1) % n]; ar += a[0] * b[1] - b[0] * a[1]; } if (ar < 0) en.forEach(e => { e[0] = -e[0]; e[1] = -e[1]; }); } // 감기는 방향으로 바깥쪽을 정한다(오목한 하트·꽃에서도 틀리지 않게)
+    const vn = poly.map((_, i) => { const p = en[(i + n - 1) % n], q = en[i], x = p[0] + q[0], z = p[1] + q[1], l = Math.hypot(x, z) || 1; return [x / l, z / l]; });
+    const rows = [[0, -0.05, 0], [0, Math.max(0, h - r), 0]], K = 12; for (let k = 1; k <= K; k++) { const a = k / K * Math.PI / 2; rows.push([r * (1 - Math.cos(a)), h - r + r * Math.sin(a), a]); }
+    const acc = [0]; for (let i = 0; i < n; i++) { const a = poly[i], b = poly[(i + 1) % n]; acc.push(acc[i] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    const pos = [], nor = [], uv = [], idx = [], C = n + 1;
+    for (const [d, y, a] of rows) for (let c = 0; c < C; c++) { const i = c % n, p = poly[i]; pos.push(p[0] - vn[i][0] * d, y, p[1] - vn[i][1] * d); nor.push(vn[i][0] * Math.cos(a), Math.sin(a), vn[i][1] * Math.cos(a)); if (a > 1.0) uv.push(p[0] * 0.35, p[1] * 0.35); else uv.push(acc[c] * 0.35, y * 0.35); }
+    for (let j = 0; j < rows.length - 1; j++) for (let c = 0; c < n; c++) { const a = j * C + c, b = a + 1, e = a + C, f = b + C; idx.push(a, b, f, a, f, e); }
+    const base = (rows.length - 1) * C, ci = pos.length / 3; let mx = 0, mz = 0; for (const q of poly) { mx += q[0]; mz += q[1]; } mx /= n; mz /= n;
+    pos.push(mx, h, mz); nor.push(0, 1, 0); uv.push(mx * 0.35, mz * 0.35); for (let i = 0; i < n; i++) idx.push(ci, base + i, base + i + 1); // 윗면은 가운데에서 부채꼴로
+    for (let t = 0; t < idx.length; t += 3) { const [i0, i1, i2] = [idx[t], idx[t + 1], idx[t + 2]], ax = pos[i1 * 3] - pos[i0 * 3], ay = pos[i1 * 3 + 1] - pos[i0 * 3 + 1], az = pos[i1 * 3 + 2] - pos[i0 * 3 + 2], bx = pos[i2 * 3] - pos[i0 * 3], by = pos[i2 * 3 + 1] - pos[i0 * 3 + 1], bz = pos[i2 * 3 + 2] - pos[i0 * 3 + 2];
+      const fx = ay * bz - az * by, fy = az * bx - ax * bz, fz = ax * by - ay * bx, nx = nor[i0 * 3] + nor[i1 * 3] + nor[i2 * 3], ny = nor[i0 * 3 + 1] + nor[i1 * 3 + 1] + nor[i2 * 3 + 1], nz = nor[i0 * 3 + 2] + nor[i1 * 3 + 2] + nor[i2 * 3 + 2]; if (fx * nx + fy * ny + fz * nz < 0) { idx[t + 1] = i2; idx[t + 2] = i1; } } // 면이 바깥을 보게
+    const g = new T.BufferGeometry(); g.setIndex(idx); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); return g; }
+  const plastic = (col, rough, coat) => { const k = col + rough + coat; return plasticCache[k] || (plasticCache[k] = new T.MeshPhysicalMaterial({ color: ivory(new T.Color(col).convertSRGBToLinear()), roughness: rough, metalness: 0, clearcoat: coat, clearcoatRoughness: coat > 0.5 ? 0.12 : 0.45, envMap: ENVT, envMapIntensity: coat > 0.5 ? 0.4 : 0.06, side: T.DoubleSide })); };
+  /* 접시는 없다. 바닥은 그림자만 받는 투명한 면이라 케이크가 배경 위에 그대로 놓인다 */
+  ground.visible = true; ground.receiveShadow = true; ground.position.y = -0.002; ground.material.color.set('#b04a86'); ground.material.opacity = 0.3;
+  { const c = cv(128, 128), g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 20, 64, 64, 64); gr.addColorStop(0, 'rgba(176,74,134,.4)'); gr.addColorStop(0.62, 'rgba(176,74,134,.26)'); gr.addColorStop(1, 'rgba(176,74,134,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); contact.material.map = new T.CanvasTexture(c); contact.material.needsUpdate = true; } // 바닥에 닿는 자리의 그늘도 배경에 어울리는 색으로
+  board.visible = rim.visible = false;
+  /* 조명: 위는 흰빛·아래는 따뜻한 반사광인 바탕빛(그늘이 밝고 따뜻하다) + 보는 쪽 왼쪽 위의 주광 + 오른쪽 앞의 약한 보조광 + 부드러운 그림자 */
+  /* 밝은 값은 부드럽게 눌러 흰 크림도 하얗게 날아가지 않고 결이 남게 한다(0.75 위쪽만 완만하게 눕힌다) */
+  T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace(/vec3 CustomToneMapping\( vec3 color \) \{[^}]*\}/, 'vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure; vec3 k = max( color - 0.75, 0.0 ); return min( color, vec3( 0.75 ) ) + 0.25 * ( 1.0 - exp( - k / 0.25 ) ); }');
+  renderer.toneMapping = T.CustomToneMapping; renderer.toneMappingExposure = 1;
+  amb.intensity = 0; sun.color.setRGB(0.56, 0.58, 0.58); sun.intensity = 1;
+  { const hemi = new T.HemisphereLight(0xffffff, 0xffffff, 1); hemi.color.setRGB(0.52, 0.48, 0.46); hemi.groundColor.setRGB(0.54, 0.42, 0.38); scene.add(hemi);
+    const fill = new T.DirectionalLight(0xffffff, 1); fill.color.setRGB(0.06, 0.05, 0.045); scene.add(camera); camera.add(fill, fill.target); fill.position.set(7, 3, -5); fill.target.position.set(0, 0, -12); }
+  const shadowQ = (size, rad) => { sun.shadow.mapSize.set(size, size); sun.shadow.radius = rad; if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } };
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; sun.castShadow = true; sun.shadow.bias = -0.002; sun.shadow.normalBias = 0.07; shadowQ(1024, 4);
+  LINE_W.value = 0; edgeMat.visible = false;
+  function dressUp(sl) { /* rebuild 뒤에 부른다: 한 색으로 다 바른 단을 매끈한 덩어리로 바꾸고, 덮인 크림 조각은 숨긴다 */
+    for (const m of Object.values(lineCache)) m.visible = false; blobMeshes = [];
+    { const tm = toyMat(creamMat); if (tm.side !== creamMat.side || tm.clippingPlanes !== creamMat.clippingPlanes) { tm.side = creamMat.side; tm.clippingPlanes = creamMat.clippingPlanes; tm.clipShadows = true; tm.needsUpdate = true; } }
+    if (sl) return; // 조각 보기에서는 단면이 보여야 하므로 그대로 둔다
+    const acts = sheetActs(), pts = []; for (const a of cake.actions) if (a.t === 's' && a.tip === 'smear') for (const p of a.pts) if (!p.dead) pts.push([p, a.color]); if (!pts.length) return;
+    const tally = acts.map(() => ({ top: { n: 0, col: {}, ps: [] }, side: { n: 0, col: {}, ps: [] } }));
+    for (const [p, col] of pts) { let bi = -1, bd = 9; acts.forEach((a, i) => { if (Math.hypot(p.x - a.px, p.z - a.pz) > a.R * 1.5 + 0.2) return; const d = Math.abs(p.y - (a.py + a.h * 0.5)) - a.h * 0.5; if (d < bd) { bd = d; bi = i; } }); if (bi >= 0 && bd < 0.2) { const t = tally[bi][p.ny > 0.7 ? 'top' : 'side']; t.n++; t.col[col] = (t.col[col] || 0) + 1; t.ps.push(p); } }
+    const Z = new T.Matrix4().makeScale(0, 0, 0), main = t => Object.keys(t.col).sort((x, y) => t.col[y] - t.col[x])[0]; let hidden = 0;
+    const hide = t => { for (const p of t.ps) if (p._pool === pools.smear) { pools.smear.mesh.setMatrixAt(p._i, Z); hidden++; } };
+    const put = (m, geo, mat) => { const mesh = new T.Mesh(geo, mat); mesh.castShadow = mesh.receiveShadow = true; mesh.userData.tmp = true; m.add(mesh); blobMeshes.push(mesh); };
+    acts.forEach((a, i) => { const m = sheetMeshes.find(q => q.userData.act === a); if (!m) return; const up = acts[i + 1], upP = up ? scaled(up.shape, up.R) : null, lat = lattice(a).filter(q => !(q.top && upP && pointInPoly(q.x - up.px, q.z - up.pz, upP))), eT = lat.filter(q => q.top).length, eS = lat.length - eT, t = tally[i];
+      const fT = eT > 0 && t.top.n >= eT * 0.55, fS = eS === 0 || t.side.n >= eS * 0.5, cT = main(t.top), cS = main(t.side), hb = a.h + 0.035;
+      if (S.smash) { if (fT && fS) m.userData.ccMat = plastic(cS || cT, 0.56, 0.08); return; } // 뿌술 때는 크림 조각을 그대로 두고, 다 바른 시트는 점토도 크림 색으로 빚는다
+      if (fT && fS && (!cT || !cS || cT === cS)) { put(m, toyGeo(scaled(a.shape, a.R + 0.04), hb, Math.min(0.2, hb * 0.45)), plastic(cS || cT, 0.56, 0.08)); hide(t.top); hide(t.side); } }); // 윗면과 옆면 색이 다르면 바른 그대로 둔다
+    if (hidden) pools.smear.mesh.instanceMatrix.needsUpdate = true;
+  }
+  toyOf = toyMat; sheetGeo = (poly, h) => toyGeo(poly, h, Math.min(0.13, h * 0.4)); dress = dressUp;
+  for (const k in pools) pools[k].mesh.material = toyMat(pools[k].mesh.material);
+  function shootToy(o) { /* 저장 이미지용 촬영: 게임 화면과 같은 장면을 세로 화면에 크게, 접시는 케이크에 맞춰 줄이고 그림자는 더 곱게 */
+    guide.visible = false; let Rm = 0.6; for (const a of sheetActs()) Rm = Math.max(Rm, Math.hypot(a.px, a.pz) + a.R); const plateR = Rm * 1.22 + 0.3, top = Math.max(0.6, cakeTop()); // plateR: 화면에 담을 둘레
+    const pr = renderer.getPixelRatio(); renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+    camera.aspect = W / H; camera.setViewOffset(W, H, 0, Math.round((0.5 - o.cy) * H), W, H); camera.updateProjectionMatrix();
+    const kr = camT.r, kp = camT.ph; camT.r = Math.max(plateR * o.fit, (top + plateR * 1.1) * 3.2); camT.ph = 1.0; applyCam(true); syncLines();
+    const th = cam.th, tg = cam.tg.clone(); shadowQ(2048, 8);
+    renderer.render(scene, camera);
+    const c = cv(W, H), cg = c.getContext('2d'); cg.drawImage(canvas, 0, 0);
+    camera.updateMatrixWorld(); const vp = new T.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    const P = (u, v, y = 0) => { const p = new V3(tg.x + Math.cos(th) * u - Math.sin(th) * v, y, tg.z - Math.sin(th) * u - Math.cos(th) * v).applyMatrix4(vp); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+    shadowQ(1024, 4);
+    camT.r = kr; camT.ph = kp; camera.clearViewOffset(); renderer.setPixelRatio(pr); resize(); applyCam(true);
+    { const ci = cg.getImageData(0, 0, W, H), d = ci.data, Sx = o.sat || 1.06; for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; const l = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; d[i] = l + (d[i] - l) * Sx; d[i + 1] = l + (d[i + 1] - l) * Sx; d[i + 2] = l + (d[i + 2] - l) * Sx; } cg.putImageData(ci, 0, 0); } // 색을 조금 더 선명하게
+    return { c, P, plateR, top };
+  }
+  const ready = async () => { try { await Promise.all([document.fonts.load("120px 'OG Renaissance Secret'", '파티세리 빵모닝'), document.fonts.load("700 40px 'SUIT'", '완성도 원본 오늘 내가 만든 나만의 케이크 빵모닝에서 나도 만들기 파티시에 도전하기 0123456789%'), document.fonts.load("600 40px 'SUIT'", '원본'), document.fonts.load("800 40px 'SUIT'", '완성도 0123456789%')]); } catch (e) {} };
+  const seeded = () => { const res = cake.res || {}; let seed = 7; for (const ch of (res.target || res.name || 'cake')) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0; return rnd(seed); };
+  async function card() { /* SNS 에 올리기 좋은 세로 9:16 */
+    await ready(); const c = cv(W, H), g = c.getContext('2d'), res = cake.res || { name: '내가 만든 케이크', score: 0 }, R = seeded();
+    const s = shootToy({ cy: 0.47, fit: 6.4 }), P = s.P, c0 = P(0, 0);
+    wall3(g, W, H, c0[0], c0[1] - 90); bgStars(g);
+    g.drawImage(s.c, 0, 0);
+    const topY = P(0, 0, s.top)[1]; for (const [dx, dy, r] of [[-290, topY - c0[1] + 10, 30], [330, topY - c0[1] + 80, 24], [-360, 90, 20]]) tw4(g, c0[0] + dx + (R() - 0.5) * 40, c0[1] + dy + (R() - 0.5) * 30, r, (R() - 0.5) * 0.4);
+    titleText(g, '파티세리 빵모닝', 540, 260, 940, 200); tw4(g, 986, 120, 24);
+    const ph = realPhoto(res); infoBox(g, res, !res.free && (ph || targetSnap));
+    glossBar(g, 0, 1812, W, 108); g.fillStyle = INKL; g.fillRect(0, 1810, W, 2.5);
+    g.save(); g.font = `800 38px ${SANS}`; g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = INKL; g.lineWidth = 3.5; g.strokeText('빵모닝에서 나도 케이크 만들기', 540, 1880); g.fillStyle = '#ffffff'; g.fillText('빵모닝에서 나도 케이크 만들기', 540, 1880); g.restore();
+    return c;
+  }
+  async function og() { /* 링크 미리보기 1200×630: 왼쪽에 제목과 도전 문구, 오른쪽에 케이크 */
+    await ready(); const s = shootToy({ cy: 0.52, fit: 7.8 }), w = 1200, h = 630, c = cv(w, h), g = c.getContext('2d'), P = s.P;
+    wall3(g, w, h, 880, 330, 520); for (const [x, y, sz, r, a, b] of [[70, 86, 96, -16, PINK, LEMON], [1130, 104, 104, 13, BLUE, PINK], [620, 566, 72, 12, LEMON, PINK], [1152, 524, 62, -12, MINT, PINK]]) gstar(g, x, y, sz, r * Math.PI / 180, a, b);
+    /* 세로로 찍은 케이크에서 접시 둘레만 잘라 오른쪽에 놓는다 */
+    const x0 = P(-s.plateR * 1.12, 0)[0], x1 = P(s.plateR * 1.12, 0)[0], sw = x1 - x0, y0 = P(0, 0, s.top + 1.15)[1] - sw * 0.02, y1 = P(0, -s.plateR * 1.05, 0)[1] + sw * 0.04, sh = y1 - y0, k = Math.min(600 / sh, 640 / sw), dw = Math.round(sw * k), dh = Math.round(sh * k), dx = 880 - dw / 2, dy = (h - dh) / 2 + 6;
+    const cut = cv(w, h), cg = cut.getContext('2d'); cg.imageSmoothingQuality = 'high'; cg.drawImage(s.c, x0, y0, sw, sh, dx, dy, dw, dh);
+    g.drawImage(cut, 0, 0);
+    titleText(g, '파티세리 빵모닝', 360, 290, 520, 134);
+    pill(g, '나도 파티시에 도전하기', 360, 380, 30, { gloss: true, w: 380, lw: 1.5 });
+    tw4(g, 610, 170, 18); tw4(g, 1100, 470, 16); return c;
+  }
+  const star = (a, b) => { const c = cv(220, 220); gstar(c.getContext('2d'), 110, 110, 180, 0, a, b); return c.toDataURL(); }; // 화면 배경에 붙일 반짝이 별
+  return { card, og, star, PINK, BLUE, MINT, LEMON };
+})();
+const cardImage = SHOT.card, ogImage = SHOT.og;
+{ /* 화면 배경에 반짝이 별을 붙인다(가운데 케이크 자리는 비운다) */
+  const bg = $('#bg'); [[8, 31, 76, -16, SHOT.PINK, SHOT.LEMON], [91, 27, 60, 13, SHOT.BLUE, SHOT.PINK], [90, 64, 50, 12, SHOT.MINT, SHOT.PINK], [9, 66, 38, -12, SHOT.LEMON, SHOT.PINK]].forEach(([x, y, sz, r, a, b], i) => { const im = document.createElement('img'); im.className = 'gs'; im.alt = ''; im.src = SHOT.star(a, b); im.style.cssText = `left:${x}%;top:${y}%;--s:${sz}px;--r:${r}deg;--d:${-i * 1.1}s`; bg.appendChild(im); });
 }
-async function ogImage() { // 링크 미리보기: 위에 머리글과 제목, 가운데 케이크, 아래에 도전 문구
-  await fontsReady();
-  const c = document.createElement('canvas'); c.width = 1200; c.height = 630; const g = c.getContext('2d'); paper(g, 1200, 630);
-  g.drawImage(snap(740, 740), 230, 24);
-  eyebrow(g, 600, 46, 26); goldTitle(g, 600, 62, 520);
-  g.font = '34px ShinyarB, serif'; const t = '✦  나도 파티시에 도전하기  ✦', tw = g.measureText(t).width + 76, gr = g.createLinearGradient(600 - tw / 2, 0, 600 + tw / 2, 0); gr.addColorStop(0, '#ffd3e8'); gr.addColorStop(0.52, '#e6dcff'); gr.addColorStop(1, '#cfeaff');
-  pillPath(g, 600 - tw / 2, 540, tw, 64); g.fillStyle = gr; g.fill(); g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.stroke(); g.textAlign = 'center'; g.fillStyle = '#4b2140'; g.fillText(t, 600, 584);
-  return c;
-}
+
 window.__og = ogImage;
 
 /* ───────── 화면 ───────── */
@@ -1244,10 +1579,10 @@ const HINTS = { sheet: '원본 케이크를 보고 모양·맛·크기·높이�
   top: '케이크 위를 누른 채 위치를 잡고 손을 떼면 올라가요.' };
 const FRUITS = ['strawberry', 'blueberry', 'cherry', 'raspberry', 'kiwi', 'orange', 'banana'];
 function setScreen(s) {
-  S.screen = s; hideSheetGhost(); hideTopGhost();
+  S.screen = s; hideSheetGhost(); hideTopGhost(); if (s !== 'home') { $('#floaters').hidden = true; clearInterval(floatT); } setTabs(s === 'home' ? !!S.homeFree : s === 'shared' ? false : !!S.free);
   $('#home').hidden = s !== 'home'; $('#shared').hidden = s !== 'shared'; $('#hud').hidden = s !== 'make' && s !== 'finish';
   $('#panel').hidden = s !== 'make'; $('#finish').hidden = s !== 'finish';
-  $('#undoBtn').hidden = s !== 'make' || S.smash; $('#smashBtn').hidden = s !== 'make' || S.smash; $('#steps').hidden = true; /* 단계 알약은 쓰지 않는다 */ $('#backBtn').hidden = true; /* 뒤로가기는 쓰지 않는다 */ $('#retryBtn').hidden = s !== 'finish'; /* 완성 화면에서는 단계 표시 대신 다시 도전하기 */ $('#peekBtn').hidden = s !== 'make' || S.smash || S.free;
+  $('#undoBtn').hidden = s !== 'make' || S.smash; $('#smashBtn').hidden = s !== 'make' || S.smash; $('#steps').hidden = true; /* 단계 알약은 쓰지 않는다 */ $('#backBtn').hidden = s !== 'make' || S.smash; /* 만들기 화면에서 첫 화면으로 돌아간다 */ $('#retryBtn').hidden = s !== 'finish'; /* 완성 화면에서는 단계 표시 대신 다시 도전하기 */ $('#peekBtn').hidden = s !== 'make' || S.smash || S.free;
   $$('#steps li').forEach((li, i) => li.classList.toggle('on', i === (s === 'finish' ? 1 : 0)));
   if (s === 'make') renderPanel(); else $('#hint').textContent = s === 'finish' ? '케이크를 돌려 마음에 드는 각도를 잡은 뒤 저장하세요.' : '';
   $$('[data-slice]').forEach(b => b.classList.toggle('on', (b.dataset.slice === '1') === S.slice));
@@ -1266,7 +1601,6 @@ function renderPanel() {
   const sl = (id, label, min, max, step, val) => `<label for="${id}"><span>${label} <b id="${id}V">${(+val).toFixed(2)}</b></span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
   let body = '';
   if (S.tab === 'sheet') body = `<div class="scroll">${Object.keys(SHAPES).map(k => `<button class="chip${k === S.sheet.shape ? ' on' : ''}" data-shape="${k}">${SHAPES[k].n}</button>`).join('')}</div>
-    <div class="scroll">${Object.keys(FLAVORS).map(k => `<button class="chip${k === S.sheet.fl ? ' on' : ''}" data-fl="${k}"><i class="sw" style="width:18px;height:18px;background:${FLAVORS[k][1]}"></i>${FLAVORS[k][0]}</button>`).join('')}</div>
     <div class="sliders">${sl('sR', '크기', 0.15, 1.8, 0.05, S.sheet.R)}${sl('sH', '높이', 0.1, 0.9, 0.05, S.sheet.h)}</div>
     <div class="btns"><button class="pri" id="stackBtn">이 시트 쌓기</button></div>`;
   else if (S.tab === 'pipe') body = `<div class="scroll">${Object.keys(TIPS).map(k => `<button class="chip${k === S.tip ? ' on' : ''}" data-tip="${k}">${TIPS[k].n} 깍지</button>`).join('')}</div>${colors}
@@ -1284,6 +1618,7 @@ function renderPanel() {
 const FREE_NAME = '나만의 케이크';
 $('#nameIn').addEventListener('input', e => { if (cake.res && cake.res.free) { cake.res.name = e.target.value.trim().slice(0, 20) || FREE_NAME; prepShare(); } });
 $('#nameIn').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+$('#msgIn').addEventListener('input', e => { if (cake.res && cake.res.free) { cake.msg = e.target.value.replace(/\s+/g, ' ').slice(0, 40); prepShare(); } });
 $('#panel').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (b.id === 'retryMake') { startMaking(); return; }
@@ -1291,8 +1626,8 @@ $('#panel').addEventListener('click', e => {
   if (b.id === 'stackBtn') { hideSheetGhost(); if (!busy) placeSheet(0, 0); return; }
   if (b.id === 'nextBtn') {
     if (!sheetActs().length) return toast('시트를 한 장 이상 쌓아 주세요');
-    const fr = S.free; for (const [id, h] of [['#resRow', fr], ['#resScoreP', fr], ['#resName', fr], ['#resBrandP', fr], ['#resNote', fr], ['#nameF', !fr], ['#realLink', fr], ['#realBtn', !fr]]) $(id).hidden = h;
-    if (fr) { cake.res = { name: (cake.res && cake.res.name) || FREE_NAME, brand: '', score: 0, free: true }; $('#nameIn').value = cake.res.name === FREE_NAME ? '' : cake.res.name; prepShare(); setScreen('finish'); fit(true); return; }
+    const fr = S.free; for (const [id, h] of [['#resRow', fr], ['#resScoreP', fr], ['#resName', fr], ['#resBrandP', fr], ['#resNote', fr], ['#nameF', !fr], ['#msgF', !fr], ['#realLink', fr], ['#realBtn', !fr]]) $(id).hidden = h;
+    if (fr) { cake.res = { name: (cake.res && cake.res.name) || FREE_NAME, brand: '', score: 0, free: true }; $('#nameIn').value = cake.res.name === FREE_NAME ? '' : cake.res.name; $('#msgIn').value = cake.msg || ''; prepShare(); setScreen('finish'); fit(true); return; }
     { const [tb, tn] = splitName(target.name), r = cake.res = scoreCake(cake, target.cake, tn); r.brand = tb; r.target = target.name; $('#resScore').textContent = r.score + '%'; $('#resName').textContent = r.name; $('#resBrand').textContent = tb; $('#resNote').textContent = r.note;
       { const rp = REAL[target.name]; $('#realImg').src = rp || $('#peekImg').src; $('#realImg').alt = rp ? tn + ' 실제 사진' : tn + ' 원본 그림'; $('#realName').textContent = tn; $('#realNote').textContent = tb; }
       prepShare(); setScreen('finish'); fit(true); }
@@ -1365,10 +1700,15 @@ const REAL = {"팻어케이크 딸기생크림": "real/01.jpg", "카케야 이�
 const IN_APP = /bbangmorning/i.test(navigator.userAgent) || !!window.flutter_inappwebview || !!window.BbangMorning;
 let target = null, exIdx = -1, targetSnap = null, sharedTarget = '';
 function pickTarget() { let i; do i = Math.floor(Math.random() * PRESETS.length); while (i === exIdx); exIdx = i; target = { name: PRESETS[i][0], cake: cakeOf(i) }; }
+function tight(c, size) { /* 케이크가 그려진 부분만 잘라 여백 없이 정사각형에 담는다 */
+  const g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) if (d[(y * c.width + x) * 4 + 3] > 60) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 <= x0) return c; const side = Math.max(x1 - x0, y1 - y0) * 1.1, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, o = document.createElement('canvas'); o.width = o.height = size;
+  o.getContext('2d').drawImage(c, cx - side / 2, cy - side / 2, side, side, 0, 0, size, size); return o; }
 function startMaking() {
   if (!target) pickTarget(); SM = null; S.smash = false;
   slideX = 0; cakeGroup.position.set(0, 0, 0);
-  S.slice = false; S.peek = false; setCake(target.cake); targetSnap = snap(440, 440); $('#peekImg').src = $('#resImg').src = targetSnap.toDataURL('image/png'); // 예시 미리보기
+  S.slice = false; S.peek = false; setCake(target.cake); targetSnap = tight(snap(560, 560), 440); $('#peekImg').src = $('#resImg').src = targetSnap.toDataURL('image/png'); // 예시 미리보기
   myCake = { actions: [], msg: '' }; S.phase = 'stack'; S.tab = 'sheet'; S.spatMode = 'spread'; setCake(myCake); setScreen('make');
 }
 function endPeek() { if (!S.peek) return; S.peek = false; cake = myCake; rebuild(); fit(); $('#peekBtn').classList.remove('on'); $('#peekBtn').setAttribute('aria-pressed', 'false'); }
@@ -1385,7 +1725,26 @@ $('#startBtn').onclick = () => { S.free = false; startMaking(); }; $('#freeBtn')
 function showTarget() { if (exIdx < 0) exIdx = Math.floor(Math.random() * PRESETS.length); target = { name: PRESETS[exIdx][0], cake: cakeOf(exIdx) }; setCake(target.cake); { const [b, n] = splitName(target.name); $('#exName').textContent = n; $('#exBrand').textContent = b; } }
 function stepTarget(d) { if (S.screen !== 'home') return; exIdx = (exIdx + d + PRESETS.length) % PRESETS.length; showTarget(); slideX = d * 5; } // 새 케이크는 넘긴 반대쪽에서 들어온다
 $('#exPrev').onclick = () => stepTarget(-1); $('#exNext').onclick = () => stepTarget(1);
-function goHome() { SM = null; S.smash = false; S.free = false; S.slice = false; S.peek = false; setScreen('home'); showTarget(); }
+function goHome(free) { SM = null; S.smash = false; S.free = false; S.slice = false; S.peek = false; S.homeFree = !!free; setScreen('home'); showFloaters(!!free); if (free) setCake({ actions: [], msg: '' }); else showTarget(); }
+function setTabs(free) { for (const [id, on] of [['#tabCopy', !free], ['#tabFree', free]]) { $(id).classList.toggle('on', on); $(id).setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  for (const [id, h] of [['#subCopy', free], ['#subFree', !free], ['#stepsFree', !free], ['#home .pick', free], ['#startBtn', free], ['#freeBtn', !free]]) $(id).hidden = h; }
+let floatImgs = null;
+function makeFloaters() { /* 다른 사람들이 만든 케이크(예시 케이크)를 작은 그림으로 한 번만 찍어 둔다 */
+  if (floatImgs) return floatImgs; const idx = [...PRESETS.keys()].sort(() => Math.random() - 0.5).slice(0, 7);
+  floatImgs = idx.map(i => { setCake(cakeOf(i)); return tight(snap(900, 900), 720).toDataURL('image/png'); }); return floatImgs; }
+let floatT = 0;
+const FC_MSGS = [['생일 축하 케이크', '생일 축하해!<br>나이는 내가 먹어줄게'], ['1주년 케이크', '나랑 1년 버텨줘서<br>고마워, 계속 버텨줘'], ['고마워 케이크', '말로 하긴 쑥스러워서<br>케이크로 대신할게'], ['합격 축하 케이크', '합격 축하해!<br>밥은 이제 네가 사'], ['월요일 케이크', '이번 주도 버틴 너<br>칼로리는 0이야'], ['엄마 케이크', '엄마 사랑해<br>잔소리는 조금만 해줘'], ['다이어트 케이크', '다이어트는 내일부터<br>오늘은 이거 먹자']]; /* 받는 사람에게 보이는 카드 예시: 케이크가 바뀔 때 같이 바뀐다 */
+function showFloaters(on) { /* 왼쪽 칸에 사람들이 만든 케이크를 하나씩 번갈아 보여 준다 */
+  const box = $('#floaters'), wrap = box.querySelector('.fc-cakes'); box.hidden = !on; clearInterval(floatT); if (!on) return;
+  if (!wrap.childElementCount) makeFloaters().forEach(src => { const im = document.createElement('img'); im.src = src; im.alt = ''; wrap.appendChild(im); });
+  const ims = [...wrap.children], card = box.querySelector('.fc-card'); let k = 0; ims.forEach((im, i) => im.classList.toggle('on', i === 0));
+  const say = i => { const [n, m] = FC_MSGS[i % FC_MSGS.length]; card.querySelector('.fc-name').textContent = n; card.querySelector('.fc-msg').innerHTML = m; }; say(0);
+  floatT = setInterval(() => { ims[k].classList.remove('on'); k = (k + 1) % ims.length; ims[k].classList.add('on'); card.classList.add('swap'); setTimeout(() => { say(k); card.classList.remove('swap'); }, 450); }, 3400);
+  setCake({ actions: [], msg: '' }); }
+function showShowcase() { /* 나만의 케이크 첫 화면에 놓는 본보기 케이크 */
+  setCake(builder('').sheet('circle', 'strawberry', 1.05, 0.62).frost('#ffd6e4').ring('star', '#fffaf0', 0, 0.8, 0.26, 0.15).tops('strawberry', 0, 0.42, 5, 1.0).top('cherry', 0, 0, 0, 1.6).c); }
+$('#tabCopy').onclick = () => { if (!busy) { endPeek(); goHome(false); } };
+$('#tabFree').onclick = () => { if (!busy) { endPeek(); goHome(true); } };
 document.addEventListener('click', e => { const b = e.target.closest('[data-slice]'); if (b) setSlice(b.dataset.slice === '1'); });
 
 /* 저장·공유 */
@@ -1396,7 +1755,7 @@ function openModal(html) { $('#modalBody').innerHTML = html; $('#modal').hidden 
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('[data-close]')) $('#modal').hidden = true; });
 $('#saveBtn').onclick = async () => {
   const c = await cardImage(), url = c.toDataURL('image/png');
-  openModal(`<h2>이세계 케이크</h2><img src="${url}" alt="완성한 케이크 이미지"><p class="note" id="saveNote">이미지를 길게 눌러서 저장할 수 있어요</p><div class="btns"><button class="pri" id="dlBtn">기기에 저장</button><button data-close="1">닫기</button></div>`);
+  openModal(`<img src="${url}" alt="완성한 케이크 이미지"><p class="note" id="saveNote">이미지를 길게 눌러서 저장할 수 있어요</p><div class="btns"><button class="pri" id="dlBtn">기기에 저장</button><button data-close="1">닫기</button></div>`);
   $('#dlBtn').onclick = async () => {
     const blob = await new Promise(r => c.toBlob(r, 'image/png')), name = 'bbangmorning-cake.png', dl = await getDownloads();
     if (dl) { try { await dl.save({ filename: name, data: blob }); toast('저장했어요'); } catch (err) { $('#saveNote').textContent = err && err.code === 'declined' ? '저장을 취소했어요.' : '여기서는 바로 저장할 수 없어요. 이미지를 길게 눌러서 저장할 수 있어요'; } }
@@ -1450,7 +1809,7 @@ function showShared(c) { S.slice = false; sharedTarget = c.res && c.res.target |
 /* ───────── 뿌수기 ─────────
    케이크는 한 덩어리 그대로 둔다. 손이 닿은 둘레의 시트 점·크림·토핑을 같은 식으로 옮겨서, 점토를 누르듯 눌린 자리가 불규칙하게 찌그러진다. */
 let SM = null;
-function placeUndo() { const p = $('#panel'); if (!p.hidden) $('#undoBtn').style.bottom = (p.offsetHeight + 10) + 'px'; }
+function placeUndo() { const p = $('#panel'); if (!p.hidden) $('#undoBtn').style.bottom = (p.offsetHeight + $('#tabbar').offsetHeight + 10) + 'px'; }
 new ResizeObserver(placeUndo).observe($('#panel'));
 function clayGeo(shape, R, h) { // 눌러 빚을 수 있게 점을 촘촘히 넣은 시트(옆면은 층층이, 윗면은 안쪽으로 겹겹이)
   let ring = resample(scaled(shape, R), 0.07).map(q => [q[0], q[1]]); const n = ring.length;
@@ -1471,7 +1830,7 @@ function enterSmash() { // 케이크를 한 덩어리 그대로 두고, 눌린 �
   for (const m of [...dyn.children]) { const a = m.userData.act; if (!a) continue;
     if (a.t === 't') { tops.push({ m, s0: a.s, sy: 1 }); continue; }
     if (a.t !== 'h') continue;
-    const main = sheetMeshes.includes(m), g = clayGeo(a.shape, main ? a.R : a.R * 0.97, main ? a.h : a.gap + 0.01), nm = new T.Mesh(g, m.material);
+    const main = sheetMeshes.includes(m), g = clayGeo(a.shape, main ? a.R : a.R * 0.97, main ? a.h : a.gap + 0.01), nm = new T.Mesh(g, m.userData.ccMat || m.material);
     nm.userData.own = true; nm.position.copy(m.position); dyn.remove(m); m.geometry.dispose(); dyn.add(nm); meshes.push(nm); }
   for (const a of cake.actions) if (a.t === 's') for (const p of a.pts) if (!p.dead) pts.push([p, a.tip === 'smear']);
   sheetMeshes = []; SM = { meshes, tops, pts, last: null, seed: Math.random() * 9 };
