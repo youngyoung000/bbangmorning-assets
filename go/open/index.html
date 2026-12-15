@@ -131,9 +131,18 @@
   $('open-app').addEventListener('click', openApp);
 
   if (!route) {
-    // 대상이 없거나 형식이 틀린 링크: 스토어 안내만.
-    setStatus('빵모닝 앱에서 만나요.');
+    // 대상이 없거나 형식이 틀린 링크: 앱 받기 링크로 쓴다.
+    // 휴대폰이면 맞는 스토어로 바로 보내고(?noauto 면 버튼만), PC 는 버튼만 보여 준다.
     $('open-app').hidden = true;
+    if (auto && (isIOS || isAndroid)) {
+      setStatus('스토어로 이동하는 중이에요…');
+      $('foot').textContent = '이동하지 않으면 위 버튼을 눌러 주세요.';
+      G.trackRedirect(isIOS ? 'app_store' : 'play_store', extra, function () {
+        location.href = isIOS ? IOS_STORE : AOS_STORE;
+      });
+    } else {
+      setStatus('빵모닝 앱에서 만나요.');
+    }
   } else if (!isIOS && !isAndroid) {
     setStatus('휴대폰의 빵모닝 앱에서 열 수 있어요.');
     $('open-app').hidden = true;
