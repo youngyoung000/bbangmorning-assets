@@ -326,9 +326,10 @@ input[type=range]{accent-color:var(--accent)}
 .overlay{padding-bottom:calc(var(--tabh) + 18px)}
 .fab{bottom:calc(var(--tabh) + 260px)}
 #modal{z-index:6}
-/* 진짜 케이크 선물하기: 아래 두 버튼보다 한 단계 낮은 글자 링크 */
-#finish .realbtn{min-height:0;background:none;border:0;padding:4px 0;color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;align-self:center}
-#finish .realbtn:active{opacity:.6}
+/* 지금 선물 가능한 케이크 보러가기: 완성 서랍 바로 위에 뜨는 CTA */
+#realBtn{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + var(--finh,0px) + 12px);width:max-content;max-width:calc(100% - 32px);font-size:16px;padding:13px 24px;gap:6px;white-space:nowrap;text-decoration:none;min-width:0}
+#realBtn[hidden]{display:none}
+#app.kb #realBtn{visibility:hidden}
 .namef textarea{font:inherit;font-weight:500;font-size:16px;letter-spacing:0;color:var(--ink);background:#fff;border:1.2px solid var(--line);border-radius:18px;padding:10px 16px;resize:none;width:100%;box-sizing:border-box}
 .namef textarea:focus{outline:3px solid var(--accent);outline-offset:1px}
 #startBtn,#freeBtn{width:100%;padding-inline:20px}
@@ -425,16 +426,16 @@ body{position:fixed;inset:0;width:100%}
   <div id="finish" class="drawer gut" hidden>
     <div class="field"><div class="resrow" id="resRow"><img id="resImg" alt="원본 케이크" width="88" height="88" draggable="false"><div class="resinfo"><p class="score" id="resScoreP">완성도 <b id="resScore">0%</b></p><p class="cname" id="resName"></p><p style="margin:0" id="resBrandP"><span class="brand" id="resBrand"></span></p></div></div><p class="note" id="resNote"></p><label class="namef" id="nameF" hidden><span>케이크 이름</span><input id="nameIn" type="text" maxlength="20" placeholder="이름을 지어 주세요" autocomplete="off" enterkeyhint="done"></label><label class="namef" id="msgF" hidden><span>선물 메시지</span><textarea id="msgIn" rows="2" maxlength="40" placeholder="케이크와 함께 전할 말을 적어 주세요"></textarea></label></div>
     <a class="real" id="realLink" href="https://event.bbangmorning.com/events/xmas-cake/" target="_blank" rel="noopener">
-      <img id="realImg" alt="" width="72" height="72"><span class="rt"><b id="realName"></b><span class="rn" id="realNote"></span></span><span class="go">보러가기 ›</span>
+      <img id="realImg" alt="" width="72" height="72"><span class="rt"><b id="realName"></b><span class="rn" id="realNote"></span></span><span class="go">크리스마스 케이크 모아보기 ›</span>
     </a>
-    <a class="realbtn" id="realBtn" href="https://event.bbangmorning.com/events/xmas-cake/" target="_blank" rel="noopener" hidden><span aria-hidden="true" style="margin-right:5px">🎁</span>진짜 케이크 선물하기 ›</a>
     <div class="btns">
-      <button id="saveBtn" class="pri">내 케이크 저장</button>
-      <button id="linkBtn">내 케이크 자랑하기</button>
+      <button id="saveBtn" class="pri">이미지로 자랑하기</button>
+      <button id="linkBtn">링크로 자랑하기</button>
     </div>
   </div>
 
-  <nav id="tabbar" aria-label="만들기 메뉴"><button id="tabCopy" class="on" aria-pressed="true"><span aria-hidden="true">🍰</span>케이크 따라 만들기</button><button id="tabFree" aria-pressed="false"><span aria-hidden="true">🎁</span>나만의 케이크 만들기</button></nav>
+  <a class="cta realcta" id="realBtn" href="https://event.bbangmorning.com/events/xmas-cake/" target="_blank" rel="noopener" hidden><span aria-hidden="true">🎁</span>지금 선물 가능한 케이크 보러가기</a>
+  <nav id="tabbar" aria-label="만들기 메뉴"><button id="tabCopy" class="on" aria-pressed="true"><span aria-hidden="true">🍰</span>케이크 따라 만들기</button><button id="tabFree" aria-pressed="false"><span aria-hidden="true">🎁</span>케이크 만들어 선물하기</button></nav>
   <div id="modal" class="gut" hidden><div class="sheet" id="modalBody"></div></div>
   <div id="toast" hidden></div>
 </div>
@@ -968,7 +969,7 @@ function zoom(f) { camT.r = clamp(camT.r * f, 2.5, 60); }
 function resize() {
   const w = app.clientWidth, h = app.clientHeight; if (!w || !h) return;
   renderer.setSize(w, h, false); camera.aspect = w / h;
-  const dr = ['#panel', '#finish'].map($).find(e => !e.hidden), bottom = (S.screen === 'make' ? 250 : dr ? dr.offsetHeight : 120) + ($('#tabbar') ? $('#tabbar').offsetHeight : 0), /* 만드는 동안은 탭을 바꿔도 케이크가 움직이지 않게 고정값 */ top = S.screen === 'make' ? 110 : 150;
+  const dr = ['#panel', '#finish'].map($).find(e => !e.hidden), bottom = (S.screen === 'make' ? 250 : dr ? dr.offsetHeight : 120) + ($('#tabbar') ? $('#tabbar').offsetHeight : 0) + ($('#realBtn').hidden ? 0 : 66), /* 만드는 동안은 탭을 바꿔도 케이크가 움직이지 않게 고정값 */ top = S.screen === 'make' ? 110 : 150;
   camera.setViewOffset(w, h, 0, Math.round((bottom - top) / 2), w, h); camera.updateProjectionMatrix(); if (w !== lastFitW) { lastFitW = w; fit(); } /* 주소창이 접히는 등 높이만 바뀔 때는 사용자가 맞춘 확대·각도를 그대로 둔다 */
 }
 let lastFitW = 0;
@@ -1147,7 +1148,7 @@ function showSheetGhost() { // 고르는 중인 시트를 반투명하게 올려
   { const pts = resample(scaled(S.sheet.shape, S.sheet.R), 0.05).map(q => new V3(q[0] - q[2] * 0.03, S.sheet.h + 0.004, q[1] - q[3] * 0.03)); // 윗면이 어디인지 알 수 있게 테두리 선
     const l = new T.LineLoop(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: 0xff4701 })); l.userData.tmp = true; sheetGhost.add(l); }
   sheetGhost.position.copy(b.tc); sheetGhost.quaternion.copy(b.quat); sheetGhost.raycast = () => {}; cakeGroup.add(sheetGhost);
-  sheetGhostT = setTimeout(hideSheetGhost, 2600);
+  if (sheetActs().length) sheetGhostT = setTimeout(hideSheetGhost, 2600); // 아직 한 장도 안 쌓았으면 쌓을 때까지 계속 보여 준다
 }
 function hideSheetGhost() { clearTimeout(sheetGhostT); if (!sheetGhost) return; cakeGroup.remove(sheetGhost); for (const c of sheetGhost.children) { c.geometry.dispose(); c.material.dispose(); } sheetGhost.geometry.dispose(); sheetGhost.material.dispose(); sheetGhost = null; }
 let topPrev = null, topPrevT = 0;
@@ -1633,7 +1634,7 @@ const FRUITS = ['strawberry', 'blueberry', 'cherry', 'raspberry', 'kiwi', 'orang
 function setScreen(s) {
   S.screen = s; $('#tabbar').hidden = s === 'shared'; app.classList.toggle('notab', s === 'shared'); /* 공유 링크로 들어온 화면에는 하단 탭을 두지 않는다 */ hideSheetGhost(); hideTopGhost(); if (s !== 'home') { $('#floaters').hidden = true; clearInterval(floatT); } setTabs(s === 'home' ? !!S.homeFree : s === 'shared' ? false : !!S.free);
   $('#home').hidden = s !== 'home'; $('#shared').hidden = s !== 'shared'; $('#hud').hidden = s !== 'make' && s !== 'finish';
-  $('#panel').hidden = s !== 'make'; $('#finish').hidden = s !== 'finish';
+  $('#panel').hidden = s !== 'make'; $('#finish').hidden = s !== 'finish'; $('#realBtn').hidden = !(s === 'finish' && S.free);
   $('#undoBtn').hidden = s !== 'make' || S.smash; $('#smashBtn').hidden = s !== 'make' || S.smash; $('#steps').hidden = true; /* 단계 알약은 쓰지 않는다 */ $('#backBtn').hidden = s !== 'make' || S.smash; /* 만들기 화면에서 첫 화면으로 돌아간다 */ $('#retryBtn').hidden = s !== 'finish'; /* 완성 화면에서는 단계 표시 대신 다시 도전하기 */ $('#peekBtn').hidden = s !== 'make' || S.smash || S.free;
   $$('#steps li').forEach((li, i) => li.classList.toggle('on', i === (s === 'finish' ? 1 : 0)));
   if (s === 'make') renderPanel(); else $('#hint').textContent = s === 'finish' ? '케이크를 돌려 마음에 드는 각도를 잡은 뒤 저장하세요.' : '';
@@ -1690,6 +1691,7 @@ $('#panel').addEventListener('click', e => {
   if (b.id === 'nextBtn') {
     if (!sheetActs().length) return toast('시트를 한 장 이상 쌓아 주세요');
     const fr = S.free; for (const [id, h] of [['#resRow', fr], ['#resScoreP', fr], ['#resName', fr], ['#resBrandP', fr], ['#resNote', fr], ['#nameF', !fr], ['#msgF', !fr], ['#realLink', fr], ['#realBtn', !fr]]) $(id).hidden = h;
+    $('#saveBtn').textContent = fr ? '이미지로 선물하기' : '이미지로 자랑하기'; $('#linkBtn').textContent = fr ? '링크로 선물하기' : '링크로 자랑하기';
     if (fr) { cake.res = { name: (cake.res && cake.res.name) || FREE_NAME, brand: '', score: 0, free: true }; $('#nameIn').value = cake.res.name === FREE_NAME ? '' : cake.res.name; $('#msgIn').value = cake.msg || ''; prepShare(); setScreen('finish'); fit(true); return; }
     { const [tb, tn] = splitName(target.name), r = cake.res = scoreCake(cake, target.cake, tn); r.brand = tb; r.target = target.name; $('#resScore').textContent = r.score + '%'; $('#resName').textContent = r.name; $('#resBrand').textContent = tb; $('#resNote').textContent = r.note;
       { const rp = REAL[target.name]; $('#realImg').src = rp || $('#peekImg').src; $('#realImg').alt = rp ? tn + ' 실제 사진' : tn + ' 원본 그림'; $('#realName').textContent = tn; $('#realNote').textContent = tb; }
@@ -1760,8 +1762,13 @@ const REAL = {"팻어케이크 딸기생크림": "real/01.jpg", "카케야 이�
 { /* 같은 빵집·호텔이 연달아 나오지 않게 예시 순서를 섞는다 */ const br = p => splitName(p[0])[0];
   for (let t = 0; t < 400; t++) { for (let i = PRESETS.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [PRESETS[i], PRESETS[j]] = [PRESETS[j], PRESETS[i]]; }
     if (PRESETS.every((p, i) => br(p) !== br(PRESETS[(i + 1) % PRESETS.length]))) break; } }
+const FIRST_CAKE = '성심당 딸기시루'; // 첫 화면은 늘 딸기시루부터
 const IN_APP = /bbangmorning/i.test(navigator.userAgent) || !!window.flutter_inappwebview || !!window.BbangMorning;
-let target = null, exIdx = -1, targetSnap = null, sharedTarget = '', sharedFree = false;
+{ /* 실제 케이크 보러가기만 앱으로: 웹에서는 스마트링크(/go/xmas-cake/)가 앱을 열고, 앱 안에서는 예약 케이크 페이지를 바로 연다 */
+  const u = IN_APP ? 'https://event.bbangmorning.com/events/xmas-cake/' : 'https://event.bbangmorning.com/go/xmas-cake/?utm_source=cake_game&utm_medium=web&utm_campaign=xmas_cake';
+  for (const id of ['#realLink', '#realBtn']) $(id).href = u;
+  if (window.ResizeObserver) new ResizeObserver(() => document.getElementById('app').style.setProperty('--finh', $('#finish').offsetHeight + 'px')).observe($('#finish')); }
+let target = null, exIdx = Math.max(-1, PRESETS.findIndex(p => p[0] === FIRST_CAKE)), targetSnap = null, sharedTarget = '', sharedFree = false;
 function pickTarget() { let i; do i = Math.floor(Math.random() * PRESETS.length); while (i === exIdx); exIdx = i; target = { name: PRESETS[i][0], cake: cakeOf(i) }; }
 function tight(c, size) { /* 케이크가 그려진 부분만 잘라 여백 없이 정사각형에 담는다 */
   const g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
@@ -1773,6 +1780,7 @@ function startMaking() {
   slideX = 0; cakeGroup.position.set(0, 0, 0);
   S.slice = false; S.peek = false; setCake(target.cake); targetSnap = tight(snap(560, 560), 440); $('#peekImg').src = $('#resImg').src = targetSnap.toDataURL('image/png'); // 예시 미리보기
   myCake = { actions: [], msg: '' }; S.phase = 'stack'; S.tab = 'sheet'; S.spatMode = 'spread'; setCake(myCake); setScreen('make');
+  showSheetGhost(); // 처음부터 골라져 있는 시트(원형)를 바로 미리 보여 준다
 }
 function endPeek() { if (!S.peek) return; S.peek = false; cake = myCake; rebuild(); fit(); $('#peekBtn').classList.remove('on'); $('#peekBtn').setAttribute('aria-pressed', 'false'); }
 { const pb = $('#peekBtn'); // 누르고 있는 동안만 예시를 보여 주고, 떼면 내 케이크로 돌아온다
@@ -1784,7 +1792,6 @@ function endPeek() { if (!S.peek) return; S.peek = false; cake = myCake; rebuild
   pb.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) pb.dispatchEvent(new PointerEvent('pointerdown')); }); pb.addEventListener('keyup', up); }
 function recipe() { return splitName(target.name)[1] + '\n손을 떼면 내 케이크로 돌아가요.'; }
 $('#startBtn').onclick = () => { S.free = false; startMaking(); }; $('#freeBtn').onclick = () => { S.free = true; startMaking(); }; $('#againBtn').onclick = () => { /* 따라 만든 케이크는 같은 케이크의 '따라 만들기'로, 선물 케이크는 '나만의 케이크 만들기'로 보낸다 */
-  if (location.hostname === 'event.bbangmorning.com' && !IN_APP) { location.href = '/go/cake/' + (sharedFree ? '#g=1' : sharedTarget ? '#t=' + encodeURIComponent(sharedTarget) : ''); return; } /* 웹에서는 앱으로 보낸다. 주소에는 도전할 케이크 이름(또는 선물 표시)만 싣는다 */
   if (sharedFree) { goHome(true); return; } const i = sharedTarget ? PRESETS.findIndex(p => p[0] === sharedTarget) : -1; exIdx = i >= 0 ? i : Math.floor(Math.random() * PRESETS.length); goHome(); };
 function showTarget() { if (exIdx < 0) exIdx = Math.floor(Math.random() * PRESETS.length); target = { name: PRESETS[exIdx][0], cake: cakeOf(exIdx) }; setCake(target.cake); { const [b, n] = splitName(target.name); $('#exName').textContent = n; $('#exBrand').textContent = b; } }
 function stepTarget(d) { if (S.screen !== 'home') return; exIdx = (exIdx + d + PRESETS.length) % PRESETS.length; showTarget(); slideX = d * 5; } // 새 케이크는 넘긴 반대쪽에서 들어온다
@@ -1819,7 +1826,7 @@ function openModal(html) { $('#modalBody').innerHTML = html; $('#modal').hidden 
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('[data-close]')) $('#modal').hidden = true; });
 $('#saveBtn').onclick = async () => {
   const c = await cardImage(), url = c.toDataURL('image/png');
-  openModal(`<img src="${url}" alt="완성한 케이크 이미지"><p class="note" id="saveNote">이미지를 길게 눌러서 저장할 수 있어요</p><div class="btns"><button class="pri" id="dlBtn">기기에 저장</button><button data-close="1">닫기</button></div>`);
+  openModal(`<img src="${url}" alt="완성한 케이크 이미지"><p class="note" id="saveNote">이미지를 길게 눌러서 저장할 수 있어요</p><div class="btns"><button class="pri" id="dlBtn">이미지 저장</button><button data-close="1">닫기</button></div>`);
   const blobP = new Promise(r => c.toBlob(r, 'image/png')), name = 'bbangmorning-cake.png'; /* 누르기 전에 미리 만들어 둔다: 아이폰은 누른 직후에만 저장 창을 열어 준다 */
   const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), ANDROID_APP = IN_APP && /Android/i.test(navigator.userAgent);
   const note = t => { $('#saveNote').textContent = t; };
@@ -1843,6 +1850,7 @@ function copyOld(t) { try { const ta = document.createElement('textarea'); ta.va
 const DEV_API = /^(localhost|127\.)/.test(location.hostname) ? new URLSearchParams(location.search).get('api') : ''; /* 로컬 개발에서만 ?api= 로 시험 서버 지정 */
 const SHARE_API = DEV_API || 'https://api.bbangmorning.com/api/cake-shares', SHARE_ON = location.hostname === 'event.bbangmorning.com' || !!DEV_API, shortCache = new Map();
 const track = (n, q) => { try { if (window.gtag) window.gtag('event', n, Object.assign({ page: 'cake-maker', in_app: IN_APP ? '1' : '0', transport_type: 'beacon' }, q)); } catch (e) {} };
+for (const [id, from] of [['#realLink', 'copy'], ['#realBtn', 'gift']]) $(id).addEventListener('click', () => track('cake_real_cake_click', { from })); // 실제 케이크 보러가기(앱 연결) 누름
 /* 링크 미리보기 썸네일: 이 케이크·이 종류(c 따라 만들기 / gift 선물) 전용 1200×630 JPEG(200KB 이하, data: 접두 없는 base64). 완성 화면에서 미리 그려 둔다 */
 const shareKind = () => (cake.res && cake.res.free ? 'gift' : 'c'), thumbCache = new Map(); let thumbT = 0;
 function thumbFor(code) { const k = shareKind() + code; if (!thumbCache.has(k)) { const kind = shareKind();
@@ -1877,7 +1885,7 @@ $('#linkBtn').onclick = async () => { /* 모달 없이 바로 복사한다. 긴 
   const link = await job, n = code.length;
   if (SHARE_ON) track('cake_share_link_create', { link_type: res.link ? res.type || 'short' : 'long_fallback', preview_image: res.img || 'none', share_kind: shareKind(), fallback_reason: res.reason, code_length_bucket: n < 10000 ? '<10k' : n < 20000 ? '10-20k' : n < 40000 ? '20-40k' : '>=40k' });
   if (ok) return toast('링크를 복사했어요.');
-  openModal(`<h2>내 케이크 자랑하기</h2><p class="note">여기서는 바로 복사할 수 없어요. 아래 링크를 길게 눌러 복사해 주세요.</p><input class="link" id="linkOut" readonly value="${esc(link)}" aria-label="공유 링크"><div class="btns"><button data-close="1">닫기</button></div>`); $('#linkOut').select();
+  openModal(`<h2>${esc($('#linkBtn').textContent)}</h2><p class="note">여기서는 바로 복사할 수 없어요. 아래 링크를 길게 눌러 복사해 주세요.</p><input class="link" id="linkOut" readonly value="${esc(link)}" aria-label="공유 링크"><div class="btns"><button data-close="1">닫기</button></div>`); $('#linkOut').select();
 };
 async function openShort(id) { /* ?s=<id> 로 들어온 경우: 서버에서 케이크 코드를 받아 온다 */
   let result = 'network';
