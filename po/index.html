@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>빵모닝 앱 받기</title>
+<meta property="og:title" content="빵모닝 앱 받기">
+<meta property="og:description" content="빵모닝 앱에서 빵집과 빵력장터 상품을 만나 보세요">
+<script>
+// PO 계정 프로필용 짧은 주소. 출처 값을 붙여 앱 받기 페이지(/go/open/)로 넘긴다.
+// 주소에 utm_ 값이 직접 붙어 있으면 그 값을 그대로 쓴다.
+(function () {
+  var q = location.search && /utm_campaign=/.test(location.search)
+    ? location.search
+    : '?utm_source=instagram&utm_medium=social&utm_campaign=202612_po_persona-bio&utm_content=bio';
+  location.replace('/go/open/' + q);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/go/open/?utm_source=instagram&utm_medium=social&utm_campaign=202612_po_persona-bio&utm_content=bio"></noscript>
+</head>
+<body>
+<p><a href="/go/open/?utm_source=instagram&utm_medium=social&utm_campaign=202612_po_persona-bio&utm_content=bio">빵모닝 앱 받기</a></p>
+</body>
+</html>
