@@ -430,7 +430,7 @@ body{position:fixed;inset:0;width:100%}
       <img id="realImg" alt="" width="72" height="72"><span class="rt"><b id="realName"></b><span class="rn" id="realNote"></span></span><span class="go">크리스마스 케이크 모아보기 ›</span>
     </a>
     <div class="btns">
-      <button id="saveBtn" class="pri">이미지로 자랑하기</button>
+      <button id="saveBtn">이미지로 자랑하기</button>
       <button id="linkBtn">링크로 자랑하기</button>
     </div>
   </div>
@@ -1692,7 +1692,7 @@ $('#panel').addEventListener('click', e => {
   if (b.id === 'nextBtn') {
     if (!sheetActs().length) return toast('시트를 한 장 이상 쌓아 주세요');
     const fr = S.free; for (const [id, h] of [['#resRow', fr], ['#resScoreP', fr], ['#resName', fr], ['#resBrandP', fr], ['#resNote', fr], ['#nameF', !fr], ['#msgF', !fr], ['#realLink', fr], ['#realBtn', !fr]]) $(id).hidden = h;
-    $('#saveBtn').textContent = fr ? '이미지로 선물하기' : '이미지로 자랑하기'; $('#saveBtn').classList.toggle('pri', !fr); /* 선물 모드는 두 버튼 모두 흰 버튼 */ $('#linkBtn').textContent = fr ? '링크로 선물하기' : '링크로 자랑하기';
+    $('#saveBtn').textContent = fr ? '이미지로 선물하기' : '이미지로 자랑하기'; $('#linkBtn').textContent = fr ? '링크로 선물하기' : '링크로 자랑하기';
     if (fr) { cake.res = { name: (cake.res && cake.res.name) || FREE_NAME, brand: '', score: 0, free: true }; $('#nameIn').value = cake.res.name === FREE_NAME ? '' : cake.res.name; $('#msgIn').value = cake.msg || ''; prepShare(); setScreen('finish'); fit(true); return; }
     { const [tb, tn] = splitName(target.name), r = cake.res = scoreCake(cake, target.cake, tn); r.brand = tb; r.target = target.name; $('#resScore').textContent = r.score + '%'; $('#resName').textContent = r.name; $('#resBrand').textContent = tb; $('#resNote').textContent = r.note;
       { const rp = REAL[target.name]; $('#realImg').src = rp || $('#peekImg').src; $('#realImg').alt = rp ? tn + ' 실제 사진' : tn + ' 원본 그림'; $('#realName').textContent = tn; $('#realNote').textContent = tb; }
