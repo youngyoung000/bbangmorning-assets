@@ -65,9 +65,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('#open-app,
       <a class="btn btn-secondary" id="store-aos" href="https://play.google.com/store/apps/details?id=io.ohmyapp.bbangmorning.aos">Google Play에서 받기</a>
     </div>
 
-    <a class="btn btn-ghost" id="open-web" href="#">앱 없이 웹으로 보기</a>
 
-    <p class="foot">앱이 열리지 않으면 아래 주소로 바로 볼 수 있어요.<br><a id="page-link" href="#"></a></p>
   </main>
 
 <script src="../attr.js"></script>
@@ -95,9 +93,6 @@ document.addEventListener('click',function(e){var a=e.target.closest('#open-app,
   var auto = !params.has('noauto');
 
   var $ = function (id) { return document.getElementById(id); };
-  $('page-link').textContent = PAGE.replace(/^https?:\/\//, '');
-  $('page-link').href = PAGE;
-  $('open-web').href = APP_PAGE;
   if (isIOS) $('store-aos').hidden = true;
   if (isAndroid) $('store-ios').hidden = true;
   $('store-ios').href = IOS_STORE;

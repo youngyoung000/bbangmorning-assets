@@ -287,7 +287,7 @@ h1{font-family:var(--f-title);font-weight:400;letter-spacing:0;color:#fff;filter
 .brand{box-shadow:none;font-family:var(--f-body);font-weight:600;padding:3px 13px;background:var(--butter);color:var(--ink);border:1.2px solid var(--line)}
 .brand::before{content:none}
 /* 주 버튼: 윤이 나는 분홍 */
-.cta,.btns button.pri,.tabs .next,#hud .retry,.real .go,.realbtn{background:var(--gloss);color:var(--ink);border:1.2px solid var(--line);text-shadow:none;box-shadow:none;font-family:var(--f-body);font-weight:700}
+.cta,.btns button.pri,.tabs .next,.real .go,.realbtn{background:var(--gloss);color:var(--ink);border:1.2px solid var(--line);text-shadow:none;box-shadow:none;font-family:var(--f-body);font-weight:700}
 .cta{font-size:18px;letter-spacing:.02em;padding:16px 40px;border-radius:999px}
 .cta::before,.cta::after{content:none}
 .cta:active,.btns button.pri:active,.tabs .next:active{transform:scale(.97);box-shadow:none}
@@ -327,7 +327,8 @@ input[type=range]{accent-color:var(--accent)}
 .fab{bottom:calc(var(--tabh) + 260px)}
 #modal{z-index:6}
 /* 지금 선물 가능한 케이크 보러가기: 완성 서랍 바로 위에 뜨는 CTA */
-#realBtn{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + var(--finh,0px) + 12px);width:max-content;max-width:calc(100% - 32px);font-size:16px;padding:13px 24px;gap:6px;white-space:nowrap;text-decoration:none;min-width:0}
+#hud .retry{background:#fff;color:var(--ink);border:1.2px solid var(--line);text-shadow:none;box-shadow:none;font-family:var(--f-body);font-weight:700} /* 다시 도전하기: 흰 버튼 */
+#realBtn{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + var(--finh,0px) + 12px);width:max-content;max-width:calc(100% - 32px);font-size:15.5px;padding:9px 22px;gap:6px;white-space:nowrap;text-decoration:none;min-width:0}
 #realBtn[hidden]{display:none}
 #app.kb #realBtn{visibility:hidden}
 .namef textarea{font:inherit;font-weight:500;font-size:16px;letter-spacing:0;color:var(--ink);background:#fff;border:1.2px solid var(--line);border-radius:18px;padding:10px 16px;resize:none;width:100%;box-sizing:border-box}
@@ -1691,7 +1692,7 @@ $('#panel').addEventListener('click', e => {
   if (b.id === 'nextBtn') {
     if (!sheetActs().length) return toast('시트를 한 장 이상 쌓아 주세요');
     const fr = S.free; for (const [id, h] of [['#resRow', fr], ['#resScoreP', fr], ['#resName', fr], ['#resBrandP', fr], ['#resNote', fr], ['#nameF', !fr], ['#msgF', !fr], ['#realLink', fr], ['#realBtn', !fr]]) $(id).hidden = h;
-    $('#saveBtn').textContent = fr ? '이미지로 선물하기' : '이미지로 자랑하기'; $('#linkBtn').textContent = fr ? '링크로 선물하기' : '링크로 자랑하기';
+    $('#saveBtn').textContent = fr ? '이미지로 선물하기' : '이미지로 자랑하기'; $('#saveBtn').classList.toggle('pri', !fr); /* 선물 모드는 두 버튼 모두 흰 버튼 */ $('#linkBtn').textContent = fr ? '링크로 선물하기' : '링크로 자랑하기';
     if (fr) { cake.res = { name: (cake.res && cake.res.name) || FREE_NAME, brand: '', score: 0, free: true }; $('#nameIn').value = cake.res.name === FREE_NAME ? '' : cake.res.name; $('#msgIn').value = cake.msg || ''; prepShare(); setScreen('finish'); fit(true); return; }
     { const [tb, tn] = splitName(target.name), r = cake.res = scoreCake(cake, target.cake, tn); r.brand = tb; r.target = target.name; $('#resScore').textContent = r.score + '%'; $('#resName').textContent = r.name; $('#resBrand').textContent = tb; $('#resNote').textContent = r.note;
       { const rp = REAL[target.name]; $('#realImg').src = rp || $('#peekImg').src; $('#realImg').alt = rp ? tn + ' 실제 사진' : tn + ' 원본 그림'; $('#realName').textContent = tn; $('#realNote').textContent = tb; }
