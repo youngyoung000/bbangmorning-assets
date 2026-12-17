@@ -1766,7 +1766,12 @@ const REAL = {"팻어케이크 딸기생크림": "real/01.jpg", "카케야 이�
 const FIRST_CAKE = '성심당 딸기시루'; // 첫 화면은 늘 딸기시루부터
 const IN_APP = /bbangmorning/i.test(navigator.userAgent) || !!window.flutter_inappwebview || !!window.BbangMorning;
 { /* 실제 케이크 보러가기만 앱으로: 웹에서는 스마트링크(/go/xmas-cake/)가 앱을 열고, 앱 안에서는 예약 케이크 페이지를 바로 연다 */
-  const u = IN_APP ? 'https://event.bbangmorning.com/events/xmas-cake/' : 'https://event.bbangmorning.com/go/xmas-cake/?utm_source=cake_game&utm_medium=web&utm_campaign=xmas_cake';
+  /* 처음 들어온 출처 값(utm_*)이 온전하면(소스·매체·캠페인 셋 다, go/attr.js 와 같은 규칙) 그대로 넘기고, 없으면 게임 경유(cake_game)로 적는다 */
+  const utmIn = (() => { const p = new URLSearchParams(location.search), o = {};
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) { const a = p.getAll(k); if (a.length !== 1) continue;
+      const v = a[0].trim().toLowerCase(); if (/^[a-z0-9][a-z0-9_-]{0,35}$/.test(v) && !/[0-9]{9,}/.test(v)) o[k] = v; }
+    return o.utm_source && o.utm_medium && o.utm_campaign ? Object.keys(o).map(k => k + '=' + o[k]).join('&') : ''; })();
+  const u = IN_APP ? 'https://event.bbangmorning.com/events/xmas-cake/' : 'https://event.bbangmorning.com/go/xmas-cake/?' + (utmIn || 'utm_source=cake_game&utm_medium=web&utm_campaign=xmas_cake');
   for (const id of ['#realLink', '#realBtn']) $(id).href = u;
   if (window.ResizeObserver) new ResizeObserver(() => document.getElementById('app').style.setProperty('--finh', $('#finish').offsetHeight + 'px')).observe($('#finish')); }
 let target = null, exIdx = Math.max(-1, PRESETS.findIndex(p => p[0] === FIRST_CAKE)), targetSnap = null, sharedTarget = '', sharedFree = false;
