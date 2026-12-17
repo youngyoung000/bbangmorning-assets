@@ -1576,7 +1576,7 @@ const SHOT = (() => {
     const hide = t => { for (const p of t.ps) if (p._pool === pools.smear) { pools.smear.mesh.setMatrixAt(p._i, Z); hidden++; } };
     const put = (m, geo, mat) => { const mesh = new T.Mesh(geo, mat); mesh.castShadow = mesh.receiveShadow = true; mesh.userData.tmp = true; m.add(mesh); blobMeshes.push(mesh); };
     acts.forEach((a, i) => { const m = sheetMeshes.find(q => q.userData.act === a); if (!m) return; const up = acts[i + 1], upP = up ? scaled(up.shape, up.R) : null, lat = lattice(a).filter(q => !(q.top && upP && pointInPoly(q.x - up.px, q.z - up.pz, upP))), eT = lat.filter(q => q.top).length, eS = lat.length - eT, t = tally[i];
-      const fT = eT > 0 && t.top.n >= eT * 0.55, fS = eS === 0 || t.side.n >= eS * 0.5, cT = main(t.top), cS = main(t.side), hb = a.h + 0.035;
+      const fT = eT === 0 ? eS > 0 && t.side.n > 0 : t.top.n >= eT * 0.55, /* 윗면이 위 시트에 다 덮였으면 옆면만 본다 */ fS = eS === 0 || t.side.n >= eS * 0.5, cT = main(t.top), cS = main(t.side), hb = a.h + 0.035;
       if (S.smash) { if (fT && fS) m.userData.ccMat = plastic(cS || cT, 0.56, 0.08); return; } // 뿌술 때는 크림 조각을 그대로 두고, 다 바른 시트는 점토도 크림 색으로 빚는다
       if (fT && fS && (!cT || !cS || cT === cS)) { put(m, toyGeo(scaled(a.shape, a.R + 0.04), hb, Math.min(0.2, hb * 0.45)), plastic(cS || cT, 0.56, 0.08)); hide(t.top); hide(t.side); } }); // 윗면과 옆면 색이 다르면 바른 그대로 둔다
     if (hidden) pools.smear.mesh.instanceMatrix.needsUpdate = true;
