@@ -2005,7 +2005,7 @@ function frame(now) {
   const m = /^#c=(.+)$/.exec(location.hash);
   const sid = new URLSearchParams(location.search).get('s');
   if (m) { let ok = true; try { showShared(await fromCode(m[1])); } catch (e) { ok = false; goHome(); } track('cake_share_link_open', { link_type: 'long', result: ok ? 'ok' : 'decode_error' }); }
-  else if (sid) await openShort(sid); else goHome(location.hash === '#g=1'); /* #g=1: 선물 케이크 링크에서 넘어와 '나만의 케이크 만들기'부터 */
+  else if (sid) await openShort(sid); else goHome(location.hash === '#g=1' || location.hash === '#g'); /* #g=1: 선물 케이크 링크에서 넘어와 '나만의 케이크 만들기'부터. #g 는 SNS 용 짧은 표기 */
   applyCam(true); requestAnimationFrame(frame);
 })();
 window.__cake = { S, pick, scoreCake, get target() { return target; }, get cake() { return cake; }, pack, unpack, toCode, fromCode, stability, sheetActs, placeSheet, setSlice, rebuild };
