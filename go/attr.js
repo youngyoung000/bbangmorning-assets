@@ -18,7 +18,7 @@
   var PLAY_BASE = 'https://play.google.com/store/apps/details?id=' + PKG;
   var APPSTORE_BASE = 'https://apps.apple.com/kr/app/id6755493725';
   var PROVIDER_TOKEN = ''; // App Store Connect provider token(숫자). PM 확인 후 채운다.
-  var DIRECT_UTM = false;  // 화면 라우트 딥링크에 UTM 을 붙일지. 최소 버전 상향 뒤 true.
+  var DIRECT_UTM = true;   // 화면 라우트 딥링크에 UTM 을 붙인다. 2026-12-17 운영 최소 버전 1.13.0 상향 뒤 켬.
 
   var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
   var VALUE_RE = /^[a-z0-9][a-z0-9_-]{0,35}$/;
