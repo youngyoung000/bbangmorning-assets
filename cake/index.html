@@ -39,6 +39,7 @@
 @font-face{font-family:'Shinyar';src:url('fonts/ShinyarR.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Shinyar';src:url('fonts/ShinyarB.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'ShinyarB';src:url('fonts/ShinyarB.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{touch-action:manipulation} /* 버튼을 빠르게 여러 번 눌러도 화면이 확대되지 않게(두 번 탭 확대 끔). 캔버스 등 따로 정한 곳은 그 값이 우선 */
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;overflow:hidden;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -1763,6 +1764,7 @@ document.addEventListener('pointerdown', e => {
 }, true);
 $('#retryBtn').onclick = () => { if (!busy) goHome(); };
 $('#undoBtn').onclick = () => undo();
+['gesturestart','gesturechange','gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false })); /* iOS 두 손가락 확대도 막는다(viewport user-scalable=no 를 iOS 가 무시) */
 $('#backBtn').onclick = () => {
   if (busy) return; endPeek();
   if (S.screen === 'finish') { if (S.slice) setSlice(false); setScreen('make'); }
