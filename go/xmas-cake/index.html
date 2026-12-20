@@ -109,6 +109,12 @@ document.addEventListener('click',function(e){var a=e.target.closest('#open-app,
 
   function setStatus(t) { $('status').textContent = t; }
 
+  // 앱이 안 열려 스토어로 자동 이동할 때도 기록한다(go/open 과 같은 방식, 2026-12-20).
+  function goStore(url, target) {
+    setStatus('앱이 없다면 아래에서 받아 주세요.');
+    G.trackRedirect(target, GO_EXTRA, function () { location.href = url; });
+  }
+
   function openApp() {
     cancelFallback();
     if (isMobile) G.trackRedirect('app', GO_EXTRA);
@@ -118,7 +124,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('#open-app,
       location.href = INTENT;
       // intent: 미지원 브라우저 보험
       timer = setTimeout(function () {
-        if (!document.hidden) { setStatus('앱이 없다면 아래에서 받아 주세요.'); location.href = AOS_STORE; }
+        if (!document.hidden) goStore(AOS_STORE, 'play_store');
       }, 2500);
       return;
     }
@@ -127,7 +133,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('#open-app,
       location.href = DEEP;
       // 앱이 안 뜨면(미설치 또는 인앱 브라우저 차단) App Store 로.
       timer = setTimeout(function () {
-        if (!document.hidden) { setStatus('앱이 없다면 아래에서 받아 주세요.'); location.href = IOS_STORE; }
+        if (!document.hidden) goStore(IOS_STORE, 'app_store');
       }, 1800);
       return;
     }

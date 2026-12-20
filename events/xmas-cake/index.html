@@ -948,6 +948,16 @@
         gtag('config',GA_ID,{transport_type:'beacon',page_title:'xmas-cake',in_app:inApp?'1':'0'});
       }
       function track(name,p){p=p||{};p.page='xmas-cake';p.in_app=inApp?'1':'0';p.transport_type='beacon';gtag('event',name,p)}
+      // 빵집 보기: 웹에서는 스마트링크(/go/open/)로 보내 앱을 열고, 앱이 없으면 스토어로 간다. 들어온 출처 값은 그대로 넘긴다(2026-12-20).
+      (function(){
+        var q=new URLSearchParams(location.search),keep=[],ok=/^[a-z0-9][a-z0-9_-]{0,35}$/;
+        ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){var v=(q.get(k)||'').toLowerCase();if(ok.test(v))keep.push(k+'='+v)});
+        var utm=keep.length>=3?keep.join('&'):'utm_source=xmas_cake_page&utm_medium=web&utm_campaign=202612_xmas-cake';
+        document.querySelectorAll('a[data-act="bakery"]').forEach(function(a){
+          var id=a.closest('.card').dataset.id;
+          a.href=inApp?'bbangmorning://bakery/'+id:'https://event.bbangmorning.com/go/open/?to=bakery&id='+id+'&'+utm;
+        });
+      })();
       document.addEventListener('click',function(ev){
         var a=ev.target.closest('a[data-act]');
         if(a){
