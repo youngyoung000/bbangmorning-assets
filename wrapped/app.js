@@ -15,6 +15,7 @@
   var SHARE_ORIGIN = 'https://api.bbangmorning.com'; // 공유 미리보기 /share/wrapped/:id 원점(서버 SHARE_PUBLIC_ORIGIN)
   var PAGE_URL = 'https://event.bbangmorning.com/wrapped/';
   var GO_OPEN = 'https://event.bbangmorning.com/go/open/';
+  var GO_WRAPPED = 'https://event.bbangmorning.com/go/wrapped/'; // 12차: 브라우저 좋아요 → 앱(없으면 스토어)
   var GA_ID = 'G-JK5EXMS3BD';
   var UTM_DEFAULT = 'utm_source=bbang_wrapped&utm_medium=web&utm_campaign=202612_bbang-wrapped';
   var BRIDGE_WAIT_MS = 500;
@@ -65,6 +66,12 @@
   var graphemes = Receipt.graphemes;
   function glen(s) { return graphemes(s).length; }
   function clampG(s, n) { var g = graphemes(s); return g.length > n ? g.slice(0, n).join('') : s; }
+  // 페이지 밖으로 이동(스마트링크·앱 딥링크). 목 검증에서는 window.__wrappedNav 로 가로채 확인한다.
+  function goTo(url) { if (MOCK && typeof window.__wrappedNav === 'function') { window.__wrappedNav(url); return; } location.href = url; }
+  function isMobileUa() {
+    var ua = navigator.userAgent || '';
+    return /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
     var b = new Uint8Array(16); crypto.getRandomValues(b);
@@ -93,6 +100,8 @@
     down: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#292A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
     x: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6E72" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     search: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#8B8E92" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>',
+    // 12차: 직접 입력한 빵집 자리표시(사진 대신)
+    pen: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B8E92" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>',
     person: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8B8E92" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>'
   };
 
@@ -492,10 +501,13 @@
       receiptBox(recOf(c), false)
     ]));
     var list = c.bakeries || [];
-    body.appendChild(h('div', { class: 'list-head' }, [h('h2', { text: '빵집 리스트' }), h('span', { text: list.length + '곳' })]));
-    var wrap = h('div', { class: 'blist' });
-    list.forEach(function (b) { wrap.appendChild(detailRow(b)); });
-    body.appendChild(wrap);
+    // 12차: 직접 입력 줄은 bakeries 에 없다 — 실제 빵집이 하나도 없으면 리스트 영역을 그리지 않는다
+    if (list.length) {
+      body.appendChild(h('div', { class: 'list-head' }, [h('h2', { text: '빵집 리스트' }), h('span', { text: list.length + '곳' })]));
+      var wrap = h('div', { class: 'blist' });
+      list.forEach(function (b) { wrap.appendChild(detailRow(b)); });
+      body.appendChild(wrap);
+    }
     $('detail-bar').hidden = false;
     $('detail-link').onclick = function () { shareLink({ url: shareUrlOf(c.id), text: c.author.displayName + '님의 2026 빵 결산', surface: 'detail', wrappedId: c.id }); };
     $('detail-image').onclick = function () { shareImage({ card: c, surface: 'detail', btn: $('detail-image') }); };
@@ -524,16 +536,24 @@
   function openBakery(id) {
     var inApp = S.env !== 'browser';
     track('wrapped_bakery_click', { bakery_id: id, target: inApp ? 'app' : 'smartlink' });
-    if (inApp) { location.href = 'bbangmorning://bakery/' + id; return; }
+    if (inApp) { goTo('bbangmorning://bakery/' + id); return; }
     var utm = utmKeep() || UTM_DEFAULT;
-    location.href = GO_OPEN + '?to=bakery&id=' + id + '&' + utm;
+    goTo(GO_OPEN + '?to=bakery&id=' + id + '&' + utm);
   }
   function utmKeep() {
     var ok = /^[a-z0-9][a-z0-9_-]{0,35}$/, keep = [];
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = (Q0.get(k) || '').toLowerCase(); if (ok.test(v)) keep.push(k + '=' + v); });
     return keep.length >= 3 ? keep.join('&') : '';
   }
-  document.getElementById('detail-back').addEventListener('click', function () { goBackOr({ v: 'home' }); });
+  // 12차(5): 상단 '2026 빵 결산'은 바로 홈으로. 홈에서 들어온 상세(피드·캐러셀)면 history 를 되돌려 스크롤 위치를 살리고,
+  // 그 밖(공유 링크·완성 뒤 '내 빵 결산 보기')은 지금 항목을 홈으로 바꾼다.
+  function goHome() {
+    var st = history.state || {};
+    if (S.view === 'detail' && S.inAppNav > 0 && (st.source === 'feed' || st.source === 'featured')) { history.back(); return; }
+    S.inAppNav = 0;
+    nav({ v: 'home' }, true);
+  }
+  document.getElementById('detail-back').addEventListener('click', goHome);
 
   // ── 좋아요(H절) ─────────────────────────────────────────────────
   /** 하트 한 개. b: { id, name, isLiked } — 결과에 따라 b.isLiked 를 바꾸고 redraw() 를 부른다. */
@@ -605,19 +625,26 @@
     if (run.view === 'create') {
       var d = S.create;
       if (S.view !== 'create' || !d || d.cid !== run.cid || d.result || d.step !== 1) return;
-      var targets = d.picked.filter(function (p) { return run.ids.indexOf(p.id) >= 0; });
+      var targets = d.picked.filter(function (p) { return !p.custom && run.ids.indexOf(p.id) >= 0; });
       if (!targets.length) return;
       if (run.kind === 'all') likeAllRun(targets);
       else applyLike(targets[0], run.liked, run.surface, function () { drawMine(); }, true);
     }
   }
   function appRequired(surface, bakeryId) {
-    // 만들기 도중에는 페이지를 떠나면 작성 중인 결산이 사라지므로 안내만 한다(웹 쪽 가정 — 보고서 4절).
-    if (surface === 'create' || !bakeryId) {
-      toast(S.env === 'app_webview' ? '앱을 업데이트하면 여기서 바로 좋아요할 수 있어요' : '빵모닝 앱에서 좋아요할 수 있어요', 2600);
+    if (S.env === 'app_webview') {
+      // 구버전 앱 웹뷰(브리지 없음): 기존 동작 그대로 — 만들기 중엔 업데이트 안내, 상세는 빵집 화면으로.
+      if (surface === 'create' || !bakeryId) { toast('앱을 업데이트하면 여기서 바로 좋아요할 수 있어요', 2600); return; }
+      openBakery(bakeryId);
       return;
     }
-    openBakery(bakeryId);
+    // 12차(3): 일반 브라우저 — 스마트링크 go/wrapped 로 앱을 연다(앱이 없으면 스토어, then=store).
+    // 상세·완성 뒤에는 보고 있던 그 결산(id)을, 만들기 도중(아직 id 없음)에는 만들기 화면(create=1)을 앱에서 연다.
+    // PC 는 앱을 열 수 없으므로 안내만 한다.
+    if (!isMobileUa()) { toast('휴대폰의 빵모닝 앱에서 좋아요할 수 있어요', 2600); return; }
+    var id = surface === 'detail' && S.detail && S.detail.id ? S.detail.id : (S.create && S.create.result ? S.create.result.id : null);
+    var q = (id && /^[0-9A-Za-z]{10}$/.test(id) ? 'id=' + id : 'create=1') + '&then=store&' + (utmKeep() || UTM_DEFAULT);
+    goTo(GO_WRAPPED + '?' + q);
   }
   function putLikes(items) {
     return apiAuth('PUT', '/api/bbang-wrapped/likes', { body: { items: items } }).then(function (r) {
@@ -827,7 +854,8 @@
     var d = S.create;
     if (d.result) return recOf(d.result.card, true);
     // 만들기 도중: 첫 번째로 담은 빵집의 프록시 주소(v 없이)로 미리보기·테마 선택을 그린다(CORS, 한 장뿐).
-    var px = d.picked[0] ? (API_ORIGIN || location.origin) + '/api/bbang-wrapped/bakery-photo/' + encodeURIComponent(d.picked[0].id) : null;
+    var firstReal = d.picked.filter(function (p) { return !p.custom; })[0]; // 12차: 직접 입력은 사진이 없다 — 첫 실제 빵집
+    var px = firstReal ? (API_ORIGIN || location.origin) + '/api/bbang-wrapped/bakery-photo/' + encodeURIComponent(firstReal.id) : null;
     return {
       theme: theme || d.theme, nick: member() ? (S.session.nickname || '') : (d.nick.trim() || '이름'),
       desc: d.desc.trim() || S.config.defaultDescription,
@@ -839,6 +867,10 @@
     var d = S.create, order = stepOrder(), pos = Math.max(0, order.indexOf(d.step));
     if (d.drawnStep !== d.step) { d.drawnStep = d.step; clearToast(); window.scrollTo(0, 0); } // 단계가 바뀌면 이전 안내를 지우고 맨 위로
     $('create-step').textContent = (pos + 1) + '/' + order.length;
+    // 12차(5): 완성 화면 제목은 '2026 빵 결산'이고 누르면 홈으로. 1~4단계 제목은 누를 수 없다(입력 중 실수로 나가지 않게).
+    var tt = $('create-title'); tt.textContent = '';
+    if (d.step === 5) tt.appendChild(h('button', { type: 'button', class: 'title-home', text: '2026 빵 결산', onclick: leaveCreate }));
+    else tt.textContent = '나도 빵 결산하기';
     $('create-progress').style.width = Math.round((pos + 1) / order.length * 100) + '%';
     var body = $('create-body'); body.textContent = '';
     if (d.step === 1) drawPick(body);
@@ -861,6 +893,7 @@
       d.q = input.value;
       clearTimeout(searchTimer);
       searchTimer = setTimeout(runSearch, 300);
+      if (customOn()) drawResults(); // 12차: '그대로 추가' 줄은 검색 결과를 기다리지 않고 바로 바뀐다
     });
     body.appendChild(h('label', { class: 'search' }, [h('span', { html: ICON.search }), input]));
     body.appendChild(h('div', { class: 'box', id: 'pick-results' }));
@@ -923,7 +956,9 @@
     box.appendChild(h('div', { class: 'box-title', text: d.results === null ? '많이 담긴 빵집' : d.resultsTitle }));
     if (d.results === null) { box.appendChild(h('div', { class: 'box-empty', text: '불러오는 중…' })); return; }
     if (!d.results.length) {
-      box.appendChild(h('div', { class: 'box-empty', text: d.resultsSource === 'search' ? '찾는 빵집이 없어요. 다른 이름이나 지역으로 검색해 보세요.' : '검색해서 담아 주세요' }));
+      var hasCustom = customOn() && d.q.trim();
+      box.appendChild(h('div', { class: 'box-empty' + (hasCustom ? ' box-empty--short' : ''), text: d.resultsSource === 'search' ? (hasCustom ? '찾는 빵집이 없어요. 이름 그대로 담을 수 있어요.' : '찾는 빵집이 없어요. 다른 이름이나 지역으로 검색해 보세요.') : '검색해서 담아 주세요' }));
+      customRow(box);
       return;
     }
     d.results.forEach(function (b) {
@@ -934,6 +969,38 @@
         h('button', { type: 'button', class: 'add', disabled: added, 'aria-label': b.name + (added ? ' 담김' : ' 담기'), onclick: function () { addBakery(b); } }, [h('span', { text: added ? '담김' : '담기' })])
       ]));
     });
+    customRow(box);
+  }
+  // ── 12차(4): 직접 입력 — 서버 /config 에 limits.customNameMax 가 있을 때만 켠다(구서버면 지금과 똑같이) ──
+  function customOn() { var m = S.config && S.config.limits && S.config.limits.customNameMax; return typeof m === 'number' && m > 0; }
+  function customKey(name) { return String(name).normalize('NFC').toLowerCase(); }
+  /** 직접 입력 이름 검사 — 서버와 같은 규칙(trim → 제어문자·<> 금지 → 1~customNameMax grapheme). 문제 없으면 null. */
+  function customProblem(name) {
+    if (!name) return '이름을 입력해 주세요';
+    if (/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069<>]/.test(name)) return '이름에 쓸 수 없는 문자가 있어요';
+    if (glen(name) > S.config.limits.customNameMax) return '빵집 이름은 ' + S.config.limits.customNameMax + '자까지 담을 수 있어요';
+    return null;
+  }
+  function customRow(box) {
+    var d = S.create, name = d.q.trim();
+    if (!customOn() || !name) return;
+    var added = d.picked.some(function (p) { return p.custom && customKey(p.name) === customKey(name); });
+    var label = '\u2018' + name + '\u2019 그대로 추가';
+    box.appendChild(h('div', { class: 'res res-custom' }, [
+      h('span', { class: 'ph ph-custom', 'aria-hidden': 'true', html: ICON.pen }),
+      h('div', { class: 'res-text' }, [h('div', { class: 'res-name', text: label }), h('div', { class: 'res-region', text: '찾는 빵집이 없으면 이름 그대로 담아요' })]),
+      h('button', { type: 'button', class: 'add', disabled: added, 'aria-label': label + (added ? ' 담김' : ''), onclick: function () { addCustom(name); } }, [h('span', { text: added ? '담김' : '추가' })])
+    ]));
+  }
+  function addCustom(raw) {
+    var d = S.create, name = String(raw).trim();
+    var bad = customProblem(name);
+    if (bad) { toast(bad); return; }
+    if (d.picked.some(function (p) { return p.custom && customKey(p.name) === customKey(name); })) { toast('이미 담은 이름이에요'); return; }
+    if (d.picked.length >= S.config.limits.maxBakeries) { toast('빵집은 5곳까지 담을 수 있어요'); return; }
+    d.picked.push({ id: null, custom: true, name: name, region: '직접 입력', photo: null, isLiked: false });
+    track('wrapped_bakery_add', { source: 'custom', count_after: d.picked.length });
+    drawResults(); drawMine(); syncNext();
   }
   function addBakery(b) {
     var d = S.create;
@@ -949,11 +1016,15 @@
     box.textContent = '';
     if (!n) box.appendChild(h('div', { class: 'mine-empty', text: '아직 담은 빵집이 없어요.' }));
     d.picked.forEach(function (p, i) {
-      var heartBtn = h('button', { type: 'button', class: 'mini h', 'aria-label': p.name + ' 좋아요', 'aria-pressed': p.isLiked ? 'true' : 'false', html: ICON.heart(p.isLiked, 22) });
-      heartBtn.addEventListener('click', function () { toggleLike(p, 'create', function () { drawMine(); }); });
-      box.appendChild(h('div', { class: 'pick' }, [
+      var heartBtn;
+      if (p.custom) heartBtn = h('span', { class: 'mini h', 'aria-hidden': 'true' }); // 직접 입력은 좋아요 대상이 아니다(자리만)
+      else {
+        heartBtn = h('button', { type: 'button', class: 'mini h', 'aria-label': p.name + ' 좋아요', 'aria-pressed': p.isLiked ? 'true' : 'false', html: ICON.heart(p.isLiked, 22) });
+        heartBtn.addEventListener('click', function () { toggleLike(p, 'create', function () { drawMine(); }); });
+      }
+      box.appendChild(h('div', { class: 'pick' + (p.custom ? ' pick-custom' : '') }, [
         h('span', { class: 'pick-no', text: String(i + 1) }),
-        thumb(p.photo),
+        p.custom ? h('span', { class: 'ph ph-custom', 'aria-hidden': 'true', html: ICON.pen }) : thumb(p.photo),
         h('div', { class: 'pick-text' }, [h('div', { class: 'pick-name', text: p.name }), h('div', { class: 'pick-region', text: p.region })]),
         heartBtn,
         h('button', { type: 'button', class: 'mini', 'aria-label': '위로 옮기기', disabled: i === 0, html: ICON.up, onclick: function () { move(i, -1); } }),
@@ -971,9 +1042,10 @@
   }
   function drawNudge() {
     var d = S.create, box = $('pick-nudge'); box.textContent = '';
-    if (!d.picked.length) return;
+    var real = d.picked.filter(function (p) { return !p.custom; });
+    if (!real.length) return; // 12차: 직접 입력만 담았으면 좋아요할 빵집이 없다
     var noBridge = S.env !== 'app_bridge';
-    var all = !noBridge && d.picked.every(function (p) { return p.isLiked; });
+    var all = !noBridge && real.every(function (p) { return p.isLiked; });
     var btn = h('button', { type: 'button', class: all ? 'done' : '', disabled: all, text: all ? '좋아요 완료' : (noBridge ? '앱에서 좋아요하기' : '모두 좋아요 누르기') });
     btn.addEventListener('click', likeAll);
     box.appendChild(h('div', { class: 'nudge' }, [
@@ -983,14 +1055,14 @@
     ]));
   }
   function likeAll() {
-    var d = S.create, n = d.picked.length;
-    var gate = likeGate('like_all', pendingAction('all', d.picked.map(function (p) { return p.id; }), true, 'create'));
+    var d = S.create, real = d.picked.filter(function (p) { return !p.custom; }), n = real.length;
+    var gate = likeGate('like_all', pendingAction('all', real.map(function (p) { return p.id; }), true, 'create'));
     if (gate) {
       track('wrapped_like_all_click', { count: n, result: gate });
       if (gate === 'app_required') appRequired('create');
       return;
     }
-    likeAllRun(d.picked.slice());
+    likeAllRun(real);
   }
   function likeAllRun(targets) {
     var n = targets.length;
@@ -1114,7 +1186,9 @@
     var d = S.create;
     if (d.submitting) return;
     d.submitting = true; syncNext();
-    var body = { clientRequestId: d.cid, bakeryIds: d.picked.map(function (p) { return p.id; }), theme: d.theme, description: d.desc.trim() };
+    var body = { clientRequestId: d.cid, bakeryIds: d.picked.filter(function (p) { return !p.custom; }).map(function (p) { return p.id; }), theme: d.theme, description: d.desc.trim() };
+    // 12차: 직접 입력이 있을 때만 entries(순서 = 영수증 번호, 서버는 entries 를 원본으로 본다). 없으면 지금처럼 bakeryIds 만.
+    if (d.picked.some(function (p) { return p.custom; })) body.entries = d.picked.map(function (p) { return p.custom ? { name: p.name } : { bakeryId: p.id }; });
     var asMember = member();
     if (!asMember) {
       body.displayName = d.nick.trim();
@@ -1143,6 +1217,10 @@
   }
   function handleCreateError(r) {
     var d = S.create, code = r.code;
+    if ((code === 'BLOCKED_WORD' || code === 'INVALID_INPUT') && r.field === 'entries') {
+      // 12차: 직접 입력한 이름 문제 → 1단계로 돌아가 고치게 한다
+      goStep(1); toast(code === 'BLOCKED_WORD' ? '직접 입력한 이름에 사용할 수 없는 단어가 있어요' : '직접 입력한 이름을 다시 확인해 주세요', 2800); return;
+    }
     if (code === 'BLOCKED_WORD' || (code === 'INVALID_INPUT' && (r.field === 'displayName' || r.field === 'description'))) {
       var msg = code === 'BLOCKED_WORD' ? '사용할 수 없는 단어가 있어요' : (r.field === 'displayName' ? '이름을 다시 확인해 주세요' : '한줄 설명을 다시 확인해 주세요');
       if (r.field === 'displayName' && stepOrder().indexOf(2) >= 0) { d.errors.displayName = msg; goStep(2); return; }
