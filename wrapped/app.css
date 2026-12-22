@@ -82,7 +82,7 @@ h1,h2,h3,p{margin:0}
 .count-num strong{font-size:32px;font-weight:700;color:var(--main);letter-spacing:-.02em;margin-right:2px}
 /* 14차: 올해 사랑받은 빵집 TOP 20 — 앱 탐색 탭 리스트처럼(순위·대표 이미지·이름·대표메뉴·하트) */
 .toplist{list-style:none;margin:0;padding:0 var(--pad)}
-.top-row{border-bottom:0;padding:8px 0}
+.brow.top-row{border-bottom:0;padding:8px 0}
 .top-thumb{position:relative;flex:none;display:block;width:60px;height:60px}
 .top-row .brow-photo{display:block;width:60px;height:60px}
 .top-row .brow-open{gap:12px}
