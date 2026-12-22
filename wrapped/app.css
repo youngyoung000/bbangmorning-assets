@@ -82,10 +82,12 @@ h1,h2,h3,p{margin:0}
 .count-num strong{font-size:32px;font-weight:700;color:var(--main);letter-spacing:-.02em;margin-right:2px}
 /* 14차: 올해 사랑받은 빵집 TOP 20 — 앱 탐색 탭 리스트처럼(순위·대표 이미지·이름·대표메뉴·하트) */
 .toplist{list-style:none;margin:0;padding:0 var(--pad)}
-.top-row .brow-photo{width:72px;height:72px}
+.top-row{border-bottom:0;padding:8px 0}
+.top-thumb{position:relative;flex:none;display:block;width:60px;height:60px}
+.top-row .brow-photo{display:block;width:60px;height:60px}
 .top-row .brow-open{gap:12px}
-.top-rank{width:22px;flex:none;text-align:center;font-size:17px;font-weight:700;color:var(--ink)}
-.top-rank.top3{color:var(--main)}
+.top-rank{position:absolute;top:0;left:0;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:var(--r) 0 8px 0;background:rgba(17,17,17,.78);color:#fff;font-size:12px;font-weight:700;line-height:1}
+.top-rank.top3{background:var(--main)}
 .top-row .heart{align-self:center}
 .home-end{height:calc(108px + env(safe-area-inset-bottom))}
 .fab-share{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.22);display:grid;place-items:center}

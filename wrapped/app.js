@@ -404,8 +404,7 @@
     if (pUrl) photo.onerror = function () { photo.replaceWith(h('span', { class: 'brow-photo', 'aria-hidden': 'true' })); };
     return h('li', { class: 'brow top-row' }, [
       h('button', { type: 'button', class: 'brow-open', 'aria-label': rank + '위 ' + b.name + ' 빵집 보기', onclick: function () { openBakery(b.id, 'home_top'); } }, [
-        h('span', { class: 'top-rank' + (rank <= 3 ? ' top3' : ''), 'aria-hidden': 'true', text: String(rank) }),
-        photo,
+        h('span', { class: 'top-thumb' }, [photo, h('span', { class: 'top-rank' + (rank <= 3 ? ' top3' : ''), 'aria-hidden': 'true', text: String(rank) })]),
         h('div', { class: 'brow-text' }, [
           h('div', { class: 'brow-name', text: b.name }),
           b.mainMenu ? h('div', { class: 'brow-desc', text: b.mainMenu }) : null
