@@ -503,7 +503,7 @@
     var list = c.bakeries || [];
     // 12차: 직접 입력 줄은 bakeries 에 없다 — 실제 빵집이 하나도 없으면 리스트 영역을 그리지 않는다
     if (list.length) {
-      body.appendChild(h('div', { class: 'list-head' }, [h('h2', { text: '빵집 리스트' }), h('span', { text: list.length + '곳' })]));
+      body.appendChild(h('div', { class: 'list-head' }, [h('h2', { text: '빵집 리스트' }), h('span', { text: (typeof c.bakeryCount === 'number' ? c.bakeryCount : list.length) + '곳' }) /* 서버 계약: n곳 = bakeryCount(영수증 줄 수, 직접 입력 포함) */]));
       var wrap = h('div', { class: 'blist' });
       list.forEach(function (b) { wrap.appendChild(detailRow(b)); });
       body.appendChild(wrap);
@@ -1219,7 +1219,7 @@
     var d = S.create, code = r.code;
     if ((code === 'BLOCKED_WORD' || code === 'INVALID_INPUT') && r.field === 'entries') {
       // 12차: 직접 입력한 이름 문제 → 1단계로 돌아가 고치게 한다
-      goStep(1); toast(code === 'BLOCKED_WORD' ? '직접 입력한 이름에 사용할 수 없는 단어가 있어요' : '직접 입력한 이름을 다시 확인해 주세요', 2800); return;
+      goStep(1); toast(code === 'BLOCKED_WORD' ? '담을 수 없는 이름이 있어요. 리스트를 다시 확인해 주세요' : '직접 입력한 이름을 다시 확인해 주세요', 2800); return;
     }
     if (code === 'BLOCKED_WORD' || (code === 'INVALID_INPUT' && (r.field === 'displayName' || r.field === 'description'))) {
       var msg = code === 'BLOCKED_WORD' ? '사용할 수 없는 단어가 있어요' : (r.field === 'displayName' ? '이름을 다시 확인해 주세요' : '한줄 설명을 다시 확인해 주세요');
