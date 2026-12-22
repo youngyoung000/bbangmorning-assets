@@ -376,8 +376,26 @@
   function drawCount() {
     var n = S.config.participantCount;
     $('count-sec').hidden = !(typeof n === 'number' && isFinite(n) && n >= 1);
-    if (!$('count-sec').hidden) $('count-num').textContent = Math.floor(n).toLocaleString('ko-KR');
+    if ($('count-sec').hidden) return;
+    var target = Math.floor(n), el = $('count-num'), fmt = function (v) { return v.toLocaleString('ko-KR'); };
+    el.setAttribute('aria-label', fmt(target));
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 처음 한 번만 0 → 목표로 올라간다(약 1.4초, 끝으로 갈수록 느려짐). 이후 갱신은 바로 바꾼다.
+    if (countAnimated || reduce || !window.requestAnimationFrame) { countShown = target; el.textContent = fmt(target); return; }
+    countAnimated = true;
+    var t0 = null, dur = 1400, seq = ++countSeq;
+    el.textContent = '0';
+    requestAnimationFrame(function step(ts) {
+      if (seq !== countSeq) return;
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      var goal = Math.floor(S.config.participantCount) || target;
+      countShown = Math.round(goal * e);
+      el.textContent = fmt(countShown);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(goal);
+    });
   }
+  var countAnimated = false, countShown = 0, countSeq = 0;
   // 올해 사랑받은 빵집 TOP 20 — /popular-bakeries?limit=20 (1위부터). 회원 토큰이 있으면 같이 보내 isLiked 를 받는다(서버가 주면).
   function loadTop() {
     var startEpoch = likeEpoch;
