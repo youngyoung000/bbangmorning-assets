@@ -1,71 +1,49 @@
 /*
- * 2026 빵 결산 — 영수증 그리기(캔버스 한 벌로 미리보기·저장 모두 처리)
+ * 2026 빵 결산 — 결산 이미지 그리기(캔버스 한 벌로 미리보기·저장 모두 처리)
  *
- * 좌표 기준: design-v2/Receipt.dc.html (cqw 단위, 1cqw = 폭의 1%). 저장 해상도 1080×1350(4:5).
- * 13차(12-22): 피그마 템플릿 3종 갱신 — design-v4/t1~t3.svg 의 수치를 절대 px(1080×1350, 글자는 기준선 y)로 옮겼다.
- * 미리보기는 같은 함수를 작은 캔버스에 축척만 바꿔 호출한다 → 미리보기와 저장물이 같은 모양.
+ * 14차(12-22): 템플릿을 인스타그램 스토리 한 장(1080×1920, design-v5/story-1line·story-2line.svg)으로 통일.
+ * 옛 테마(t1~t3)로 만든 결산도 모두 이 템플릿으로 그린다(theme 값은 보지 않는다).
+ * 좌표는 1080×1920 절대 px, 글자 y 는 SVG tspan 과 같은 기준선. 미리보기는 같은 함수를 축척만 바꿔 호출한다.
  *
- * rec = { theme:'t1'|'t2'|'t3', nick, desc, bg: 배경 URL|null, items: ['빵집 이름', ...] }
+ * rec = { bg: 배경 URL|null, bgCors, exportBg, items: [{ name, instagram: '@handle'|null } | '빵집 이름', ...] }
  */
 (function (root) {
   'use strict';
 
-  var BASE_W = 1080, BASE_H = 1350;
+  var BASE_W = 1080, BASE_H = 1920;
   var CQ = BASE_W / 100; // 1cqw(px, 1080 기준)
   var ASSET = new URL('assets/', document.currentScript ? document.currentScript.src : location.href).href;
   var DEFAULT_DESC = '올해 내가 사랑한 빵집들';
 
   var FONTS = {
-    pretR: { css: '"Pretendard"', weight: 400 },
     pretM: { css: '"Pretendard"', weight: 500 },
-    pretSB: { css: '"Pretendard"', weight: 600 },
-    chosungu: { css: '"ChosunGu"', weight: 400 },     // t1 제목(조선굴림체, 제목 글자만 서브셋)
-    seoulcyber: { css: '"SeoulCyber"', weight: 400 }, // t2 제목(서울사이버대학체 5 Bold, 제목 글자만 서브셋)
-    kubulim: { css: '"Kubulim"', weight: 400 },       // t3 제목(배달의민족 꾸불림체, 제목 글자만 서브셋)
-    sinyar: { css: '"Sinyar"', weight: 400 },         // t2 리스트(신야르체 B)
-    ownglyph: { css: '"Ownglyph"', weight: 400 }      // t3 리스트(온글잎 해솜체)
+    seoulcyber: { css: '"SeoulCyber"', weight: 400 }, // 제목(서울사이버대학체 5 Bold, 제목 글자만 서브셋)
+    nix: { css: '"Nixgon"', weight: 400 }              // 리스트(닉스곤체 2.0 M — 임의 글자라 KS 완성형 2,350자 묶음 + 기호 묶음, app.css 참고)
   };
   var FALLBACK = ', "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
 
-  // ── 템플릿 수치(13차, design-v4/t1~t3.svg 그대로 — 1080×1350 절대 px, y 는 글자 기준선) ──
-  var CARD = { x: 235, y: 101, w: 610, h: 1149 };
-  var FOOT = { text: '빵모닝 앱에서 2026 빵 결산하기', size: 24 };
-  var T = {
-    t1: {
-      shade: 0.5,
-      title: { text: '\u26052026 빵 결산\u2605', font: 'chosungu', size: 96, boxX: 172, boxY: 150, boxH: 125, padX: 28, base: 247.06, bg: '#FF4701' },
-      desc: 350.031, nick: 385.031, ink: '#fff',
-      // 리스트: Pretendard 64 흰색 + 검정 바깥 선 3, 자간 -0.1em, 이름 x 397, 기준선 528.25 + 115n.
-      // 번호 'N.' 은 이름보다 74px 왼쪽(t1.png 실측). 블록(번호~가장 긴 이름)을 가로 가운데에 둔다(PM 요구), 최대 폭 920.
-      list: { size: 64, sp: -0.1, base0: 528.25, step: 115, markerToName: 74, maxBlockW: 920, stroke: 3 },
-      logoY: 1009, footBase: 1206.03
-    },
-    t2: {
-      shade: 0.3,
-      title: { text: '2026 빵 결산', font: 'seoulcyber', size: 80, sp: -0.08, x: 321.069, base: 252.867, gradY0: 186.667, gradY1: 255.556, stroke: 1.5 },
-      desc: 310.031, nick: 345.031, ink: '#000',
-      rows: { x: 324.5, y: 469.5, w: 432, h: 81, step: 101, numX: 348, nameX: 403, base0: 524.274, size: 52, padR: 23 },
-      logoY: 993, footBase: 1190.03,
-      stops: [[0, '#F4FE87'], [0.168269, '#F4FE87'], [0.240385, '#FFFEED'], [0.365385, '#F4FE87'], [0.581731, '#F4FE87'], [0.711538, '#FFFEED'], [0.875, '#F4FE87'], [1, '#F4FE87']],
-      // 별 3개: 피그마 SVG path 그대로(채움 + 안쪽 2px 검정 선)
-      stars: [
-        { fill: '#B9ABFF', d: 'M333.195 287.019L341.025 313.015L365.817 324.081L343.512 339.561L340.649 366.559L319.035 350.13L292.473 355.75L301.419 330.116L287.866 306.591L315.009 307.178L333.195 287.019Z' },
-        { fill: '#D9FB5F', d: 'M757.143 1001.28L767.196 1030.03L795.519 1041.2L771.291 1059.65L769.413 1090.04L744.385 1072.69L714.901 1080.3L723.662 1051.14L707.318 1025.45L737.76 1024.77L757.143 1001.28Z' },
-        { fill: '#B6FEFE', d: 'M387.178 345.115L395.908 357.547L411.023 359.065L401.897 371.21L405.124 386.054L390.754 381.128L377.634 388.784L377.878 373.595L366.542 363.482L381.063 359.021L387.178 345.115Z' }
-      ],
-      border: 3
-    },
-    t3: {
-      shade: 0.3,
-      title: { text: '2026 빵 결산', font: 'kubulim', size: 80, sp: -0.04, x: 337.089, base: 236.4 },
-      desc: 310.031, nick: 345.031, ink: '#000',
-      list: { size: 60, numX: 350, nameX: 438, base0: 526, step: 103, nameMaxX: 770 },
-      // 종이(paper.jpg): 피그마 'image 41' 상자(159,100 761×1150, 카드 밖은 잘림)
-      paper: { x: 159, y: 100, w: 761, h: 1150 },
-      // 빨간 선(swirl.png = 피그마 마스크 결과를 잘라 둔 그림 203×88): 마스크 상자 x 438, y 369 / 979
-      swirls: [369, 979], swirlX: 438,
-      logoY: 993, footBase: 1190.03
-    }
+  // ── 템플릿 수치(design-v5/story-*.svg 그대로) ──
+  var CARD = { x: 129.352, y: 187, w: 821.297, h: 1547, border: 4.03916,
+    stops: [[0, '#F4FE87'], [0.206731, '#F4FE87'], [0.293269, '#FFFEED'], [0.394231, '#F4FE87'], [0.677885, '#F4FE87'], [0.778846, '#FFFEED'], [0.903846, '#F4FE87'], [1, '#F4FE87']] };
+  var TITLE = { text: '2026 빵 결산', size: 107.711, sp: -0.08, x: 245.375, base: 391.46, gradY0: 302.337, gradY1: 395.072, stroke: 2.01958 };
+  var SUB = { size: 32.3133, text: DEFAULT_DESC, base: 468.568, starBase: 474.486, stars: '********', starL: 245.131, starR: 707.131 };
+  var FOOT = { text: '빵모닝 앱에서 2026 빵 결산하기', base: 1502.49, starBase: 1508.4, stars: '*****', starL: 245, starR: 755.163 };
+  var BARCODE = { x: 213, y: 1284, w: 654, h: 218 };
+  var LOGO = { x: 284.186, y: 1440, w: 511.852, h: 362.02 };
+  // 리스트: 이름 닉스곤 64 · 점선(2px, 50%) · 인스타그램 핸들 닉스곤 40(50%) 오른쪽 끝 835.
+  // 한 줄에 안 들어가면 둘째 줄(점선 + 오른쪽 핸들). 블록은 제목 영역 아래(482)와 바코드 막대 위(1314) 사이 세로 가운데.
+  var LIST = {
+    x0: 245, x1: 835, nameSize: 64, nameMin: 48, handleSize: 40,
+    step: 123,          // 줄 간격(디자인 2~5번 줄 간격. 1→2번만 107 인 것은 디자인 불규칙으로 보고 통일 — 보고서 14차)
+    line2: 72.9,        // 둘째 줄(핸들) 기준선 = 이름 기준선 + 72.9 (story-2line)
+    dotDy: -24.44,      // 점선 y = 이름 기준선 − 24.44
+    dot2Dy: 57.56,      // 둘째 줄 점선 y = 이름 기준선 + 57.56
+    handleDy: -9.1,     // 한 줄 핸들 기준선 = 이름 기준선 − 9.1
+    gapName: 14,        // 이름 끝 → 점선 시작
+    gapHandle: 10,      // 점선 끝 → 핸들 시작
+    minDots: 40,        // 이름과 핸들 사이 점선 최소 길이(이보다 짧으면 둘째 줄로)
+    cap: 52, desc: 10, handleDesc: 9, // 블록 높이 계산용 글자 위·아래(닉스곤 M 실측)
+    areaTop: 507, areaBottom: 1279, squeezePad: 32    // 리스트가 들어갈 세로 범위(제목 줄 482 + 25, 바코드 막대 1314 − 35 — 디자인 1줄·2줄 예시 둘 다에 가깝게 맞춘 값)
   };
 
   // ── 글꼴 ──────────────────────────────────────────────────────────
@@ -73,7 +51,7 @@
   function loadFonts() {
     if (fontsReady) return fontsReady;
     if (!document.fonts || !document.fonts.load) return (fontsReady = Promise.resolve());
-    var sample = '2026 빵 결산 가나다 abc @1.';
+    var sample = '2026 빵 결산 올해 내가 사랑한 빵집들 빵모닝 앱에서 하기 *@abc.';
     var jobs = Object.keys(FONTS).map(function (k) {
       var f = FONTS[k];
       return document.fonts.load(f.weight + ' 40px ' + f.css, sample).catch(function () { return []; });
@@ -165,7 +143,7 @@
     if (!url) return dfltBg(hadPhoto);
     return loadCors(url).then(function (im) { return im ? { im: im, cors: true, fallback: false } : dfltBg(true); });
   }
-  var STICKERS = ['swirl.png', 'paper.jpg', 'logo-box.png'];
+  var STICKERS = ['logo-box.png', 'barcode.png'];
   var stickersReady = null;
   function loadStickers() {
     if (stickersReady) return stickersReady;
@@ -201,23 +179,9 @@
       var mid = (lo + hi + 1) >> 1;
       if (ctx.measureText(g.slice(0, mid).join('') + '…').width <= maxW) lo = mid; else hi = mid - 1;
     }
-    return g.slice(0, lo).join('') + '…';
+    return g.slice(0, lo).join('').replace(/\s+$/, '') + '…'; // "베이커리 …" 처럼 공백 뒤 말줄임이 되지 않게
   }
   // ── 자간(letter-spacing) — 캔버스 letterSpacing 은 브라우저마다 지원이 달라 글자 단위로 직접 놓는다 ──
-  function spacedWidth(ctx, text, sp) {
-    var g = graphemes(text), w = 0;
-    for (var i = 0; i < g.length; i++) w += ctx.measureText(g[i]).width + (i < g.length - 1 ? sp : 0);
-    return w;
-  }
-  function fitSpaced(ctx, text, maxW, sp) {
-    if (spacedWidth(ctx, text, sp) <= maxW) return text;
-    var g = graphemes(text), lo = 0, hi = g.length;
-    while (lo < hi) {
-      var mid = (lo + hi + 1) >> 1;
-      if (spacedWidth(ctx, g.slice(0, mid).join('') + '…', sp) <= maxW) lo = mid; else hi = mid - 1;
-    }
-    return g.slice(0, lo).join('') + '…';
-  }
   /** 왼쪽 x 에서 시작해 글자마다 sp 만큼 띄워 그린다. mode: 'fill' | 'stroke' */
   function drawSpaced(ctx, text, x, y, sp, mode) {
     var g = graphemes(text);
@@ -228,140 +192,148 @@
     }
   }
 
+  function setFont(ctx, key, px) { ctx.font = font(key, px / CQ); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; }
+
+  /** 인스타그램 핸들 정리: 'abc'·'@abc' → '@abc'. 형식(영문·숫자·._ 1~30자)이 아니면 null(점선만). */
+  function handleOf(v) {
+    if (typeof v !== 'string') return null;
+    var t = v.trim().replace(/^@/, '');
+    return /^[A-Za-z0-9._]{1,30}$/.test(t) ? '@' + t : null;
+  }
+  function itemsOf(rec) {
+    return (rec.items || []).slice(0, 5).map(function (it) {
+      if (typeof it === 'string') return { name: it, instagram: null };
+      return { name: String((it && it.name) || ''), instagram: handleOf(it && it.instagram) };
+    });
+  }
+
   /**
-   * 기준선 y 에 글자를 놓는다(피그마 SVG 의 tspan x/y 와 같은 기준).
-   * o: { font, size(px), x, y, align:'left'|'center', color, sp(em 단위 자간), maxW, stroke, strokeW(바깥으로 보이는 두께) }
-   * 자간이 있으면 글자 단위로 놓는다. 선(stroke)은 먼저 두 배 두께로 긋고 채움을 얹어 바깥쪽만 보이게 한다(피그마 바깥 선).
+   * 리스트 배치 계산(그리기와 검사가 같은 값을 쓴다). 반환 { rows:[{ name, handle, two, base, nameW, dots:[[x0,x1,y],...], handleX, handleBase }], top, bottom, step }
+   * 한 줄: 이름 ··· @핸들(오른쪽 끝). 핸들이 없으면 이름 ··· (오른쪽 끝까지).
+   * 두 줄: 이름이 길어 '이름 + 점선 최소 + 핸들'이 590 폭에 안 들어가면 첫 줄은 이름 ··· 끝까지, 둘째 줄은 ··· @핸들.
+   * 이름·핸들이 혼자서도 폭을 넘으면 말줄임(…).
    */
-  function textAt(ctx, text, o) {
-    ctx.font = font(o.font, o.size / CQ);
-    ctx.textBaseline = 'alphabetic';
-    var sp = (o.sp || 0) * o.size;
-    var t = o.maxW ? (sp ? fitSpaced(ctx, text, o.maxW, sp) : fit(ctx, text, o.maxW)) : text;
-    var w = spacedWidth(ctx, t, sp);
-    var x = o.align === 'center' ? o.x - w / 2 : o.x;
-    if (o.stroke) {
-      ctx.strokeStyle = o.stroke; ctx.lineWidth = (o.strokeW || 1) * 2; ctx.lineJoin = 'round';
-      drawSpaced(ctx, t, x, o.y, sp, 'stroke');
+  function layout(ctx, rec) {
+    var L = LIST, W = L.x1 - L.x0, items = itemsOf(rec);
+    var rows = items.map(function (it) {
+      // 긴 이름(지점명 등)은 먼저 글자 크기를 줄여(64 → 최소 48) 맞추고, 그래도 넘칠 때만 말줄임
+      var nMax = W - L.gapName - L.minDots, ns = L.nameSize;
+      setFont(ctx, 'nix', ns);
+      var nw0 = ctx.measureText(it.name).width;
+      if (nw0 > nMax) { ns = Math.max(L.nameMin, Math.floor(ns * nMax / nw0 * 10) / 10); setFont(ctx, 'nix', ns); }
+      var name = fit(ctx, it.name, nMax);
+      var nameW = ctx.measureText(name).width;
+      var r = { name: name, handle: null, two: false, nameW: nameW, nameSize: ns };
+      if (it.instagram) {
+        // 핸들은 잘리면 쓸모가 없으므로 먼저 글자 크기를 줄여(40 → 최소 30) 맞추고, 그래도 넘칠 때만 말줄임
+        var hMax = W - L.minDots - L.gapHandle, hs = L.handleSize;
+        setFont(ctx, 'nix', hs);
+        var hw0 = ctx.measureText(it.instagram).width;
+        if (hw0 > hMax) { hs = Math.max(30, Math.floor(hs * hMax / hw0 * 10) / 10); setFont(ctx, 'nix', hs); }
+        var hd = fit(ctx, it.instagram, hMax);
+        var hw = ctx.measureText(hd).width;
+        r.handle = hd; r.handleW = hw; r.handleSize = hs;
+        r.two = nameW + L.gapName + L.minDots + L.gapHandle + hw > W;
+      }
+      return r;
+    });
+    // 세로 배치: 블록(첫 이름 윗선 ~ 마지막 줄 아랫선)을 areaTop~areaBottom 가운데에. 넘치면 줄 간격을 줄인다.
+    var extra = function (r) { return r.two ? L.line2 + L.handleDesc : L.desc; };
+    var n = rows.length, step = L.step;
+    var hOf = function (st) { var hh = L.cap; for (var i = 0; i < n; i++) hh += (i < n - 1 ? st + (rows[i].two ? L.line2 : 0) : 0); return hh + (n ? extra(rows[n - 1]) : 0); };
+    // 넘칠 때는 위(설명 줄)·아래(바코드)와 32씩 띄운 안쪽 높이에 맞춰 줄인다 — 가운데 기준은 그대로
+    var avail = L.areaBottom - L.areaTop - 2 * L.squeezePad, H = hOf(step);
+    if (H > avail && n > 1) {
+      // 줄 간격과 둘째 줄 간격을 같은 비율로 줄인다(5곳 모두 두 줄인 드문 경우)
+      var fixed = L.cap + extra(rows[n - 1]), flex = H - fixed, k = Math.max(0.6, (avail - fixed) / flex);
+      step = L.step * k; L = Object.assign({}, L, { line2: L.line2 * k, dot2Dy: L.dot2Dy * k });
+      H = hOf(step);
     }
-    ctx.fillStyle = o.color || '#000';
-    drawSpaced(ctx, t, x, o.y, sp, 'fill');
-    return w;
-  }
-  function descNick(ctx, rec, th) {
-    textAt(ctx, rec.desc || DEFAULT_DESC, { font: 'pretM', size: 24, x: BASE_W / 2, y: th.desc, align: 'center', color: th.ink, maxW: 560 });
-    textAt(ctx, '@' + (rec.nick || ''), { font: 'pretM', size: 24, x: BASE_W / 2, y: th.nick, align: 'center', color: th.ink, maxW: 560 });
-  }
-  function footer(ctx, S, th) {
-    var L = S['logo-box'];
-    if (L) ctx.drawImage(L, 350, th.logoY, 380, 380 * (L.naturalHeight / L.naturalWidth));
-    textAt(ctx, FOOT.text, { font: 'pretSB', size: FOOT.size, x: BASE_W / 2, y: th.footBase, align: 'center', color: th.ink });
-  }
-
-  // ── t1 '심플이즈더베스트' — 카드 없음 ──
-  function paintT1(ctx, rec, S, th) {
-    var ti = th.title;
-    ctx.font = font(ti.font, ti.size / CQ);
-    var tw = ctx.measureText(ti.text).width, boxW = Math.round(tw + ti.padX * 2);
-    ctx.fillStyle = ti.bg;
-    ctx.fillRect(Math.round((BASE_W - boxW) / 2), ti.boxY, boxW, ti.boxH);
-    textAt(ctx, ti.text, { font: ti.font, size: ti.size, x: BASE_W / 2, y: ti.base, align: 'center', color: '#fff' });
-    descNick(ctx, rec, th);
-    // 리스트: 번호+이름 블록 전체(가장 긴 줄의 실제 폭)를 가로 가운데에. 줄끼리는 왼쪽 정렬(번호 열 맞춤).
-    var L = th.list, sp = L.sp * L.size;
-    ctx.font = font('pretR', L.size / CQ);
-    var items = (rec.items || []).slice(0, 5);
-    var names = items.map(function (n) { return fitSpaced(ctx, n, L.maxBlockW - L.markerToName, sp); });
-    var widest = names.reduce(function (m, n) { return Math.max(m, spacedWidth(ctx, n, sp)); }, 0);
-    var markerX = (BASE_W - (L.markerToName + widest)) / 2, nameX = markerX + L.markerToName;
-    names.forEach(function (n, i) {
-      var y = L.base0 + i * L.step, o = { font: 'pretR', size: L.size, sp: L.sp, y: y, color: '#fff', stroke: '#000', strokeW: L.stroke };
-      textAt(ctx, (i + 1) + '.', Object.assign({ x: markerX }, o));
-      textAt(ctx, n, Object.assign({ x: nameX }, o));
+    var top = (L.areaTop + L.areaBottom) / 2 - H / 2, y = top + L.cap;
+    rows.forEach(function (r) {
+      r.base = y; r.dots = [];
+      var dx0 = L.x0 + r.nameW + L.gapName;
+      if (!r.handle) r.dots.push([dx0, L.x1, y + L.dotDy]);
+      else if (!r.two) { r.handleX = L.x1 - r.handleW; r.handleBase = y + L.handleDy; r.dots.push([dx0, r.handleX - L.gapHandle, y + L.dotDy]); }
+      else {
+        r.dots.push([dx0, L.x1, y + L.dotDy]);
+        r.handleX = L.x1 - r.handleW; r.handleBase = y + L.line2;
+        r.dots.push([L.x0, r.handleX - L.gapHandle, y + L.dot2Dy]);
+      }
+      y += step + (r.two ? L.line2 : 0);
     });
-    footer(ctx, S, th);
+    return { rows: rows, top: top, bottom: top + H, step: step };
   }
-
-  // ── t2 '힙생힙사' ──
-  function paintT2(ctx, rec, S, th) {
-    var g = ctx.createLinearGradient(0, CARD.y, 0, CARD.y + CARD.h);
-    th.stops.forEach(function (st) { g.addColorStop(st[0], st[1]); });
-    ctx.fillStyle = g; ctx.fillRect(CARD.x, CARD.y, CARD.w, CARD.h);
-    footer(ctx, S, th);
-    descNick(ctx, rec, th);
-    // 리스트 줄: 흰 채움 + 1px 검정 테두리, 번호·이름은 신야르체 B 52
-    var R = th.rows;
-    (rec.items || []).slice(0, 5).forEach(function (name, i) {
-      var y = R.y + i * R.step;
-      ctx.fillStyle = '#fff'; ctx.fillRect(R.x, y, R.w, R.h);
-      ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.strokeRect(R.x, y, R.w, R.h);
-      var base = R.base0 + i * R.step;
-      textAt(ctx, String(i + 1), { font: 'sinyar', size: R.size, x: R.numX, y: base });
-      textAt(ctx, name, { font: 'sinyar', size: R.size, x: R.nameX, y: base, maxW: R.x + R.w - R.padR - R.nameX });
-    });
-    // 제목: 자간 -0.08em, 세로 그라데이션(흰색→#B6FFFF), 검정 선 1.5(피그마 SVG 는 채움 위에 가운데 선)
-    var ti = th.title, tg = ctx.createLinearGradient(0, ti.gradY0, 0, ti.gradY1);
-    tg.addColorStop(0, '#ffffff'); tg.addColorStop(1, '#B6FFFF');
-    ctx.font = font(ti.font, ti.size / CQ);
-    var sp = ti.sp * ti.size;
-    ctx.fillStyle = tg; drawSpaced(ctx, ti.text, ti.x, ti.base, sp, 'fill');
-    ctx.strokeStyle = '#000'; ctx.lineWidth = ti.stroke; ctx.lineJoin = 'round';
-    drawSpaced(ctx, ti.text, ti.x, ti.base, sp, 'stroke');
-    // 별: 채움 + 안쪽 검정 선(피그마 2px 선을 도형 안쪽으로 마스크 → 보이는 두께 1px)
-    if (root.Path2D) th.stars.forEach(function (st) {
-      var p = new Path2D(st.d);
-      ctx.fillStyle = st.fill; ctx.fill(p);
-      ctx.save(); ctx.clip(p); ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.stroke(p); ctx.restore();
-    });
-    // 카드 테두리 3px(안쪽)
-    ctx.strokeStyle = '#000'; ctx.lineWidth = th.border;
-    ctx.strokeRect(CARD.x + th.border / 2, CARD.y + th.border / 2, CARD.w - th.border, CARD.h - th.border);
-  }
-
-  // ── t3 '꾸안꾸' ──
-  function paintT3(ctx, rec, S, th) {
-    ctx.fillStyle = '#fff'; ctx.fillRect(CARD.x, CARD.y, CARD.w, CARD.h);
-    var P = th.paper;
-    cover(ctx, S.paper, P.x, P.y, P.w, P.h);
-    if (S.swirl) th.swirls.forEach(function (y) { ctx.drawImage(S.swirl, th.swirlX, y, S.swirl.naturalWidth, S.swirl.naturalHeight); });
-    footer(ctx, S, th);
-    descNick(ctx, rec, th);
-    var ti = th.title;
-    textAt(ctx, ti.text, { font: ti.font, size: ti.size, sp: ti.sp, x: ti.x, y: ti.base });
-    var L = th.list;
-    (rec.items || []).slice(0, 5).forEach(function (name, i) {
-      var y = L.base0 + i * L.step;
-      textAt(ctx, (i + 1) + '.', { font: 'ownglyph', size: L.size, x: L.numX, y: y });
-      textAt(ctx, name, { font: 'ownglyph', size: L.size, x: L.nameX, y: y, maxW: L.nameMaxX - L.nameX });
-    });
+  /** 피그마 점선과 같은 모양: 대시=틈, 양 끝은 반 대시. 길이에 맞춰 대시 길이를 조금 늘이고 줄인다(약 5px). */
+  function dottedLine(ctx, x0, x1, y) {
+    var len = x1 - x0; if (len < 4) return;
+    var k = Math.max(1, Math.round(len / 10 - 1)), s = len / (2 * k + 2);
+    ctx.beginPath();
+    ctx.moveTo(x0, y); ctx.lineTo(x0 + s / 2, y);
+    for (var i = 0; i < k; i++) { var a = x0 + s / 2 + s + i * 2 * s; ctx.moveTo(a, y); ctx.lineTo(a + s, y); }
+    ctx.moveTo(x1 - s / 2, y); ctx.lineTo(x1, y);
+    ctx.stroke();
   }
 
   // ── 본체 ──────────────────────────────────────────────────────────
   /**
-   * 1080×1350 좌표계에 그린다. ctx 는 호출부가 원하는 축척으로 scale 해 둔 상태.
+   * 1080×1920 좌표계에 그린다. ctx 는 호출부가 원하는 축척으로 scale 해 둔 상태.
    * 배경 사진을 못 읽으면 기본 배경으로 대신 그린다(prepare → loadBg, 8차).
    */
-  function paint(ctx, rec, assets, bg) {
-    var key = T[rec.theme] ? rec.theme : 't1'; // 모르는 테마는 t1
-    var th = T[key];
-    // 글자 굵기(6차): 맥 크롬의 글꼴 스무딩 팽창을 없애 피그마와 같은 굵기로(사파리·iOS 웹뷰는 원래 팽창 없음).
-    if ('textRendering' in ctx) ctx.textRendering = 'geometricPrecision';
-    ctx.fillStyle = '#3a2a22';
-    ctx.fillRect(0, 0, BASE_W, BASE_H);
+  function paint(ctx, rec, S, bg) {
+    if ('textRendering' in ctx) ctx.textRendering = 'geometricPrecision'; // 6차: 맥 크롬 글꼴 팽창 없이
+    ctx.fillStyle = '#3a2a22'; ctx.fillRect(0, 0, BASE_W, BASE_H);
     cover(ctx, bg, 0, 0, BASE_W, BASE_H);
-    ctx.fillStyle = 'rgba(16,16,16,' + th.shade + ')';
-    ctx.fillRect(0, 0, BASE_W, BASE_H);
-    ctx.save();
-    if (key !== 't1') { ctx.beginPath(); ctx.rect(CARD.x, CARD.y, CARD.w, CARD.h); ctx.clip(); }
-    if (key === 't1') paintT1(ctx, rec, assets, th);
-    else if (key === 't2') paintT2(ctx, rec, assets, th);
-    else paintT3(ctx, rec, assets, th);
+    // 노란 카드(세로 그라데이션)
+    var g = ctx.createLinearGradient(0, CARD.y, 0, CARD.y + CARD.h);
+    CARD.stops.forEach(function (st) { g.addColorStop(st[0], st[1]); });
+    ctx.fillStyle = g; ctx.fillRect(CARD.x, CARD.y, CARD.w, CARD.h);
+    // 바코드·로고
+    if (S.barcode) ctx.drawImage(S.barcode, BARCODE.x, BARCODE.y, BARCODE.w, BARCODE.h);
+    if (S['logo-box']) ctx.drawImage(S['logo-box'], LOGO.x, LOGO.y, LOGO.w, LOGO.h);
+    // 제목: 자간 -0.08em, 흰색→#B6FFFF 세로 그라데이션 + 검정 선(가운데)
+    setFont(ctx, 'seoulcyber', TITLE.size);
+    var tg = ctx.createLinearGradient(0, TITLE.gradY0, 0, TITLE.gradY1);
+    tg.addColorStop(0, '#ffffff'); tg.addColorStop(1, '#B6FFFF');
+    var sp = TITLE.sp * TITLE.size;
+    ctx.fillStyle = tg; drawSpaced(ctx, TITLE.text, TITLE.x, TITLE.base, sp, 'fill');
+    ctx.strokeStyle = '#000'; ctx.lineWidth = TITLE.stroke; ctx.lineJoin = 'round';
+    drawSpaced(ctx, TITLE.text, TITLE.x, TITLE.base, sp, 'stroke');
+    // 별표 줄(고정 문구) — Pretendard Medium 32.3
+    setFont(ctx, 'pretM', SUB.size); ctx.fillStyle = '#000';
+    [[SUB, SUB.text], [FOOT, FOOT.text]].forEach(function (z) {
+      var o = z[0];
+      ctx.fillText(o.stars, o.starL, o.starBase); ctx.fillText(o.stars, o.starR, o.starBase);
+      ctx.textAlign = 'center'; ctx.fillText(z[1], BASE_W / 2, o.base); ctx.textAlign = 'left';
+    });
+    // 리스트
+    var lay = layout(ctx, rec);
+    ctx.save(); ctx.globalAlpha = 0.5; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.lineCap = 'butt';
+    lay.rows.forEach(function (r) { r.dots.forEach(function (d) { dottedLine(ctx, d[0], d[1], d[2]); }); });
     ctx.restore();
+    lay.rows.forEach(function (r) {
+      setFont(ctx, 'nix', r.nameSize || LIST.nameSize); ctx.fillStyle = '#000';
+      ctx.fillText(r.name, LIST.x0, r.base);
+      if (r.handle) {
+        setFont(ctx, 'nix', r.handleSize || LIST.handleSize); ctx.fillStyle = 'rgba(0,0,0,.5)';
+        ctx.fillText(r.handle, r.handleX, r.handleBase);
+      }
+    });
+    // 카드 테두리(4px, 가운데 정렬 — 피그마 rect stroke 그대로)
+    ctx.strokeStyle = '#000'; ctx.lineWidth = CARD.border;
+    ctx.strokeRect(CARD.x + CARD.border / 2, CARD.y + CARD.border / 2, CARD.w - CARD.border, CARD.h - CARD.border);
+  }
+  /** 리스트 글자(빵집 이름·핸들)에 필요한 닉스곤 묶음을 먼저 받는다. 최대 6초 — 넘거나 실패하면 대체 글꼴(Pretendard)로 그린다. */
+  function loadListFont(rec) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var text = itemsOf(rec).map(function (it) { return it.name + (it.instagram || ''); }).join('') || '가';
+    var job = document.fonts.load('400 64px "Nixgon"', text).catch(function () {});
+    return Promise.race([job, new Promise(function (r) { setTimeout(r, 6000); })]);
   }
 
   // forExport: 저장·공유용(항상 CORS 이미지만 → 별도 캔버스가 오염되지 않음). 아니면 화면 표시용.
   function prepare(rec, forExport) {
-    return Promise.all([loadFonts(), loadStickers(), forExport ? loadBgExport(rec) : loadBgDisplay(rec)]).then(function (r) {
+    return Promise.all([loadFonts(), loadStickers(), forExport ? loadBgExport(rec) : loadBgDisplay(rec), loadListFont(rec)]).then(function (r) {
       return { assets: r[1], bg: r[2] };
     });
   }
@@ -394,7 +366,6 @@
       var cv = document.createElement('canvas');
       cv.width = BASE_W; cv.height = BASE_H;
       var ctx = cv.getContext('2d');
-      ctx.imageSmoothingQuality = 'high';
       paint(ctx, rec, p.assets, p.bg.im);
       return new Promise(function (resolve, reject) {
         try {
@@ -407,6 +378,8 @@
   root.Receipt = {
     imgUrl: imgUrl,
     W: BASE_W, H: BASE_H, DEFAULT_DESC: DEFAULT_DESC,
-    loadFonts: loadFonts, drawInto: drawInto, toBlob: toBlob, graphemes: graphemes, paint: paint, prepare: prepare
+    loadFonts: loadFonts, drawInto: drawInto, toBlob: toBlob, graphemes: graphemes, paint: paint, prepare: prepare,
+    handleOf: handleOf, LIST: LIST,
+    layout: function (rec) { var c = document.createElement('canvas').getContext('2d'); return layout(c, rec); }
   };
 })(window);

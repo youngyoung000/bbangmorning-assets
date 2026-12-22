@@ -7,12 +7,12 @@
 @font-face{font-family:'Pretendard';font-weight:600;src:url(assets/fonts/pret-sb.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Pretendard';font-weight:700;src:url(assets/fonts/pret-b.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Pretendard';font-weight:800;src:url(assets/fonts/pret-eb.woff2) format('woff2');font-display:swap}
-/* 13차: 이미지 템플릿 제목 글꼴(제목 글자만 서브셋) — 고령딸기체(t1)·서울사이버대학체 5 Bold(t2)·배달의민족 꾸불림체(t3) */
-@font-face{font-family:'ChosunGu';src:url(assets/fonts/chosungu.woff2) format('woff2');font-display:block}
+/* 14차: 결산 이미지 글꼴 — 제목 서울사이버대학체 5 Bold(제목 글자만 서브셋)·리스트 닉스곤체 2.0 M.
+   닉스곤은 원본에 글자 모양이 있는 KS 완성형 한글 2,350자·영문·기호 묶음(nix-a, 89KB)과 그 밖의 기호 묶음(nix-c, 50KB, 필요할 때만 받음)으로 나눴다.
+   원본에 모양이 없는 한글(KS 밖 8,822자 — 빈 글리프)은 넣지 않았다 → 그런 글자만 Pretendard 로 대신 그려진다(빈칸이 되지 않게). */
 @font-face{font-family:'SeoulCyber';src:url(assets/fonts/seoulcyber.woff2) format('woff2');font-display:block}
-@font-face{font-family:'Kubulim';src:url(assets/fonts/kubulim.woff2) format('woff2');font-display:block}
-@font-face{font-family:'Sinyar';src:url(assets/fonts/sinyar.woff2) format('woff2');font-display:block}
-@font-face{font-family:'Ownglyph';src:url(assets/fonts/ownglyph.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Nixgon';src:url(assets/fonts/nix-a.woff2) format('woff2');font-display:block;unicode-range:U+0000-00FF,U+2000-206F,U+3000-303F,U+3130-318F,U+AC00-D7A3}
+@font-face{font-family:'Nixgon';src:url(assets/fonts/nix-c.woff2) format('woff2');font-display:block;unicode-range:U+0100-024F,U+0300-04FF,U+2100-27BF,U+3040-30FF,U+3200-33FF,U+FF00-FFEF}
 
 :root{
   --bg:#FFFFFF;--field:#F6F6F7;--ink:#292A2B;--sub:#626873;--ter:#A6A9AD;
@@ -46,19 +46,17 @@ h1,h2,h3,p{margin:0}
 .fixed-bottom{bottom:0}
 
 /* ── 홈 ── */
-.hero{position:relative;overflow:hidden;background:#17120E;color:#FFFFFF;padding:calc(108px + env(safe-area-inset-top)) var(--pad) 24px}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
-/* 12차 추가: 위쪽은 거의 투명(레몬 사진이 보이게), 글자가 있는 아래쪽만 옅게 어둡게 + 글자 그림자로 보완 */
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,18,14,0) 0%,rgba(23,18,14,.04) 25%,rgba(23,18,14,.36) 45%,rgba(23,18,14,.56) 75%,rgba(23,18,14,.66) 100%)}
-.hero-title{position:relative;font-size:36px;line-height:1.22;font-weight:700;letter-spacing:-.02em;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35)}
-.hero-lead{position:relative;margin-top:10px;font-size:15px;line-height:1.5;color:#FFFFFF;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 10px rgba(0,0,0,.4)}
-.hero-lead span{display:block}
-.hero-logo{position:relative;display:block;height:12px;width:auto;margin-top:16px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+/* 14차: 히어로 배너 — design-v5/hero.svg(402×215)를 인라인 SVG 로 그대로, 폭에 맞춰 늘어난다 */
+.hero{position:relative;background:#F4FE87;padding-top:env(safe-area-inset-top)}
+.hero-art{display:block;width:100%;height:auto;aspect-ratio:402/215}
+.hero-title{font-family:'SeoulCyber','Pretendard',sans-serif;font-size:52.7213px;letter-spacing:-.08em}
+.hero-lead{font-family:'Pretendard',sans-serif;font-size:15.8164px;font-weight:500;fill:#000}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sec-head{padding:28px var(--pad) 12px}
 .sec-head h2{font-size:18px;font-weight:600;line-height:1.3}
 .sec-head p{margin-top:4px;font-size:13px;color:var(--sub)}
 .carousel{display:flex;gap:12px;overflow-x:auto;padding:0 var(--pad) 4px;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad)}
-.car-card{position:relative;flex:0 0 268px;scroll-snap-align:start;display:block;border-radius:var(--r);overflow:hidden}
+.car-card{position:relative;flex:0 0 236px;scroll-snap-align:start;display:block;border-radius:var(--r);overflow:hidden}
 .car-card .rc-box{border-radius:0}
 /* 12차: 아래 28%만, 반투명 — 영수증 이미지가 비쳐 보이고 글자는 그림자로 읽히게 */
 /* 영수증 아래 글자(로고·안내 문구)가 이름과 겹쳐 읽히지 않게 살짝 흐림(위쪽은 마스크로 자연스럽게 사라짐) */
@@ -74,20 +72,22 @@ h1,h2,h3,p{margin:0}
 .who-text{display:block;min-width:0}
 .av{position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:16px;font-weight:600;overflow:hidden}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rc-box{display:block;position:relative;width:100%;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#3a2a22}
+.rc-box{display:block;position:relative;width:100%;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:#3a2a22}
 .rc-box canvas{display:block;width:100%;height:100%}
 .dots{display:flex;justify-content:center;gap:6px;padding:12px 0 0}
 .dots span{height:6px;width:6px;border-radius:3px;background:#D3D5D8;transition:width .2s}
 .dots span.on{width:18px;background:var(--main)}
-/* 유저 피드: 인스타그램 탐색 탭처럼 3열, 화면 폭 꽉 채움, 1px 틈(3차) */
-.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding:0}
-.feed-item{display:block}
-.feed-item .rc-box{border-radius:0}
-.feed-foot{padding:20px var(--pad) 8px;text-align:center;color:var(--sub);font-size:13px}
-.feed-foot button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:#fff;font-weight:500;font-size:14px;text-align:center}
-.notes{padding:12px var(--pad) calc(110px + env(safe-area-inset-bottom));color:var(--sub);font-size:12px;line-height:1.6}
-.notes p{margin:0 0 6px;font-weight:600}
-.notes ul{margin:0;padding-left:16px}
+/* 14차: 참여자 수 */
+.count-num{padding:0 var(--pad);font-size:15px;color:var(--sub)}
+.count-num strong{font-size:32px;font-weight:700;color:var(--main);letter-spacing:-.02em;margin-right:2px}
+/* 14차: 올해 사랑받은 빵집 TOP 20 — 앱 탐색 탭 리스트처럼(순위·대표 이미지·이름·대표메뉴·하트) */
+.toplist{list-style:none;margin:0;padding:0 var(--pad)}
+.top-row .brow-photo{width:72px;height:72px}
+.top-row .brow-open{gap:12px}
+.top-rank{width:22px;flex:none;text-align:center;font-size:17px;font-weight:700;color:var(--ink)}
+.top-rank.top3{color:var(--main)}
+.top-row .heart{align-self:center}
+.home-end{height:calc(108px + env(safe-area-inset-bottom))}
 .fab-share{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.22);display:grid;place-items:center}
 .cta{display:block;margin:0 var(--pad) calc(20px + env(safe-area-inset-bottom));width:calc(100% - 40px);height:52px;border-radius:var(--r);background:var(--main);color:#fff;font-size:16px;font-weight:600;text-align:center;box-shadow:0 6px 18px rgba(235,93,52,.35)}
 .cta:active,.btn-main:active,.btn-next:active{background:var(--main-press);opacity:1}
@@ -101,11 +101,11 @@ h1,h2,h3,p{margin:0}
 .topbar-title{flex:1;text-align:center;font-size:18px;font-weight:600}
 .title-home{display:inline-block;height:44px;line-height:44px;padding:0 8px;font-size:18px;font-weight:600;text-align:center}
 .topbar-step{width:44px;text-align:center;font-size:13px;color:var(--sub);flex:none}
-.progress{position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--divider)}
-.progress div{height:3px;width:0;background:var(--main);transition:width .25s}
 
 /* ── 상세 ── */
-.detail-body{padding:16px var(--pad) calc(160px + env(safe-area-inset-bottom))}
+.detail-body{padding:calc(16px + env(safe-area-inset-top)) var(--pad) calc(110px + env(safe-area-inset-bottom))}
+.detail-card .rc-box{max-width:380px;margin:0 auto}
+.two.one{grid-template-columns:1fr}
 .detail-who{margin-bottom:12px}
 .list-head{display:flex;align-items:center;gap:6px;padding:28px 0 4px}
 .list-head h2{font-size:18px;font-weight:600;line-height:1.3}
@@ -180,26 +180,10 @@ h1,h2,h3,p{margin:0}
 .nudge-body{margin-top:2px;font-size:13px;color:var(--sub)}
 .nudge button{margin-top:12px;width:100%;height:48px;border-radius:var(--r);background:var(--main);color:#fff;font-size:15px;font-weight:600;text-align:center}
 .nudge button.done{background:#F6D9CC;color:#8A3A1F}
-.prof{padding-top:4px}
-.prof-top{display:flex;flex-direction:column;align-items:center;gap:12px}
-.prof-av{position:relative;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--field);overflow:hidden}
-.prof-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pill{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:14px;font-weight:500;text-align:center}
-.prof label{display:block;margin:28px 0 8px;font-size:14px;font-weight:500}
-.hint{margin:8px 2px 0;font-size:12px;color:var(--sub)}
-.notice{margin:20px 0 0;padding:12px 14px;border-radius:var(--r);background:var(--field);font-size:13px;color:var(--sub);line-height:1.5}
-.count{margin:6px 2px 0;text-align:right;font-size:12px;color:var(--sub)}
 .preview{margin:0 auto;border-radius:var(--r);overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.14)}
-.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.theme-btn{display:block;text-align:center}
-.theme-btn .rc-wrap{display:block;border-radius:8px;overflow:hidden;outline:3px solid transparent;outline-offset:0}
-.theme-btn[aria-pressed="true"] .rc-wrap{outline-color:var(--main)}
-.theme-btn .rc-box{border-radius:8px}
-.theme-label{display:block;margin-top:8px;font-size:13px;font-weight:400;color:var(--sub)}
-.theme-btn[aria-pressed="true"] .theme-label{font-weight:600;color:var(--ink)}
 .done-h{font-size:24px;font-weight:600;letter-spacing:-.02em;text-align:center}
 .done-p{margin:6px 0 18px;font-size:14px;color:var(--sub);text-align:center}
-.done-img{width:100%}
+.done-img{width:100%;max-width:380px}
 .done-more{margin-top:16px}
 .btn-next{width:100%;height:52px;border-radius:var(--r);background:var(--main);color:#fff;font-size:16px;font-weight:600;text-align:center}
 .btn-next:disabled{background:var(--field);color:var(--ter);opacity:1}

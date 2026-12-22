@@ -5,13 +5,24 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2026 빵 결산 | 빵모닝</title>
-<meta name="description" content="빵에 미친 빵순이 빵돌이들이 추천하는 올해 가장 맛있었던 곳! 나만의 2026 빵 결산을 만들어 공유해 보세요.">
+<meta name="description" content="빵에 미친 빵순이 빵돌이들이 추천하는 올해 가장 맛있었던 곳!">
+<link rel="canonical" href="https://event.bbangmorning.com/wrapped/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="2026 빵 결산">
+<meta property="og:site_name" content="빵모닝">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 빵 결산 | 빵모닝">
 <meta property="og:description" content="빵에 미친 빵순이 빵돌이들이 추천하는 올해 가장 맛있었던 곳!">
-<meta property="og:image" content="https://event.bbangmorning.com/wrapped/og-default.jpg">
 <meta property="og:url" content="https://event.bbangmorning.com/wrapped/">
-<meta name="theme-color" content="#17120E">
+<meta property="og:image" content="https://event.bbangmorning.com/wrapped/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 빵 결산 — 빵에 미친 빵순이 빵돌이들이 추천하는 올해 가장 맛있었던 곳!">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 빵 결산 | 빵모닝">
+<meta name="twitter:description" content="빵에 미친 빵순이 빵돌이들이 추천하는 올해 가장 맛있었던 곳!">
+<meta name="twitter:image" content="https://event.bbangmorning.com/wrapped/og-default.jpg">
+<meta name="twitter:image:alt" content="2026 빵 결산 — 빵에 미친 빵순이 빵돌이들이 추천하는 올해 가장 맛있었던 곳!">
+<meta name="theme-color" content="#F4FE87">
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="assets/fonts/pret-m.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/pret-b.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,39 +33,48 @@
 
   <!-- 홈 -->
   <main class="view" id="v-home" hidden>
+    <!-- 14차: 히어로 배너(design-v5/hero.svg 402×215 그대로 — 폭에 맞춰 늘어난다) -->
     <header class="hero">
-      <img class="hero-bg" src="assets/hero.jpg" alt="">
-      <div class="hero-shade"></div>
-      <h1 class="hero-title">2026 빵 결산</h1>
-      <p class="hero-lead"><span>빵에 미친 빵순이 빵돌이들이 추천하는</span><span>올해 가장 맛있었던 곳!</span></p>
-      <img class="hero-logo" src="assets/logo.png" alt="BB.MORNING">
+      <h1 class="sr-only">2026 빵 결산 — 빵에 미친 빵순이 빵돌이들이 추천하는 올해 가장 맛있었던 곳!</h1>
+      <svg class="hero-art" viewBox="0 0 402 215" role="img" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="hero-bg" x1="201" y1="-2" x2="201" y2="215" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#F4FE87"/><stop offset="0.168269" stop-color="#F4FE87"/><stop offset="0.293269" stop-color="#FFFEED"/>
+            <stop offset="0.427885" stop-color="#F4FE87"/><stop offset="0.615385" stop-color="#F4FE87"/><stop offset="0.754808" stop-color="#FFFEED"/>
+            <stop offset="0.889423" stop-color="#F4FE87"/><stop offset="1" stop-color="#F4FE87"/>
+          </linearGradient>
+          <linearGradient id="hero-title" x1="201.175" y1="50.5211" x2="201.175" y2="96.2262" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B6FFFF"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="-2" width="402" height="217" fill="url(#hero-bg)"/>
+        <image href="assets/logo-box.png" x="137" y="146" width="128" height="90" preserveAspectRatio="none"/>
+        <text class="hero-lead" x="201" y="132.04" text-anchor="middle">빵에 미친 빵순이 빵돌이들이 추천하는</text>
+        <text class="hero-lead" x="201" y="153.04" text-anchor="middle">올해 가장 맛있었던 곳!</text>
+        <text class="hero-title" x="56.896" y="94.3142" fill="url(#hero-title)" stroke="#000" stroke-width="0.988525">2026 빵 결산</text>
+        <image href="assets/barcode.png" x="44" y="-51" width="316" height="106" opacity="0.8" preserveAspectRatio="none"/>
+      </svg>
     </header>
 
+    <!-- 참여자 수(서버가 participantCount 를 줄 때만) -->
+    <section class="count-sec" id="count-sec" hidden>
+      <div class="sec-head"><h2>2026 빵 결산에 참여한 빵덕후</h2></div>
+      <p class="count-num"><strong id="count-num"></strong>명</p>
+    </section>
+
+    <!-- 올해 사랑받은 빵집 TOP 20 -->
+    <section id="top-sec" hidden>
+      <div class="sec-head"><h2>올해 사랑받은 빵집 TOP 20</h2></div>
+      <ol class="toplist" id="toplist"></ol>
+    </section>
+
+    <!-- 빵잘알(인플루언서) 결산 캐러셀 -->
     <section id="featured-sec" hidden>
-      <div class="sec-head">
-        <h2>빵잘알의 올해 사랑한 빵집들</h2>
-        <p>이미지를 클릭해서 추천 빵집들을 저장해보세요!</p>
-      </div>
+      <div class="sec-head"><h2>빵잘알들의 2026 빵 결산</h2></div>
       <div class="carousel ns" id="carousel"></div>
       <div class="dots" id="dots" aria-hidden="true"></div>
     </section>
-
-    <section>
-      <div class="sec-head">
-        <h2>모두의 빵 결산</h2>
-      </div>
-      <div class="feed" id="feed"></div>
-      <div class="feed-foot" id="feed-foot" aria-live="polite"></div>
-      <div id="feed-sentinel" aria-hidden="true" style="height:1px"></div>
-    </section>
-
-    <footer class="notes">
-      <p>알아두세요</p>
-      <ul>
-        <li>빵 결산에는 빵집을 5곳까지 담을 수 있어요.</li>
-        <li>완성한 빵 결산은 이 페이지에 공개돼요.</li>
-      </ul>
-    </footer>
+    <div class="home-end" aria-hidden="true"></div>
 
     <div class="fixed-col fixed-top">
       <button type="button" class="fab-share" id="home-share" aria-label="친구에게 공유하기">
@@ -69,17 +89,11 @@
 
   <!-- 상세 -->
   <main class="view" id="v-detail" hidden>
-    <div class="topbar topbar--line">
-      <button type="button" class="back-txt" id="detail-back">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#292A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-        2026 빵 결산
-      </button>
-    </div>
     <div class="detail-body" id="detail-body"></div>
     <div class="fixed-col fixed-bottom bar" id="detail-bar" hidden>
       <div class="two">
-        <button type="button" class="btn-line" id="detail-link">링크로 공유하기</button>
-        <button type="button" class="btn-main" id="detail-image">이미지로 공유하기</button>
+        <button type="button" class="btn-line" id="detail-more">빵 결산 더보기</button>
+        <button type="button" class="btn-main" id="detail-create">나도 빵 결산하기</button>
       </div>
     </div>
   </main>
@@ -91,8 +105,7 @@
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#292A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
       <div class="topbar-title" id="create-title">나도 빵 결산하기</div>
-      <div class="topbar-step" id="create-step"></div>
-      <div class="progress"><div id="create-progress"></div></div>
+      <div class="topbar-step" aria-hidden="true"></div>
     </div>
     <div class="create-body" id="create-body"></div>
     <div class="fixed-col fixed-bottom bar">
@@ -124,7 +137,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <input type="file" id="avatar-file" accept="image/*" hidden>
 </div>
 <script src="receipt.js"></script>
 <script src="app.js"></script>
