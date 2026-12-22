@@ -494,10 +494,17 @@
     document.title = c.author.displayName + '님의 2026 빵 결산 | 빵모닝';
     body.textContent = '';
     body.appendChild(h('div', { class: 'detail-card' }, [
-      h('div', { class: 'who detail-who' }, [
-        avatar(c.author, c.id),
-        h('div', { class: 'who-text' }, [h('div', { class: 'who-name', text: c.author.displayName }), c.author.handle ? h('div', { class: 'who-handle', text: c.author.handle }) : null])
-      ]),
+      // 인플루언서 결산: 프로필 줄을 누르면 인스타그램 프로필로(핸들이 인스타그램 형식일 때만 링크)
+      (function () {
+        var ig = c.author.type === 'featured' && /^@[A-Za-z0-9._]{1,30}$/.test(c.author.handle || '') ? 'https://www.instagram.com/' + c.author.handle.slice(1) + '/' : null;
+        var kids = [
+          avatar(c.author, c.id),
+          h('div', { class: 'who-text' }, [h('div', { class: 'who-name', text: c.author.displayName }), c.author.handle ? h('div', { class: 'who-handle', text: c.author.handle }) : null])
+        ];
+        return ig
+          ? h('a', { class: 'who detail-who who-link', href: ig, target: '_blank', rel: 'noopener noreferrer', 'aria-label': c.author.displayName + ' 인스타그램 프로필 열기' }, kids)
+          : h('div', { class: 'who detail-who' }, kids);
+      })(),
       receiptBox(recOf(c), false)
     ]));
     var list = c.bakeries || [];
