@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 빵 결산 | 빵모닝</title>
+<meta name="description" content="빵에 미친 빵순이 빵돌이들이 추천하는 올해 가장 맛있었던 곳! 나만의 2026 빵 결산을 만들어 공유해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 빵 결산">
+<meta property="og:description" content="빵에 미친 빵순이 빵돌이들이 추천하는 올해 가장 맛있었던 곳!">
+<meta property="og:image" content="https://event.bbangmorning.com/wrapped/og-default.jpg">
+<meta property="og:url" content="https://event.bbangmorning.com/wrapped/">
+<meta name="theme-color" content="#17120E">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="assets/fonts/pret-m.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/pret-b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- 홈 -->
+  <main class="view" id="v-home" hidden>
+    <header class="hero">
+      <img class="hero-bg" src="assets/hero.jpg" alt="">
+      <div class="hero-shade"></div>
+      <h1 class="hero-title">2026 빵 결산</h1>
+      <p class="hero-lead"><span>빵에 미친 빵순이 빵돌이들이 추천하는</span><span>올해 가장 맛있었던 곳!</span></p>
+      <img class="hero-logo" src="assets/logo.png" alt="BB.MORNING">
+    </header>
+
+    <section id="featured-sec" hidden>
+      <div class="sec-head">
+        <h2>빵잘알의 올해 사랑한 빵집들</h2>
+        <p>이미지를 클릭해서 추천 빵집들을 저장해보세요!</p>
+      </div>
+      <div class="carousel ns" id="carousel"></div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>모두의 빵 결산</h2>
+      </div>
+      <div class="feed" id="feed"></div>
+      <div class="feed-foot" id="feed-foot" aria-live="polite"></div>
+      <div id="feed-sentinel" aria-hidden="true" style="height:1px"></div>
+    </section>
+
+    <footer class="notes">
+      <p>알아두세요</p>
+      <ul>
+        <li>빵 결산에는 빵집을 5곳까지 담을 수 있어요.</li>
+        <li>완성한 빵 결산은 이 페이지에 공개돼요.</li>
+      </ul>
+    </footer>
+
+    <div class="fixed-col fixed-top">
+      <button type="button" class="fab-share" id="home-share" aria-label="친구에게 공유하기">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#292A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>
+      </button>
+    </div>
+    <div class="fixed-col fixed-bottom">
+      <button type="button" class="cta" id="home-cta" hidden>나도 빵 결산하기</button>
+      <p class="closed" id="home-closed" hidden>이벤트가 마감됐어요</p>
+    </div>
+  </main>
+
+  <!-- 상세 -->
+  <main class="view" id="v-detail" hidden>
+    <div class="topbar topbar--line">
+      <button type="button" class="back-txt" id="detail-back">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#292A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        2026 빵 결산
+      </button>
+    </div>
+    <div class="detail-body" id="detail-body"></div>
+    <div class="fixed-col fixed-bottom bar" id="detail-bar" hidden>
+      <div class="two">
+        <button type="button" class="btn-line" id="detail-link">링크로 공유하기</button>
+        <button type="button" class="btn-main" id="detail-image">이미지로 공유하기</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 만들기 -->
+  <main class="view" id="v-create" hidden>
+    <div class="topbar">
+      <button type="button" class="icon-btn" id="create-back" aria-label="이전">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#292A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="topbar-title">나도 빵 결산하기</div>
+      <div class="topbar-step" id="create-step"></div>
+      <div class="progress"><div id="create-progress"></div></div>
+    </div>
+    <div class="create-body" id="create-body"></div>
+    <div class="fixed-col fixed-bottom bar">
+      <button type="button" class="btn-next" id="create-next">다음</button>
+      <div class="two" id="create-share" hidden>
+        <button type="button" class="btn-line" id="done-link">링크로 공유하기</button>
+        <button type="button" class="btn-main" id="done-image">이미지로 공유하기</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 안내(준비 중·오류) -->
+  <main class="view" id="v-msg" hidden>
+    <div class="msg">
+      <img src="assets/logo.png" alt="BB.MORNING" class="msg-logo">
+      <h1 id="msg-title"></h1>
+      <p id="msg-body"></p>
+      <button type="button" class="btn-main" id="msg-btn"></button>
+    </div>
+  </main>
+
+  <!-- 이미지 길게 눌러 저장(웹뷰에서 공유·다운로드가 안 될 때) -->
+  <div class="sheet" id="img-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="img-sheet-title">
+    <div class="sheet-card">
+      <p class="sheet-title" id="img-sheet-title">이미지를 길게 눌러 저장해 주세요</p>
+      <img id="img-sheet-img" alt="2026 빵 결산 이미지">
+      <button type="button" class="btn-line" id="img-sheet-close">닫기</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="avatar-file" accept="image/*" hidden>
+</div>
+<script src="receipt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

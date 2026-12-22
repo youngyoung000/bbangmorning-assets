@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>2026 빵 결산 | 빵모닝</title>
+<meta property="og:title" content="2026 빵 결산">
+<meta property="og:description" content="빵에 미친 빵순이 빵돌이들이 추천하는 올해 가장 맛있었던 곳!">
+<meta property="og:image" content="https://event.bbangmorning.com/wrapped/og-default.jpg">
+<meta name="theme-color" content="#17120E">
+<style>
+  @font-face { font-family: 'Pretendard'; font-weight: 600; src: url('../../wrapped/assets/fonts/pret-sb.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Pretendard'; font-weight: 800; src: url('../../wrapped/assets/fonts/pret-eb.woff2') format('woff2'); font-display: swap; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh; color: #FFF4E4; background: #17120E;
+    font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif; font-weight: 600; word-break: keep-all;
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(32px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  }
+  .bg { position: fixed; inset: 0; background: url('../../wrapped/assets/hero.jpg') center top / cover no-repeat; opacity: .55; }
+  .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,18,14,.2), #17120E 70%); }
+  .card { position: relative; width: 100%; max-width: 360px; display: grid; gap: 14px; text-align: center; }
+  .logo { height: 14px; width: auto; margin: 0 auto 6px; display: block; }
+  h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+  .lead { margin: 0 0 6px; font-size: 16px; line-height: 1.6; color: rgba(255,244,228,.9); }
+  .lead em { font-style: normal; color: #FFB08F; font-weight: 800; }
+  .status { margin: 0; min-height: 1.5em; font-size: 14px; color: rgba(255,244,228,.75); }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 12px 16px; border-radius: 12px; border: 0;
+    font: inherit; font-size: 16px; font-weight: 800; text-decoration: none; cursor: pointer; color: #292A2B; background: #fff; }
+  .btn-primary { background: #EB5D34; color: #fff; min-height: 56px; }
+  .btn:active { opacity: .8; }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .stores { display: grid; gap: 8px; }
+  .foot { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; color: rgba(255,244,228,.7); }
+  .foot a { color: #FFB08F; word-break: break-all; }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JK5EXMS3BD"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-JK5EXMS3BD',{transport_type:'beacon',page_title:'go-wrapped'});
+</script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <main class="card">
+    <img class="logo" src="../../wrapped/assets/logo.png" alt="BB.MORNING">
+    <h1>2026 빵 결산</h1>
+    <p class="lead" id="lead">올해 가장 맛있었던 빵집,<br><em>빵모닝 앱</em>에서 모아 볼게요</p>
+    <p class="status" id="status">앱을 여는 중이에요…</p>
+
+    <button class="btn btn-primary" id="open-app" type="button">빵모닝 앱에서 열기</button>
+
+    <div class="stores" id="stores">
+      <a class="btn" id="store-ios" href="https://apps.apple.com/kr/app/id6755493725">App Store에서 받기</a>
+      <a class="btn" id="store-aos" href="https://play.google.com/store/apps/details?id=io.ohmyapp.bbangmorning.aos">Google Play에서 받기</a>
+    </div>
+
+    <p class="foot">앱이 열리지 않으면 아래 주소로 바로 볼 수 있어요.<br><a id="page-link" href="#"></a></p>
+  </main>
+
+<script src="../attr.js"></script>
+<script>
+(function () {
+  // 결산 페이지 실제 위치 — 이 파일 기준 상대 경로라 github.io · event.bbangmorning.com 어느 쪽에서도 맞다.
+  var PAGE = new URL('../../wrapped/', location.href).href;
+  var G = window.BbangGo;
+  var params = new URLSearchParams(location.search);
+  var UTM = G.readUtm(location.search);
+
+  // 결산 페이지로 넘길 값: ?id=<10자> 또는 ?create=1 (형식이 맞을 때만). from=smartlink 로 진입 경로를 표시한다.
+  var id = params.get('id');
+  var target = [];
+  if (id && /^[0-9A-Za-z]{10}$/.test(id)) target.push('id=' + id);
+  else if (params.get('create') === '1') target.push('create=1');
+  target.push('from=smartlink');
+  var PAGE_WITH = PAGE + '?' + target.join('&');
+  var APP_PAGE = G.withUtm(PAGE_WITH, UTM);
+  var DEEP = 'bbangmorning://web?url=' + encodeURIComponent(APP_PAGE);
+  var IOS_STORE = G.appStoreUrl(UTM);
+  var AOS_STORE = G.playUrl(UTM);
+  var INTENT = 'intent://web?url=' + encodeURIComponent(APP_PAGE)
+    + '#Intent;scheme=bbangmorning;package=' + G.PKG
+    + ';S.browser_fallback_url=' + encodeURIComponent(APP_PAGE) + ';end'; // 앱이 없으면 웹 페이지로(5.6)
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var isMobile = isIOS || isAndroid;
+  var auto = !params.has('noauto');
+
+  var $ = function (x) { return document.getElementById(x); };
+  $('page-link').textContent = PAGE.replace(/^https?:\/\//, '');
+  $('page-link').href = APP_PAGE;
+  if (target[0].indexOf('id=') === 0) $('lead').innerHTML = '친구의 2026 빵 결산이 도착했어요!<br><em>빵모닝 앱</em>에서 열어 볼게요';
+  else if (target[0] === 'create=1') $('lead').innerHTML = '나만의 2026 빵 결산,<br><em>빵모닝 앱</em>에서 만들어 보세요';
+  if (isIOS) $('store-aos').hidden = true;
+  if (isAndroid) $('store-ios').hidden = true;
+  $('store-ios').href = IOS_STORE;
+  $('store-aos').href = AOS_STORE;
+  var GO_EXTRA = { os: isIOS ? 'ios' : (isAndroid ? 'android' : 'other'), in_app_browser: G.inAppBrowser(ua), link_to: target[0].indexOf('id=') === 0 ? 'wrapped_detail' : (target[0] === 'create=1' ? 'wrapped_create' : 'wrapped_home') };
+  $('store-ios').addEventListener('click', function () { G.trackRedirect('app_store', GO_EXTRA); });
+  $('store-aos').addEventListener('click', function () { G.trackRedirect('play_store', GO_EXTRA); });
+
+  var timer = null;
+  function cancelFallback() { if (timer) { clearTimeout(timer); timer = null; } }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) cancelFallback(); });
+  window.addEventListener('pagehide', cancelFallback);
+  window.addEventListener('blur', cancelFallback);
+  function setStatus(t) { $('status').textContent = t; }
+
+  function openApp() {
+    cancelFallback();
+    if (isMobile) G.trackRedirect('app', GO_EXTRA);
+    if (isAndroid) {
+      setStatus('앱을 여는 중이에요…');
+      location.href = INTENT;
+      // 앱이 없거나 intent: 를 막는 브라우저면 웹 페이지로(결산은 웹에서도 만들 수 있다).
+      timer = setTimeout(function () { if (!document.hidden) { setStatus('앱이 없다면 웹에서 바로 볼 수 있어요.'); location.href = APP_PAGE; } }, 2500);
+      return;
+    }
+    if (isIOS) {
+      setStatus('앱을 여는 중이에요…');
+      location.href = DEEP;
+      timer = setTimeout(function () { if (!document.hidden) { setStatus('앱이 없다면 웹에서 바로 볼 수 있어요.'); location.href = APP_PAGE; } }, 1800);
+      return;
+    }
+    location.replace(APP_PAGE);
+  }
+  $('open-app').addEventListener('click', openApp);
+
+  if (!isMobile) {
+    setStatus('PC에서는 웹 페이지로 이동해요.');
+    $('open-app').textContent = '웹에서 2026 빵 결산 보기';
+    if (auto) location.replace(APP_PAGE);
+  } else if (auto) {
+    openApp();
+  } else {
+    setStatus('');
+  }
+})();
+</script>
+</body>
+</html>
