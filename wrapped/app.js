@@ -503,7 +503,7 @@
     var list = c.bakeries || [];
     // 12차: 직접 입력 줄은 bakeries 에 없다 — 실제 빵집이 하나도 없으면 리스트 영역을 그리지 않는다
     if (list.length) {
-      body.appendChild(h('div', { class: 'list-head' }, [h('h2', { text: '빵집 리스트' }), h('span', { text: (typeof c.bakeryCount === 'number' ? c.bakeryCount : list.length) + '곳' }) /* 서버 계약: n곳 = bakeryCount(영수증 줄 수, 직접 입력 포함) */]));
+      body.appendChild(h('div', { class: 'list-head' }, [h('h2', { text: '빵집 리스트' }), h('span', { text: list.length + '곳' }) /* PM 결정(12-22): 아래 목록에 보이는 수(bakeries 길이) — bakeryCount 아님 */]));
       var wrap = h('div', { class: 'blist' });
       list.forEach(function (b) { wrap.appendChild(detailRow(b)); });
       body.appendChild(wrap);
