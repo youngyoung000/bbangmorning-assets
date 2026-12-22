@@ -2,6 +2,7 @@
  * 2026 빵 결산 — 영수증 그리기(캔버스 한 벌로 미리보기·저장 모두 처리)
  *
  * 좌표 기준: design-v2/Receipt.dc.html (cqw 단위, 1cqw = 폭의 1%). 저장 해상도 1080×1350(4:5).
+ * 13차(12-22): 피그마 템플릿 3종 갱신 — design-v4/t1~t3.svg 의 수치를 절대 px(1080×1350, 글자는 기준선 y)로 옮겼다.
  * 미리보기는 같은 함수를 작은 캔버스에 축척만 바꿔 호출한다 → 미리보기와 저장물이 같은 모양.
  *
  * rec = { theme:'t1'|'t2'|'t3', nick, desc, bg: 배경 URL|null, items: ['빵집 이름', ...] }
@@ -15,24 +16,57 @@
   var DEFAULT_DESC = '올해 내가 사랑한 빵집들';
 
   var FONTS = {
+    pretR: { css: '"Pretendard"', weight: 400 },
     pretM: { css: '"Pretendard"', weight: 500 },
     pretSB: { css: '"Pretendard"', weight: 600 },
-    ypair: { css: '"YPair"', weight: 400 },
-    sinyar: { css: '"Sinyar"', weight: 400 },
-    tvc: { css: '"TVC"', weight: 400 },
-    kyobo: { css: '"Kyobo"', weight: 400 },
-    ownglyph: { css: '"Ownglyph"', weight: 400 }
+    chosungu: { css: '"ChosunGu"', weight: 400 },     // t1 제목(조선굴림체, 제목 글자만 서브셋)
+    seoulcyber: { css: '"SeoulCyber"', weight: 400 }, // t2 제목(서울사이버대학체 5 Bold, 제목 글자만 서브셋)
+    kubulim: { css: '"Kubulim"', weight: 400 },       // t3 제목(배달의민족 꾸불림체, 제목 글자만 서브셋)
+    sinyar: { css: '"Sinyar"', weight: 400 },         // t2 리스트(신야르체 B)
+    ownglyph: { css: '"Ownglyph"', weight: 400 }      // t3 리스트(온글잎 해솜체)
   };
   var FALLBACK = ', "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
 
-  // 테마별 값(Receipt.dc.html renderVals 그대로)
-  var THEME = {
-    t1: { cardBg: '#f1ebc7', border: 0, titleFont: 'ypair', titleSize: 7.31, titleTop: 5.86, descTop: 17.13, nickTop: 20.37, logoLeft: 10.65, logoTop: 82.59, footTop: 98.61 },
-    t2: { cardBg: '#ffffff', border: 0.28, titleFont: 'sinyar', titleSize: 8.33, titleColor: '#d9fb5f', titleStroke: '#000', titleStrokeW: 2, titleTop: 5.09, descTop: 16.85, nickTop: 20.09, logoLeft: 10.37, logoTop: 82.31, footTop: 98.33 },
-    t3: { cardBg: '#ffffff', border: 0, titleFont: 'tvc', titleSize: 6.48, titleTop: 6.39, descTop: 17.13, nickTop: 20.37, logoLeft: 10.65, logoTop: 82.59, footTop: 98.61 }
+  // ── 템플릿 수치(13차, design-v4/t1~t3.svg 그대로 — 1080×1350 절대 px, y 는 글자 기준선) ──
+  var CARD = { x: 235, y: 101, w: 610, h: 1149 };
+  var FOOT = { text: '빵모닝 앱에서 2026 빵 결산하기', size: 24 };
+  var T = {
+    t1: {
+      shade: 0.5,
+      title: { text: '\u26052026 빵 결산\u2605', font: 'chosungu', size: 96, boxX: 172, boxY: 150, boxH: 125, padX: 28, base: 247.06, bg: '#FF4701' },
+      desc: 350.031, nick: 385.031, ink: '#fff',
+      // 리스트: Pretendard 64 흰색 + 검정 바깥 선 3, 자간 -0.1em, 이름 x 397, 기준선 528.25 + 115n.
+      // 번호 'N.' 은 이름보다 74px 왼쪽(t1.png 실측). 블록(번호~가장 긴 이름)을 가로 가운데에 둔다(PM 요구), 최대 폭 920.
+      list: { size: 64, sp: -0.1, base0: 528.25, step: 115, markerToName: 74, maxBlockW: 920, stroke: 3 },
+      logoY: 1009, footBase: 1206.03
+    },
+    t2: {
+      shade: 0.3,
+      title: { text: '2026 빵 결산', font: 'seoulcyber', size: 80, sp: -0.08, x: 321.069, base: 252.867, gradY0: 186.667, gradY1: 255.556, stroke: 1.5 },
+      desc: 310.031, nick: 345.031, ink: '#000',
+      rows: { x: 324.5, y: 469.5, w: 432, h: 81, step: 101, numX: 348, nameX: 403, base0: 524.274, size: 52, padR: 23 },
+      logoY: 993, footBase: 1190.03,
+      stops: [[0, '#F4FE87'], [0.168269, '#F4FE87'], [0.240385, '#FFFEED'], [0.365385, '#F4FE87'], [0.581731, '#F4FE87'], [0.711538, '#FFFEED'], [0.875, '#F4FE87'], [1, '#F4FE87']],
+      // 별 3개: 피그마 SVG path 그대로(채움 + 안쪽 2px 검정 선)
+      stars: [
+        { fill: '#B9ABFF', d: 'M333.195 287.019L341.025 313.015L365.817 324.081L343.512 339.561L340.649 366.559L319.035 350.13L292.473 355.75L301.419 330.116L287.866 306.591L315.009 307.178L333.195 287.019Z' },
+        { fill: '#D9FB5F', d: 'M757.143 1001.28L767.196 1030.03L795.519 1041.2L771.291 1059.65L769.413 1090.04L744.385 1072.69L714.901 1080.3L723.662 1051.14L707.318 1025.45L737.76 1024.77L757.143 1001.28Z' },
+        { fill: '#B6FEFE', d: 'M387.178 345.115L395.908 357.547L411.023 359.065L401.897 371.21L405.124 386.054L390.754 381.128L377.634 388.784L377.878 373.595L366.542 363.482L381.063 359.021L387.178 345.115Z' }
+      ],
+      border: 3
+    },
+    t3: {
+      shade: 0.3,
+      title: { text: '2026 빵 결산', font: 'kubulim', size: 80, sp: -0.04, x: 337.089, base: 236.4 },
+      desc: 310.031, nick: 345.031, ink: '#000',
+      list: { size: 60, numX: 350, nameX: 438, base0: 526, step: 103, nameMaxX: 770 },
+      // 종이(paper.jpg): 피그마 'image 41' 상자(159,100 761×1150, 카드 밖은 잘림)
+      paper: { x: 159, y: 100, w: 761, h: 1150 },
+      // 빨간 선(swirl.png = 피그마 마스크 결과를 잘라 둔 그림 203×88): 마스크 상자 x 438, y 369 / 979
+      swirls: [369, 979], swirlX: 438,
+      logoY: 993, footBase: 1190.03
+    }
   };
-  var CARD = { left: 21.76, top: 9.35, w: 56.48, h: 106.39 };
-  var T2_BGS = ['#d9fb5f', '#ff7ab5', '#ff7ab5', '#d9fb5f', '#ff7ab5'];
 
   // ── 글꼴 ──────────────────────────────────────────────────────────
   var fontsReady = null;
@@ -131,12 +165,7 @@
     if (!url) return dfltBg(hadPhoto);
     return loadCors(url).then(function (im) { return im ? { im: im, cors: true, fallback: false } : dfltBg(true); });
   }
-  var T2_STARS = [
-    { img: 'star1', left: 35.82, top: 173.82, side: 100.35, box: 84, rot: 12.65 },
-    { img: 'star2', left: 125.79, top: 238.79, side: 51.41, box: 47, rot: -5.67 },
-    { img: 'star3', left: 456.2, top: 889, side: 109.31, box: 94.21, rot: 10.13 }
-  ];
-  var STICKERS = ['baguette.png', 'swirl.png', 'paper.jpg', 'logo-box.png', 'star1.svg', 'star2.svg', 'star3.svg'];
+  var STICKERS = ['swirl.png', 'paper.jpg', 'logo-box.png'];
   var stickersReady = null;
   function loadStickers() {
     if (stickersReady) return stickersReady;
@@ -174,38 +203,137 @@
     }
     return g.slice(0, lo).join('') + '…';
   }
-  /**
-   * CSS 줄 상자(top, line-height)와 같은 위치에 글자를 놓는다.
-   * 반행간 = (줄 높이 − (ascent+descent))/2, 기준선 = top + 반행간 + ascent.
-   */
-  function baselineY(ctx, top, lineH) {
-    var m = ctx.measureText('가Ag');
-    var asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
-    if (!(asc > 0)) { var sz = parseFloat(ctx.font.split('px')[0].split(' ').pop()); asc = sz * 0.8; desc = sz * 0.2; }
-    return top + (lineH - (asc + desc)) / 2 + asc;
+  // ── 자간(letter-spacing) — 캔버스 letterSpacing 은 브라우저마다 지원이 달라 글자 단위로 직접 놓는다 ──
+  function spacedWidth(ctx, text, sp) {
+    var g = graphemes(text), w = 0;
+    for (var i = 0; i < g.length; i++) w += ctx.measureText(g[i]).width + (i < g.length - 1 ? sp : 0);
+    return w;
   }
-  function textLine(ctx, text, opts) {
-    // opts: font, sizeCq, top(px), left(px), width(px), align, color
-    ctx.font = font(opts.font, opts.sizeCq);
-    ctx.fillStyle = opts.color || '#000';
-    ctx.textBaseline = 'alphabetic';
-    // opts.stroke: 글자 외곽선 색(opts.strokeW 두께). 선을 먼저 긋고 채움을 위에 얹어 바깥쪽 절반만 보이게 한다
-    // (Figma 의 바깥 정렬 선과 같음 — 채움 위에 그으면 라임 면적이 Figma 보다 36% 줄어든다. 6차 실측).
-    if (opts.stroke) { ctx.strokeStyle = opts.stroke; ctx.lineWidth = opts.strokeW || 2; ctx.lineJoin = 'round'; }
-    var lineH = opts.sizeCq * CQ * (opts.lh || 1.3);
-    var y = baselineY(ctx, opts.top, lineH);
-    var t = opts.width ? fit(ctx, text, opts.width) : text;
-    if (opts.align === 'center') {
-      ctx.textAlign = 'center';
-      if (opts.stroke) ctx.strokeText(t, opts.left + opts.width / 2, y);
-      ctx.fillText(t, opts.left + opts.width / 2, y);
-    } else {
-      ctx.textAlign = 'left';
-      if (opts.stroke) ctx.strokeText(t, opts.left, y);
-      ctx.fillText(t, opts.left, y);
+  function fitSpaced(ctx, text, maxW, sp) {
+    if (spacedWidth(ctx, text, sp) <= maxW) return text;
+    var g = graphemes(text), lo = 0, hi = g.length;
+    while (lo < hi) {
+      var mid = (lo + hi + 1) >> 1;
+      if (spacedWidth(ctx, g.slice(0, mid).join('') + '…', sp) <= maxW) lo = mid; else hi = mid - 1;
     }
+    return g.slice(0, lo).join('') + '…';
+  }
+  /** 왼쪽 x 에서 시작해 글자마다 sp 만큼 띄워 그린다. mode: 'fill' | 'stroke' */
+  function drawSpaced(ctx, text, x, y, sp, mode) {
+    var g = graphemes(text);
     ctx.textAlign = 'left';
-    return ctx.measureText(t).width;
+    for (var i = 0; i < g.length; i++) {
+      if (mode === 'stroke') ctx.strokeText(g[i], x, y); else ctx.fillText(g[i], x, y);
+      x += ctx.measureText(g[i]).width + sp;
+    }
+  }
+
+  /**
+   * 기준선 y 에 글자를 놓는다(피그마 SVG 의 tspan x/y 와 같은 기준).
+   * o: { font, size(px), x, y, align:'left'|'center', color, sp(em 단위 자간), maxW, stroke, strokeW(바깥으로 보이는 두께) }
+   * 자간이 있으면 글자 단위로 놓는다. 선(stroke)은 먼저 두 배 두께로 긋고 채움을 얹어 바깥쪽만 보이게 한다(피그마 바깥 선).
+   */
+  function textAt(ctx, text, o) {
+    ctx.font = font(o.font, o.size / CQ);
+    ctx.textBaseline = 'alphabetic';
+    var sp = (o.sp || 0) * o.size;
+    var t = o.maxW ? (sp ? fitSpaced(ctx, text, o.maxW, sp) : fit(ctx, text, o.maxW)) : text;
+    var w = spacedWidth(ctx, t, sp);
+    var x = o.align === 'center' ? o.x - w / 2 : o.x;
+    if (o.stroke) {
+      ctx.strokeStyle = o.stroke; ctx.lineWidth = (o.strokeW || 1) * 2; ctx.lineJoin = 'round';
+      drawSpaced(ctx, t, x, o.y, sp, 'stroke');
+    }
+    ctx.fillStyle = o.color || '#000';
+    drawSpaced(ctx, t, x, o.y, sp, 'fill');
+    return w;
+  }
+  function descNick(ctx, rec, th) {
+    textAt(ctx, rec.desc || DEFAULT_DESC, { font: 'pretM', size: 24, x: BASE_W / 2, y: th.desc, align: 'center', color: th.ink, maxW: 560 });
+    textAt(ctx, '@' + (rec.nick || ''), { font: 'pretM', size: 24, x: BASE_W / 2, y: th.nick, align: 'center', color: th.ink, maxW: 560 });
+  }
+  function footer(ctx, S, th) {
+    var L = S['logo-box'];
+    if (L) ctx.drawImage(L, 350, th.logoY, 380, 380 * (L.naturalHeight / L.naturalWidth));
+    textAt(ctx, FOOT.text, { font: 'pretSB', size: FOOT.size, x: BASE_W / 2, y: th.footBase, align: 'center', color: th.ink });
+  }
+
+  // ── t1 '심플이즈더베스트' — 카드 없음 ──
+  function paintT1(ctx, rec, S, th) {
+    var ti = th.title;
+    ctx.font = font(ti.font, ti.size / CQ);
+    var tw = ctx.measureText(ti.text).width, boxW = Math.round(tw + ti.padX * 2);
+    ctx.fillStyle = ti.bg;
+    ctx.fillRect(Math.round((BASE_W - boxW) / 2), ti.boxY, boxW, ti.boxH);
+    textAt(ctx, ti.text, { font: ti.font, size: ti.size, x: BASE_W / 2, y: ti.base, align: 'center', color: '#fff' });
+    descNick(ctx, rec, th);
+    // 리스트: 번호+이름 블록 전체(가장 긴 줄의 실제 폭)를 가로 가운데에. 줄끼리는 왼쪽 정렬(번호 열 맞춤).
+    var L = th.list, sp = L.sp * L.size;
+    ctx.font = font('pretR', L.size / CQ);
+    var items = (rec.items || []).slice(0, 5);
+    var names = items.map(function (n) { return fitSpaced(ctx, n, L.maxBlockW - L.markerToName, sp); });
+    var widest = names.reduce(function (m, n) { return Math.max(m, spacedWidth(ctx, n, sp)); }, 0);
+    var markerX = (BASE_W - (L.markerToName + widest)) / 2, nameX = markerX + L.markerToName;
+    names.forEach(function (n, i) {
+      var y = L.base0 + i * L.step, o = { font: 'pretR', size: L.size, sp: L.sp, y: y, color: '#fff', stroke: '#000', strokeW: L.stroke };
+      textAt(ctx, (i + 1) + '.', Object.assign({ x: markerX }, o));
+      textAt(ctx, n, Object.assign({ x: nameX }, o));
+    });
+    footer(ctx, S, th);
+  }
+
+  // ── t2 '힙생힙사' ──
+  function paintT2(ctx, rec, S, th) {
+    var g = ctx.createLinearGradient(0, CARD.y, 0, CARD.y + CARD.h);
+    th.stops.forEach(function (st) { g.addColorStop(st[0], st[1]); });
+    ctx.fillStyle = g; ctx.fillRect(CARD.x, CARD.y, CARD.w, CARD.h);
+    footer(ctx, S, th);
+    descNick(ctx, rec, th);
+    // 리스트 줄: 흰 채움 + 1px 검정 테두리, 번호·이름은 신야르체 B 52
+    var R = th.rows;
+    (rec.items || []).slice(0, 5).forEach(function (name, i) {
+      var y = R.y + i * R.step;
+      ctx.fillStyle = '#fff'; ctx.fillRect(R.x, y, R.w, R.h);
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.strokeRect(R.x, y, R.w, R.h);
+      var base = R.base0 + i * R.step;
+      textAt(ctx, String(i + 1), { font: 'sinyar', size: R.size, x: R.numX, y: base });
+      textAt(ctx, name, { font: 'sinyar', size: R.size, x: R.nameX, y: base, maxW: R.x + R.w - R.padR - R.nameX });
+    });
+    // 제목: 자간 -0.08em, 세로 그라데이션(흰색→#B6FFFF), 검정 선 1.5(피그마 SVG 는 채움 위에 가운데 선)
+    var ti = th.title, tg = ctx.createLinearGradient(0, ti.gradY0, 0, ti.gradY1);
+    tg.addColorStop(0, '#ffffff'); tg.addColorStop(1, '#B6FFFF');
+    ctx.font = font(ti.font, ti.size / CQ);
+    var sp = ti.sp * ti.size;
+    ctx.fillStyle = tg; drawSpaced(ctx, ti.text, ti.x, ti.base, sp, 'fill');
+    ctx.strokeStyle = '#000'; ctx.lineWidth = ti.stroke; ctx.lineJoin = 'round';
+    drawSpaced(ctx, ti.text, ti.x, ti.base, sp, 'stroke');
+    // 별: 채움 + 안쪽 검정 선(피그마 2px 선을 도형 안쪽으로 마스크 → 보이는 두께 1px)
+    if (root.Path2D) th.stars.forEach(function (st) {
+      var p = new Path2D(st.d);
+      ctx.fillStyle = st.fill; ctx.fill(p);
+      ctx.save(); ctx.clip(p); ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.stroke(p); ctx.restore();
+    });
+    // 카드 테두리 3px(안쪽)
+    ctx.strokeStyle = '#000'; ctx.lineWidth = th.border;
+    ctx.strokeRect(CARD.x + th.border / 2, CARD.y + th.border / 2, CARD.w - th.border, CARD.h - th.border);
+  }
+
+  // ── t3 '꾸안꾸' ──
+  function paintT3(ctx, rec, S, th) {
+    ctx.fillStyle = '#fff'; ctx.fillRect(CARD.x, CARD.y, CARD.w, CARD.h);
+    var P = th.paper;
+    cover(ctx, S.paper, P.x, P.y, P.w, P.h);
+    if (S.swirl) th.swirls.forEach(function (y) { ctx.drawImage(S.swirl, th.swirlX, y, S.swirl.naturalWidth, S.swirl.naturalHeight); });
+    footer(ctx, S, th);
+    descNick(ctx, rec, th);
+    var ti = th.title;
+    textAt(ctx, ti.text, { font: ti.font, size: ti.size, sp: ti.sp, x: ti.x, y: ti.base });
+    var L = th.list;
+    (rec.items || []).slice(0, 5).forEach(function (name, i) {
+      var y = L.base0 + i * L.step;
+      textAt(ctx, (i + 1) + '.', { font: 'ownglyph', size: L.size, x: L.numX, y: y });
+      textAt(ctx, name, { font: 'ownglyph', size: L.size, x: L.nameX, y: y, maxW: L.nameMaxX - L.nameX });
+    });
   }
 
   // ── 본체 ──────────────────────────────────────────────────────────
@@ -214,117 +342,21 @@
    * 배경 사진을 못 읽으면 기본 배경으로 대신 그린다(prepare → loadBg, 8차).
    */
   function paint(ctx, rec, assets, bg) {
-    var th = THEME[rec.theme] || THEME.t1;
-    var S = assets;
-    var c = function (v) { return v * CQ; };
-    // 글자 굵기(6차): 맥 크롬은 캔버스 글자를 CoreText 로 래스터하며 글꼴 스무딩(획 팽창)을 얹어 Figma 보다 15~24% 굵게 나온다.
-    // geometricPrecision 은 힌팅·스무딩 없이 윤곽 그대로 그리게 해서 Figma 와 같은 굵기가 된다(잉크량 ±1%).
-    // 이 속성이 없는 브라우저(사파리·iOS 웹뷰)는 원래 스무딩 팽창이 없어 그대로 둔다.
+    var key = T[rec.theme] ? rec.theme : 't1'; // 모르는 테마는 t1
+    var th = T[key];
+    // 글자 굵기(6차): 맥 크롬의 글꼴 스무딩 팽창을 없애 피그마와 같은 굵기로(사파리·iOS 웹뷰는 원래 팽창 없음).
     if ('textRendering' in ctx) ctx.textRendering = 'geometricPrecision';
-
-    // 배경 + 어둡게
     ctx.fillStyle = '#3a2a22';
     ctx.fillRect(0, 0, BASE_W, BASE_H);
     cover(ctx, bg, 0, 0, BASE_W, BASE_H);
-    ctx.fillStyle = 'rgba(16,16,16,.3)';
+    ctx.fillStyle = 'rgba(16,16,16,' + th.shade + ')';
     ctx.fillRect(0, 0, BASE_W, BASE_H);
-
-    // 카드
-    var cx = c(CARD.left), cy = c(CARD.top), cw = c(CARD.w), ch = c(CARD.h);
     ctx.save();
-    ctx.beginPath(); ctx.rect(cx, cy, cw, ch); ctx.clip();
-    ctx.fillStyle = th.cardBg;
-    ctx.fillRect(cx, cy, cw, ch);
-    if (rec.theme === 't3') cover(ctx, S.paper, cx, cy, cw, ch);
-    var bd = th.border ? c(th.border) : 0;
-    if (bd) {
-      ctx.strokeStyle = '#000'; ctx.lineWidth = bd;
-      ctx.strokeRect(cx + bd / 2, cy + bd / 2, cw - bd, ch - bd);
-    }
-    // CSS 와 같게: 절대 위치 자식은 테두리 안쪽(padding box)이 원점이다(t2 테두리 .28cqw 만큼 안으로).
-    ctx.translate(cx + bd, cy + bd);
-    cw -= bd * 2;
-
-    // 로고(로고 상자 비율 그대로)
-    if (S['logo-box']) {
-      var lw = c(35.19), lh = lw * (S['logo-box'].naturalHeight / S['logo-box'].naturalWidth);
-      ctx.drawImage(S['logo-box'], c(th.logoLeft), c(th.logoTop), lw, lh);
-    }
-    textLine(ctx, '빵모닝 앱에서 2026 빵 결산하기', { font: 'pretSB', sizeCq: 2.22, top: c(th.footTop), left: 0, width: cw, align: 'center' });
-    textLine(ctx, '2026 빵 결산', { font: th.titleFont, sizeCq: th.titleSize, top: c(th.titleTop), left: 0, width: cw, align: 'center', color: th.titleColor, stroke: th.titleStroke, strokeW: th.titleStrokeW });
-    textLine(ctx, rec.desc || DEFAULT_DESC, { font: 'pretM', sizeCq: 2.22, top: c(th.descTop), left: c(3), width: cw - c(6), align: 'center' });
-    textLine(ctx, '@' + (rec.nick || ''), { font: 'pretM', sizeCq: 2.22, top: c(th.nickTop), left: c(3), width: cw - c(6), align: 'center' });
-
-    var items = (rec.items || []).slice(0, 5);
-    if (rec.theme === 't2') {
-      var x2 = c(7.96), w2 = c(40.09), y2 = c(33.8);
-      var bw = c(0.09), padY = c(0.56), padX = c(2.13), fs2 = 4.81;
-      var rowH = fs2 * CQ * 1.3 + padY * 2 + bw * 2;
-      items.forEach(function (name, i) {
-        ctx.fillStyle = T2_BGS[i % 5];
-        ctx.fillRect(x2, y2, w2, rowH);
-        ctx.strokeStyle = '#000'; ctx.lineWidth = bw;
-        ctx.strokeRect(x2 + bw / 2, y2 + bw / 2, w2 - bw, rowH - bw);
-        var tx = x2 + bw + padX, ty = y2 + bw + padY;
-        var nw = textLine(ctx, String(i + 1), { font: 'sinyar', sizeCq: fs2, top: ty, left: tx });
-        var nx = tx + nw + c(3.43);
-        textLine(ctx, name, { font: 'sinyar', sizeCq: fs2, top: ty, left: nx, width: x2 + w2 - bw - padX - nx });
-        y2 += rowH + c(1.76);
-      });
-      // 별 스티커 3개(Figma t2-v2): 좌표는 카드 안쪽 px(1080 기준). 바운딩 상자 가운데를 축으로 회전한
-      // 정사각 상자 안에 inset 0 / 2.45% / 9.55% / 2.45% 로 svg 를 그린다. 카드 밖으로 나간 부분은 카드에 잘린다.
-      T2_STARS.forEach(function (st) {
-        var im = S[st.img]; if (!im) return;
-        ctx.save();
-        ctx.translate(st.left + st.side / 2, st.top + st.side / 2);
-        ctx.rotate(st.rot * Math.PI / 180);
-        var b = st.box;
-        ctx.drawImage(im, -b / 2 + b * 0.0245, -b / 2, b * (1 - 0.049), b * (1 - 0.0955));
-        ctx.restore();
-      });
-    } else if (rec.theme === 't3') {
-      if (S.swirl) {
-        var sw = c(18.74), sh = sw * (S.swirl.naturalHeight / S.swirl.naturalWidth);
-        ctx.drawImage(S.swirl, c(19.17), c(24.83), sw, sh);
-        ctx.drawImage(S.swirl, c(19.17), c(81.36), sw, sh);
-      }
-      var y3 = c(34.07), fs3 = 5.56;
-      items.forEach(function (name, i) {
-        textLine(ctx, (i + 1) + '.', { font: 'ownglyph', sizeCq: fs3, top: y3, left: c(10.65) });
-        textLine(ctx, name, { font: 'ownglyph', sizeCq: fs3, top: y3, left: c(10.65 + 3.8 + 4.35), width: c(30.74) });
-        y3 += fs3 * CQ * 1.3 + c(2.31);
-      });
-    } else {
-      // t1 크림 카드: 위아래 선 + 노란 번호 스티커
-      ctx.fillStyle = '#000';
-      ctx.fillRect(c(4.54), c(31.85), c(47.41), c(0.19));
-      ctx.fillRect(c(4.54), c(78.89), c(47.41), c(0.19));
-      var y1 = c(36.57), d = c(5.93);
-      items.forEach(function (name, i) {
-        var ccx = c(8.33) + d / 2, ccy = y1 + d / 2;
-        ctx.fillStyle = '#fce652';
-        ctx.beginPath(); ctx.arc(ccx, ccy, d / 2, 0, Math.PI * 2); ctx.fill();
-        // 번호: 원 안 가운데(줄 높이 1)
-        ctx.font = font('kyobo', 3.7); ctx.fillStyle = '#000'; ctx.textAlign = 'center';
-        ctx.fillText(String(i + 1), ccx, baselineY(ctx, ccy - c(3.7) / 2, c(3.7)));
-        ctx.textAlign = 'left';
-        var lhN = 4.81 * CQ * 1.3;
-        textLine(ctx, name, { font: 'kyobo', sizeCq: 4.81, top: ccy - lhN / 2, left: c(8.33) + d + c(3.8), width: c(30.74) });
-        y1 += d + c(2.04);
-      });
-    }
+    if (key !== 't1') { ctx.beginPath(); ctx.rect(CARD.x, CARD.y, CARD.w, CARD.h); ctx.clip(); }
+    if (key === 't1') paintT1(ctx, rec, assets, th);
+    else if (key === 't2') paintT2(ctx, rec, assets, th);
+    else paintT3(ctx, rec, assets, th);
     ctx.restore();
-
-    // 카드 밖으로 걸친 스티커
-    if (rec.theme === 't1' && S.baguette) {
-      var gw = c(48.06), gh = gw * (S.baguette.naturalHeight / S.baguette.naturalWidth);
-      var gx = c(51.96), gy = c(72.8);
-      ctx.save();
-      ctx.translate(gx + gw / 2, gy + gh / 2);
-      ctx.rotate(3.67 * Math.PI / 180);
-      ctx.drawImage(S.baguette, -gw / 2, -gh / 2, gw, gh);
-      ctx.restore();
-    }
   }
 
   // forExport: 저장·공유용(항상 CORS 이미지만 → 별도 캔버스가 오염되지 않음). 아니면 화면 표시용.

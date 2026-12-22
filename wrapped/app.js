@@ -24,7 +24,7 @@
   var BRIDGE_AT_START = !!window.BbangmorningBridge;
   var BRIDGE_MAX_B64 = 3 * 1024 * 1024;
   var AV_COLORS = ['#C9431C', '#3D5A80', '#1E7A46', '#8A4FB3', '#B0356B'];
-  var THEME_LABEL = { t1: '따뜻하게', t2: '힙하게', t3: '끄적끄적' };
+  var THEME_LABEL = { t1: '심플이즈더베스트', t2: '힙생힙사', t3: '꾸안꾸' }; // 13차 이름 변경(id 는 그대로)
 
   var Q0 = new URLSearchParams(location.search);
   var IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);

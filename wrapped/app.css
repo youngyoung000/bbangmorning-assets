@@ -7,10 +7,11 @@
 @font-face{font-family:'Pretendard';font-weight:600;src:url(assets/fonts/pret-sb.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Pretendard';font-weight:700;src:url(assets/fonts/pret-b.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Pretendard';font-weight:800;src:url(assets/fonts/pret-eb.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'YPair';src:url(assets/fonts/ypair.woff2) format('woff2');font-display:block}
-@font-face{font-family:'TVC';src:url(assets/fonts/tvc.woff2) format('woff2');font-display:block}
+/* 13차: 이미지 템플릿 제목 글꼴(제목 글자만 서브셋) — 고령딸기체(t1)·서울사이버대학체 5 Bold(t2)·배달의민족 꾸불림체(t3) */
+@font-face{font-family:'ChosunGu';src:url(assets/fonts/chosungu.woff2) format('woff2');font-display:block}
+@font-face{font-family:'SeoulCyber';src:url(assets/fonts/seoulcyber.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Kubulim';src:url(assets/fonts/kubulim.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Sinyar';src:url(assets/fonts/sinyar.woff2) format('woff2');font-display:block}
-@font-face{font-family:'Kyobo';src:url(assets/fonts/kyobo.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Ownglyph';src:url(assets/fonts/ownglyph.woff2) format('woff2');font-display:block}
 
 :root{
