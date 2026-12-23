@@ -26,7 +26,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="assets/fonts/pret-m.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/pret-b.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=1223f">
+<link rel="stylesheet" href="app.css?v=1223g">
 </head>
 <body>
 <div class="app" id="app">
@@ -100,13 +100,7 @@
 
   <!-- 만들기 -->
   <main class="view" id="v-create" hidden>
-    <div class="topbar">
-      <button type="button" class="icon-btn" id="create-back" aria-label="이전">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#292A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-      </button>
-      <div class="topbar-title" id="create-title">나도 빵 결산하기</div>
-      <div class="topbar-step" aria-hidden="true"></div>
-    </div>
+    <!-- 16차(PM 12-23): 앱 웹뷰의 상단 헤더와 겹쳐 페이지 자체 헤더(뒤로가기·제목)는 두지 않는다. 뒤로가기는 앱 헤더·기기 뒤로가기(history) -->
     <div class="create-body" id="create-body"></div>
     <div class="fixed-col fixed-bottom bar">
       <button type="button" class="btn-next" id="create-next">다음</button>
@@ -138,7 +132,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="receipt.js?v=1223f"></script>
-<script src="app.js?v=1223f"></script>
+<script src="receipt.js?v=1223g"></script>
+<script src="app.js?v=1223g"></script>
 </body>
 </html>

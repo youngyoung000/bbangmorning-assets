@@ -949,12 +949,6 @@
     drawCreate();
   }
   function goStep(step, replace) { nav({ v: 'create', step: step, cid: S.create.cid }, replace); }
-  $('create-back').addEventListener('click', function () { leaveCreate(); });
-  function leaveCreate() {
-    // 홈은 history 맨 아래에 있을 수도(스마트링크 진입) 없을 수도 있다 → 항상 홈으로 교체 이동.
-    S.inAppNav = 0;
-    nav({ v: 'home' }, true);
-  }
   $('create-next').addEventListener('click', function () {
     var d = S.create;
     if (!canNext()) return;
@@ -976,10 +970,7 @@
   function drawCreate() {
     var d = S.create;
     if (d.drawnStep !== d.step) { d.drawnStep = d.step; clearToast(); window.scrollTo(0, 0); } // 단계가 바뀌면 이전 안내를 지우고 맨 위로
-    // 12차(5): 완성 화면 제목은 '2026 빵 결산'이고 누르면 홈으로. 1~4단계 제목은 누를 수 없다(입력 중 실수로 나가지 않게).
-    var tt = $('create-title'); tt.textContent = '';
-    if (d.step === 5) tt.appendChild(h('button', { type: 'button', class: 'title-home', text: '2026 빵 결산', onclick: leaveCreate }));
-    else tt.textContent = '나도 빵 결산하기';
+    // 16차: 만들기·완성 화면 상단 헤더 없음(앱 헤더와 겹침) — 뒤로가기는 history(만들기 → 이전 화면, 완성 → 홈)
     var body = $('create-body'); body.textContent = '';
     if (d.step === 1) drawPick(body);
     else drawDone(body);
