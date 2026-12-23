@@ -1176,10 +1176,8 @@
         S.config.createEnabled = c.createEnabled === true;
         if (c.limits) S.config.limits = Object.assign(S.config.limits, c.limits);
         if (c.defaultDescription) S.config.defaultDescription = c.defaultDescription;
-        // 14차 가정: 참여자 수는 /config 의 participantCount(서버 확정 필드명은 다시 맞춘다). 없으면 섹션 숨김.
+        // 참여자 수는 /config 의 participantCount. 없으면 섹션 숨김.
         if (typeof c.participantCount === 'number') S.config.participantCount = c.participantCount;
-        // 임시(PM 지시 12-23): 서버에 participantCount 가 생기기 전까지 목업 숫자를 보여 준다. 서버 배포 뒤 이 줄을 지운다.
-        else if (!MOCK && c.participantCount === undefined) S.config.participantCount = 1234;
       } // 그 밖의 실패(네트워크·500)는 마감으로 보고 조회만 연다.
       var go = function () {
         Receipt.loadFonts();
