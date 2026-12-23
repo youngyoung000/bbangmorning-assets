@@ -1178,6 +1178,8 @@
         if (c.defaultDescription) S.config.defaultDescription = c.defaultDescription;
         // 참여자 수는 /config 의 participantCount. 없으면 섹션 숨김.
         if (typeof c.participantCount === 'number') S.config.participantCount = c.participantCount;
+        // 임시(PM 지시 12-23): 실제 참여자 수가 적은 동안 목업 숫자를 보여 준다. 실제 값으로 돌릴 때 이 줄을 지운다.
+        if (!MOCK) S.config.participantCount = 1234;
       } // 그 밖의 실패(네트워크·500)는 마감으로 보고 조회만 연다.
       var go = function () {
         Receipt.loadFonts();
