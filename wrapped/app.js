@@ -938,7 +938,15 @@
       if (fromPop && state.cid) { nav({ v: 'home' }, true); return; }
       S.create = newDraft();
       track('wrapped_create_start', { entry: state.entry || 'smartlink' });
-      history.replaceState({ v: 'create', step: 1, cid: S.create.cid, depth: S.inAppNav }, '', urlFor({ v: 'create' }));
+      if (!fromPop && S.inAppNav === 0) {
+        // 16차: 만들기로 바로 들어온 경우(스마트링크·앱 start=create) history 밑에 결산 홈을 깔아 둔다.
+        // 페이지 헤더를 없앴으므로 앱 헤더·기기 뒤로가기가 결산 홈으로 가게 한다.
+        history.replaceState({ v: 'home', depth: 0 }, '', urlFor({ v: 'home' }));
+        S.inAppNav = 1;
+        history.pushState({ v: 'create', step: 1, cid: S.create.cid, depth: 1 }, '', urlFor({ v: 'create' }));
+      } else {
+        history.replaceState({ v: 'create', step: 1, cid: S.create.cid, depth: S.inAppNav }, '', urlFor({ v: 'create' }));
+      }
       state = { v: 'create', step: 1, cid: S.create.cid };
     }
     var d = S.create;
