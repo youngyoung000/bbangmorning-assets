@@ -76,6 +76,8 @@ gtag('js',new Date());gtag('config','G-JK5EXMS3BD',{transport_type:'beacon',page
   var target = [];
   if (id && /^[0-9A-Za-z]{10}$/.test(id)) target.push('id=' + id);
   else if (params.get('create') === '1') target.push('create=1');
+  // 15차: 결산 페이지 하단 CTA(일반 브라우저) — 앱 웹뷰에서 열리면 만들기 1단계로, 브라우저에서 열리면 결산 페이지가 무시하고 홈.
+  else if (params.get('start') === 'create') target.push('start=create');
   target.push('from=smartlink');
   var PAGE_WITH = PAGE + '?' + target.join('&');
   var APP_PAGE = G.withUtm(PAGE_WITH, UTM);
@@ -98,14 +100,16 @@ gtag('js',new Date());gtag('config','G-JK5EXMS3BD',{transport_type:'beacon',page
   var $ = function (x) { return document.getElementById(x); };
   $('page-link').textContent = PAGE.replace(/^https?:\/\//, '');
   $('page-link').href = APP_PAGE;
-  if (TO_STORE) $('lead').innerHTML = '빵집 좋아요는<br><em>빵모닝 앱</em>에서 할 수 있어요';
+  var CTA = target[0] === 'start=create';
+  if (TO_STORE && CTA) $('lead').innerHTML = '나만의 2026 빵 결산,<br><em>빵모닝 앱</em>에서 만들고 맛집 정보도 받아 보세요';
+  else if (TO_STORE) $('lead').innerHTML = '빵집 좋아요는<br><em>빵모닝 앱</em>에서 할 수 있어요';
   else if (target[0].indexOf('id=') === 0) $('lead').innerHTML = '친구의 2026 빵 결산이 도착했어요!<br><em>빵모닝 앱</em>에서 열어 볼게요';
   else if (target[0] === 'create=1') $('lead').innerHTML = '나만의 2026 빵 결산,<br><em>빵모닝 앱</em>에서 만들어 보세요';
   if (isIOS) $('store-aos').hidden = true;
   if (isAndroid) $('store-ios').hidden = true;
   $('store-ios').href = IOS_STORE;
   $('store-aos').href = AOS_STORE;
-  var GO_EXTRA = { os: isIOS ? 'ios' : (isAndroid ? 'android' : 'other'), in_app_browser: G.inAppBrowser(ua), link_to: target[0].indexOf('id=') === 0 ? 'wrapped_detail' : (target[0] === 'create=1' ? 'wrapped_create' : 'wrapped_home') };
+  var GO_EXTRA = { os: isIOS ? 'ios' : (isAndroid ? 'android' : 'other'), in_app_browser: G.inAppBrowser(ua), link_to: target[0].indexOf('id=') === 0 ? 'wrapped_detail' : (target[0] === 'create=1' || CTA ? 'wrapped_create' : 'wrapped_home') };
   $('store-ios').addEventListener('click', function () { G.trackRedirect('app_store', GO_EXTRA); });
   $('store-aos').addEventListener('click', function () { G.trackRedirect('play_store', GO_EXTRA); });
 
@@ -118,7 +122,7 @@ gtag('js',new Date());gtag('config','G-JK5EXMS3BD',{transport_type:'beacon',page
 
   // 앱이 열리지 않았을 때: then=store 면 스토어, 아니면 웹 페이지.
   function fallback(store) {
-    if (TO_STORE) { setStatus('앱이 없다면 설치 후 좋아요할 수 있어요.'); G.trackRedirect(isIOS ? 'app_store' : 'play_store', GO_EXTRA); location.href = store; return; }
+    if (TO_STORE) { setStatus(CTA ? '앱이 없다면 설치 후 빵 결산을 만들 수 있어요.' : '앱이 없다면 설치 후 좋아요할 수 있어요.'); G.trackRedirect(isIOS ? 'app_store' : 'play_store', GO_EXTRA); location.href = store; return; }
     setStatus('앱이 없다면 웹에서 바로 볼 수 있어요.'); location.href = APP_PAGE;
   }
   function openApp() {
@@ -143,7 +147,7 @@ gtag('js',new Date());gtag('config','G-JK5EXMS3BD',{transport_type:'beacon',page
 
   if (!isMobile && TO_STORE) {
     // PC 에서는 앱을 열 수 없다 — 웹 페이지로 되돌리지 않고(같은 페이지 왕복 방지) 안내·스토어 버튼만.
-    setStatus('휴대폰의 빵모닝 앱에서 좋아요할 수 있어요.');
+    setStatus(CTA ? '휴대폰의 빵모닝 앱에서 빵 결산을 만들 수 있어요.' : '휴대폰의 빵모닝 앱에서 좋아요할 수 있어요.');
     $('open-app').textContent = '웹에서 2026 빵 결산 보기';
   } else if (!isMobile) {
     setStatus('PC에서는 웹 페이지로 이동해요.');

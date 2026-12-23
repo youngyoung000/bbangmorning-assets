@@ -186,7 +186,6 @@ h1,h2,h3,p{margin:0}
 .done-h{font-size:24px;font-weight:600;letter-spacing:-.02em;text-align:center}
 .done-p{margin:6px 0 18px;font-size:14px;color:var(--sub);text-align:center}
 .done-img{width:100%;max-width:380px}
-.done-more{margin-top:16px}
 .btn-next{width:100%;height:52px;border-radius:var(--r);background:var(--main);color:#fff;font-size:16px;font-weight:600;text-align:center}
 .btn-next:disabled{background:var(--field);color:var(--ter);opacity:1}
 
@@ -209,3 +208,17 @@ h1,h2,h3,p{margin:0}
   *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
 }
 .who-link{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+/* 15차: 상세·완성 빵집 리스트 썸네일 60px(TOP 20 과 같음) · 취향저격 추천 카드 · 고르기 안내 */
+.blist .brow-photo{width:60px;height:60px}
+.blist .brow-open{gap:12px}
+.done-list{margin-top:8px}
+.rec-holder{margin-top:28px}
+.rec-card{border:1px solid var(--border);border-radius:16px;padding:18px 16px 6px}
+.rec-h{font-size:18px;font-weight:600;line-height:1.3;margin-bottom:4px}
+.rec-list .brow.top-row:last-child{padding-bottom:10px}
+.mine-note{margin:0 0 10px;font-size:13px;line-height:1.4;color:var(--sub)}
+/* 15차: 상세 하단 — 브라우저의 긴 CTA 문구는 세로 2단(앱 링크 버튼 위·빵 결산 더보기 아래) */
+#v-detail.cta-long .two{grid-template-columns:minmax(0,1fr)}
+#v-detail.cta-long #detail-create{order:-1}
+#v-detail.cta-long .detail-body{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+body:has(#v-detail.cta-long:not([hidden])) .toast{bottom:calc(170px + env(safe-area-inset-bottom))}

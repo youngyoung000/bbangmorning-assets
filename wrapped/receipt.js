@@ -30,20 +30,23 @@
   var FOOT = { text: '빵모닝 앱에서 2026 빵 결산하기', base: 1502.49, starBase: 1508.4, stars: '*****', starL: 245, starR: 755.163 };
   var BARCODE = { x: 213, y: 1284, w: 654, h: 218 };
   var LOGO = { x: 284.186, y: 1440, w: 511.852, h: 362.02 };
-  // 리스트: 이름 닉스곤 64 · 점선(2px, 50%) · 인스타그램 핸들 닉스곤 40(50%) 오른쪽 끝 835.
+  // 리스트: 이름 닉스곤 58 · 점선(2px, 50%) · 인스타그램 핸들 닉스곤 36(50%) 오른쪽 끝 835.
+  // 15차(PM 12-23): 글자를 조금 줄임 — 이름 64→58(하한 48→44), 핸들 40→36(하한 30→28). 줄 간격·둘째 줄·점선 위치·글자 높이도
+  // 같은 비율(이름 58/64, 핸들 36/40)로 줄여 디자인과 같은 비례를 유지한다. 세로 가운데 기준(507~1279)은 그대로.
   // 한 줄에 안 들어가면 둘째 줄(점선 + 오른쪽 핸들). 블록은 제목 영역 아래(482)와 바코드 막대 위(1314) 사이 세로 가운데.
+  var NK = 58 / 64, HK = 36 / 40;
   var LIST = {
-    x0: 245, x1: 835, nameSize: 64, nameMin: 48, handleSize: 40,
-    step: 123,          // 줄 간격(디자인 2~5번 줄 간격. 1→2번만 107 인 것은 디자인 불규칙으로 보고 통일 — 보고서 14차)
-    line2: 72.9,        // 둘째 줄(핸들) 기준선 = 이름 기준선 + 72.9 (story-2line)
-    dotDy: -24.44,      // 점선 y = 이름 기준선 − 24.44
-    dot2Dy: 57.56,      // 둘째 줄 점선 y = 이름 기준선 + 57.56
-    handleDy: -9.1,     // 한 줄 핸들 기준선 = 이름 기준선 − 9.1
-    gapName: 14,        // 이름 끝 → 점선 시작
-    gapHandle: 10,      // 점선 끝 → 핸들 시작
-    minDots: 40,        // 이름과 핸들 사이 점선 최소 길이(이보다 짧으면 둘째 줄로)
-    cap: 52, desc: 10, handleDesc: 9, // 블록 높이 계산용 글자 위·아래(닉스곤 M 실측)
-    areaTop: 507, areaBottom: 1279, squeezePad: 32    // 리스트가 들어갈 세로 범위(제목 줄 482 + 25, 바코드 막대 1314 − 35 — 디자인 1줄·2줄 예시 둘 다에 가깝게 맞춘 값)
+    x0: 245, x1: 835, nameSize: 58, nameMin: 44, handleSize: 36, handleMin: 28,
+    step: 112,                    // 줄 간격(14차 123 × 58/64 ≈ 111.5)
+    line2: 66,                    // 둘째 줄(핸들) 기준선 = 이름 기준선 + 66 (14차 72.9 × 36/40)
+    dotDy: -24.44 * NK,           // 점선 y = 이름 기준선 − 22.1 (이름 글자 가운데 높이)
+    dot2Dy: 66 - 15.34 * HK,      // 둘째 줄 점선 y = 둘째 줄 기준선 − 13.8 (핸들 글자 가운데 높이)
+    handleDy: -9.1 * NK,          // 한 줄 핸들 기준선 = 이름 기준선 − 8.2
+    gapName: 13,                  // 이름 끝 → 점선 시작
+    gapHandle: 9,                 // 점선 끝 → 핸들 시작
+    minDots: 36,                  // 이름과 핸들 사이 점선 최소 길이(이보다 짧으면 둘째 줄로)
+    cap: 47, desc: 9, handleDesc: 8, // 블록 높이 계산용 글자 위·아래(닉스곤 M 실측 × 비율)
+    areaTop: 507, areaBottom: 1279, squeezePad: 32    // 리스트가 들어갈 세로 범위(제목 줄 482 + 25, 바코드 막대 1314 − 35)
   };
 
   // ── 글꼴 ──────────────────────────────────────────────────────────
@@ -216,7 +219,7 @@
   function layout(ctx, rec) {
     var L = LIST, W = L.x1 - L.x0, items = itemsOf(rec);
     var rows = items.map(function (it) {
-      // 긴 이름(지점명 등)은 먼저 글자 크기를 줄여(64 → 최소 48) 맞추고, 그래도 넘칠 때만 말줄임
+      // 긴 이름(지점명 등)은 먼저 글자 크기를 줄여(58 → 최소 44) 맞추고, 그래도 넘칠 때만 말줄임
       var nMax = W - L.gapName - L.minDots, ns = L.nameSize;
       setFont(ctx, 'nix', ns);
       var nw0 = ctx.measureText(it.name).width;
@@ -225,11 +228,11 @@
       var nameW = ctx.measureText(name).width;
       var r = { name: name, handle: null, two: false, nameW: nameW, nameSize: ns };
       if (it.instagram) {
-        // 핸들은 잘리면 쓸모가 없으므로 먼저 글자 크기를 줄여(40 → 최소 30) 맞추고, 그래도 넘칠 때만 말줄임
+        // 핸들은 잘리면 쓸모가 없으므로 먼저 글자 크기를 줄여(36 → 최소 28) 맞추고, 그래도 넘칠 때만 말줄임
         var hMax = W - L.minDots - L.gapHandle, hs = L.handleSize;
         setFont(ctx, 'nix', hs);
         var hw0 = ctx.measureText(it.instagram).width;
-        if (hw0 > hMax) { hs = Math.max(30, Math.floor(hs * hMax / hw0 * 10) / 10); setFont(ctx, 'nix', hs); }
+        if (hw0 > hMax) { hs = Math.max(L.handleMin, Math.floor(hs * hMax / hw0 * 10) / 10); setFont(ctx, 'nix', hs); }
         var hd = fit(ctx, it.instagram, hMax);
         var hw = ctx.measureText(hd).width;
         r.handle = hd; r.handleW = hw; r.handleSize = hs;
